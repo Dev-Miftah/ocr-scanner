@@ -74,4 +74,193 @@ class AppLocalizationsEn extends AppLocalizations {
   String aboutVersion(String version) {
     return 'Version $version';
   }
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get actionRetry => 'Retry';
+
+  @override
+  String get actionCopy => 'Copy text';
+
+  @override
+  String get actionImportImage => 'Import image';
+
+  @override
+  String get copiedToClipboard => 'Copied to clipboard';
+
+  @override
+  String get ocrRecognizing => 'Recognising text…';
+
+  @override
+  String get ocrResultTitle => 'Recognised text';
+
+  @override
+  String ocrProgress(int percent) {
+    return '$percent% done';
+  }
+
+  @override
+  String get ocrTabText => 'Text';
+
+  @override
+  String get ocrTabImage => 'Image';
+
+  @override
+  String get ocrShowBoxes => 'Show word boxes';
+
+  @override
+  String get ocrLowConfidenceHint => 'Words in red were recognised with low confidence';
+
+  @override
+  String get ocrNoText => 'No text was found on this page.';
+
+  @override
+  String ocrStats(int words, int confidence, String seconds) {
+    return '$words words · $confidence% confidence · $seconds s';
+  }
+
+  @override
+  String ocrWordInfo(String word, int confidence) {
+    return '“$word” · $confidence% confidence';
+  }
+
+  @override
+  String errorModelMissing(String models) {
+    return 'The language model is missing: $models. Download it in the language manager.';
+  }
+
+  @override
+  String get errorCancelled => 'Cancelled.';
+
+  @override
+  String get errorUnsupportedFormat => 'This file format can\'t be opened on this device.';
+
+  @override
+  String get errorDiskFull => 'Not enough storage space. Free some space and try again.';
+
+  @override
+  String get errorNetwork => 'Network error. Check your connection and try again.';
+
+  @override
+  String get errorChecksum => 'The download was corrupted and has been deleted. Please try again.';
+
+  @override
+  String get errorCameraPermission => 'Camera access is needed to scan documents.';
+
+  @override
+  String errorUnexpected(String error) {
+    return 'Something went wrong: $error';
+  }
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionDownload => 'Download';
+
+  @override
+  String get actionDone => 'Done';
+
+  @override
+  String get actionLanguages => 'OCR languages';
+
+  @override
+  String get languagesTitle => 'OCR languages';
+
+  @override
+  String get languagesSearchHint => 'Search 160+ languages and scripts';
+
+  @override
+  String get languagesNoMatch => 'No language matches your search.';
+
+  @override
+  String get languagesFilterAll => 'All';
+
+  @override
+  String get languagesFilterInstalled => 'Installed';
+
+  @override
+  String get languagesFilterScripts => 'Scripts';
+
+  @override
+  String get languagesFilterHistorical => 'Historical';
+
+  @override
+  String get qualityFast => 'Fast';
+
+  @override
+  String get qualityStandard => 'Standard';
+
+  @override
+  String get qualityBest => 'Best';
+
+  @override
+  String get qualityFastHint => 'Small and quick. Good for clear printed text.';
+
+  @override
+  String get qualityStandardHint => 'Larger models that also include the legacy engine.';
+
+  @override
+  String get qualityBestHint => 'Most accurate and slowest. Best for difficult scans.';
+
+  @override
+  String get languagesBundled => 'built in';
+
+  @override
+  String languagesInstalledAs(String qualities) {
+    return 'installed: $qualities';
+  }
+
+  @override
+  String get languagesUnavailable => 'Not available';
+
+  @override
+  String languagesLargeDownload(String size) {
+    return 'This model is $size. Download it now?';
+  }
+
+  @override
+  String languagesDeleteTitle(String language) {
+    return 'Delete $language?';
+  }
+
+  @override
+  String languagesDeleteBody(String size) {
+    return 'This frees $size. You can download it again later.';
+  }
+
+  @override
+  String get ocrLanguagesTitle => 'Recognition languages';
+
+  @override
+  String get ocrLanguagesHint =>
+      'Pick every language on the page. The first one is the main language.';
+
+  @override
+  String get ocrLanguagesGetMore => 'Download more languages';
+
+  @override
+  String get actionGetLanguages => 'Get languages';
+
+  @override
+  String get psmAuto => 'Automatic layout';
+
+  @override
+  String get psmSingleColumn => 'Single column';
+
+  @override
+  String get psmSingleBlock => 'Single block';
+
+  @override
+  String get psmSparse => 'Sparse text';
+
+  @override
+  String get psmSingleLine => 'Single line';
+
+  @override
+  String ocrScriptDetected(String script, String languages) {
+    return '$script script detected. For better results, add $languages.';
+  }
 }

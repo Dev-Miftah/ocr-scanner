@@ -218,6 +218,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version}'**
   String aboutVersion(String version);
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get actionRetry;
+
+  /// No description provided for @actionCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get actionCopy;
+
+  /// No description provided for @actionImportImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Import image'**
+  String get actionImportImage;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get copiedToClipboard;
+
+  /// No description provided for @ocrRecognizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognising text…'**
+  String get ocrRecognizing;
+
+  /// No description provided for @ocrResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognised text'**
+  String get ocrResultTitle;
+
+  /// No description provided for @ocrProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% done'**
+  String ocrProgress(int percent);
+
+  /// No description provided for @ocrTabText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get ocrTabText;
+
+  /// No description provided for @ocrTabImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get ocrTabImage;
+
+  /// No description provided for @ocrShowBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Show word boxes'**
+  String get ocrShowBoxes;
+
+  /// No description provided for @ocrLowConfidenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Words in red were recognised with low confidence'**
+  String get ocrLowConfidenceHint;
+
+  /// No description provided for @ocrNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'No text was found on this page.'**
+  String get ocrNoText;
+
+  /// No description provided for @ocrStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{words} words · {confidence}% confidence · {seconds} s'**
+  String ocrStats(int words, int confidence, String seconds);
+
+  /// No description provided for @ocrWordInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'“{word}” · {confidence}% confidence'**
+  String ocrWordInfo(String word, int confidence);
+
+  /// No description provided for @errorModelMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The language model is missing: {models}. Download it in the language manager.'**
+  String errorModelMissing(String models);
+
+  /// No description provided for @errorCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled.'**
+  String get errorCancelled;
+
+  /// No description provided for @errorUnsupportedFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file format can\'t be opened on this device.'**
+  String get errorUnsupportedFormat;
+
+  /// No description provided for @errorDiskFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage space. Free some space and try again.'**
+  String get errorDiskFull;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network error. Check your connection and try again.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorChecksum.
+  ///
+  /// In en, this message translates to:
+  /// **'The download was corrupted and has been deleted. Please try again.'**
+  String get errorChecksum;
+
+  /// No description provided for @errorCameraPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is needed to scan documents.'**
+  String get errorCameraPermission;
+
+  /// No description provided for @errorUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong: {error}'**
+  String errorUnexpected(String error);
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @actionDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get actionDownload;
+
+  /// No description provided for @actionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get actionDone;
+
+  /// No description provided for @actionLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'OCR languages'**
+  String get actionLanguages;
+
+  /// No description provided for @languagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'OCR languages'**
+  String get languagesTitle;
+
+  /// No description provided for @languagesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search 160+ languages and scripts'**
+  String get languagesSearchHint;
+
+  /// No description provided for @languagesNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No language matches your search.'**
+  String get languagesNoMatch;
+
+  /// No description provided for @languagesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get languagesFilterAll;
+
+  /// No description provided for @languagesFilterInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get languagesFilterInstalled;
+
+  /// No description provided for @languagesFilterScripts.
+  ///
+  /// In en, this message translates to:
+  /// **'Scripts'**
+  String get languagesFilterScripts;
+
+  /// No description provided for @languagesFilterHistorical.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical'**
+  String get languagesFilterHistorical;
+
+  /// No description provided for @qualityFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get qualityFast;
+
+  /// No description provided for @qualityStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get qualityStandard;
+
+  /// No description provided for @qualityBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get qualityBest;
+
+  /// No description provided for @qualityFastHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Small and quick. Good for clear printed text.'**
+  String get qualityFastHint;
+
+  /// No description provided for @qualityStandardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger models that also include the legacy engine.'**
+  String get qualityStandardHint;
+
+  /// No description provided for @qualityBestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Most accurate and slowest. Best for difficult scans.'**
+  String get qualityBestHint;
+
+  /// No description provided for @languagesBundled.
+  ///
+  /// In en, this message translates to:
+  /// **'built in'**
+  String get languagesBundled;
+
+  /// No description provided for @languagesInstalledAs.
+  ///
+  /// In en, this message translates to:
+  /// **'installed: {qualities}'**
+  String languagesInstalledAs(String qualities);
+
+  /// No description provided for @languagesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get languagesUnavailable;
+
+  /// No description provided for @languagesLargeDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'This model is {size}. Download it now?'**
+  String languagesLargeDownload(String size);
+
+  /// No description provided for @languagesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {language}?'**
+  String languagesDeleteTitle(String language);
+
+  /// No description provided for @languagesDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This frees {size}. You can download it again later.'**
+  String languagesDeleteBody(String size);
+
+  /// No description provided for @ocrLanguagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognition languages'**
+  String get ocrLanguagesTitle;
+
+  /// No description provided for @ocrLanguagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick every language on the page. The first one is the main language.'**
+  String get ocrLanguagesHint;
+
+  /// No description provided for @ocrLanguagesGetMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Download more languages'**
+  String get ocrLanguagesGetMore;
+
+  /// No description provided for @actionGetLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Get languages'**
+  String get actionGetLanguages;
+
+  /// No description provided for @psmAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic layout'**
+  String get psmAuto;
+
+  /// No description provided for @psmSingleColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Single column'**
+  String get psmSingleColumn;
+
+  /// No description provided for @psmSingleBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Single block'**
+  String get psmSingleBlock;
+
+  /// No description provided for @psmSparse.
+  ///
+  /// In en, this message translates to:
+  /// **'Sparse text'**
+  String get psmSparse;
+
+  /// No description provided for @psmSingleLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Single line'**
+  String get psmSingleLine;
+
+  /// No description provided for @ocrScriptDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'{script} script detected. For better results, add {languages}.'**
+  String ocrScriptDetected(String script, String languages);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

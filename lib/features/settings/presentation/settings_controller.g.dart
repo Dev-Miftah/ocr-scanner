@@ -40,7 +40,7 @@ final class SettingsControllerProvider extends $NotifierProvider<SettingsControl
   }
 }
 
-String _$settingsControllerHash() => r'beef64fe231d55d566f8b585029f4890b152c59a';
+String _$settingsControllerHash() => r'5874cd21dde0c6fe530ec0e8409759a35eb182c7';
 
 abstract class _$SettingsController extends $Notifier<AppSettings> {
   AppSettings build();

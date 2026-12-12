@@ -1,0 +1,4002 @@
+{
+ "schemaVersion": 1,
+ "sources": {
+  "fast": {
+   "repo": "tesseract-ocr/tessdata_fast",
+   "commit": "87416418657359cb625c412a48b6e1d6d41c29bd"
+  },
+  "standard": {
+   "repo": "tesseract-ocr/tessdata",
+   "commit": "ced78752cc61322fb554c280d13360b35b8684e4"
+  },
+  "best": {
+   "repo": "tesseract-ocr/tessdata_best",
+   "commit": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
+  }
+ },
+ "models": [
+  {
+   "id": "afr",
+   "kind": "language",
+   "name": "Afrikaans",
+   "native": "Afrikaans",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "afr.traineddata",
+     "size": 2652786,
+     "sha1": "09e69cf5478cd6a0fb3ec5e7e7fa95a04f5cafb3"
+    },
+    "standard": {
+     "path": "afr.traineddata",
+     "size": 7851157,
+     "sha1": "a0b86d86b7d4c6b313e73c79a0fc8c2400f7e292"
+    },
+    "best": {
+     "path": "afr.traineddata",
+     "size": 12800552,
+     "sha1": "40ac7eabfe869e4d48d8410c1b5cdc7b88a7b39a"
+    }
+   }
+  },
+  {
+   "id": "amh",
+   "kind": "language",
+   "name": "Amharic",
+   "native": "አማርኛ",
+   "script": "Ethiopic",
+   "files": {
+    "fast": {
+     "path": "amh.traineddata",
+     "size": 5470094,
+     "sha1": "7a302b2bf6306c34177f594e0824eafc48906965"
+    },
+    "standard": {
+     "path": "amh.traineddata",
+     "size": 8423467,
+     "sha1": "4025db626bae6dcdcdb2cf96b97bb333565efba9"
+    },
+    "best": {
+     "path": "amh.traineddata",
+     "size": 8389639,
+     "sha1": "a25f63e65b0023d95516356d5ab4158feee4fba5"
+    }
+   }
+  },
+  {
+   "id": "ara",
+   "kind": "language",
+   "name": "Arabic",
+   "native": "العربية",
+   "script": "Arabic",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "ara.traineddata",
+     "size": 1432056,
+     "sha1": "c8d129c67821c1592cac46836686b057ecc203dc"
+    },
+    "standard": {
+     "path": "ara.traineddata",
+     "size": 2494806,
+     "sha1": "42e5c4b387e45f0e54213ce6964543dd6fc6aea0"
+    },
+    "best": {
+     "path": "ara.traineddata",
+     "size": 12603724,
+     "sha1": "4b687c7d54c86cf6219aebe781b47284fd5d41f0"
+    }
+   }
+  },
+  {
+   "id": "asm",
+   "kind": "language",
+   "name": "Assamese",
+   "native": "অসমীয়া",
+   "script": "Bengali",
+   "files": {
+    "fast": {
+     "path": "asm.traineddata",
+     "size": 2045427,
+     "sha1": "086035c6eacd5788c1f06d58c250023cee2aeb28"
+    },
+    "standard": {
+     "path": "asm.traineddata",
+     "size": 2045457,
+     "sha1": "2d6e50d87e38c8ceb80a69dd157c98be07cdced8"
+    },
+    "best": {
+     "path": "asm.traineddata",
+     "size": 11315350,
+     "sha1": "c2638071e3f0f8f195a59d4c27073da349a9f662"
+    }
+   }
+  },
+  {
+   "id": "aze",
+   "kind": "language",
+   "name": "Azerbaijani",
+   "native": "Azərbaycan",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "aze.traineddata",
+     "size": 3524799,
+     "sha1": "27bc73edf08e5e5f0c3e43c315c5c6d965c2f075"
+    },
+    "standard": {
+     "path": "aze.traineddata",
+     "size": 10139884,
+     "sha1": "8ec678bda6c694269e4ee6b3044533e03846dcc4"
+    },
+    "best": {
+     "path": "aze.traineddata",
+     "size": 6281404,
+     "sha1": "f18d1e9a95b3df16b6229ab99afa010cef718c6e"
+    }
+   }
+  },
+  {
+   "id": "aze_cyrl",
+   "kind": "language",
+   "name": "Azerbaijani (Cyrillic)",
+   "native": "Азәрбајҹан",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "aze_cyrl.traineddata",
+     "size": 1943672,
+     "sha1": "e2b1b953a5b8db9247c6ddfcb58f062dc0b3b574"
+    },
+    "standard": {
+     "path": "aze_cyrl.traineddata",
+     "size": 4726411,
+     "sha1": "7ede6aeff904ffed6726b0301dc353b65c353b31"
+    },
+    "best": {
+     "path": "aze_cyrl.traineddata",
+     "size": 4700277,
+     "sha1": "5c671e0342f24e065096406b48437c226133ff31"
+    }
+   }
+  },
+  {
+   "id": "bel",
+   "kind": "language",
+   "name": "Belarusian",
+   "native": "Беларуская",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "bel.traineddata",
+     "size": 3692098,
+     "sha1": "65d83dad535f876de31847f5fa2ff1bdd57c7bab"
+    },
+    "standard": {
+     "path": "bel.traineddata",
+     "size": 11185811,
+     "sha1": "5955af0798f8a8451fb39d0fa06626d6660b8645"
+    },
+    "best": {
+     "path": "bel.traineddata",
+     "size": 10870278,
+     "sha1": "4421405ac619b62d53bb3a226ed6f1069953566e"
+    }
+   }
+  },
+  {
+   "id": "ben",
+   "kind": "language",
+   "name": "Bengali",
+   "native": "বাংলা",
+   "script": "Bengali",
+   "files": {
+    "fast": {
+     "path": "ben.traineddata",
+     "size": 855841,
+     "sha1": "7e9054d1de309714009a85555f5276168d41af9c"
+    },
+    "standard": {
+     "path": "ben.traineddata",
+     "size": 1789439,
+     "sha1": "68872d3e92dcf3eca491ba0536628c5b8ebfc1c1"
+    },
+    "best": {
+     "path": "ben.traineddata",
+     "size": 11045427,
+     "sha1": "b16a79b0bf5a66e70a0f73165ed0eb92c688ee20"
+    }
+   }
+  },
+  {
+   "id": "bod",
+   "kind": "language",
+   "name": "Tibetan",
+   "native": "བོད་སྐད་",
+   "script": "Tibetan",
+   "files": {
+    "fast": {
+     "path": "bod.traineddata",
+     "size": 1966440,
+     "sha1": "7bb5029466eaef46aad59fc23b96648df0e4f176"
+    },
+    "standard": {
+     "path": "bod.traineddata",
+     "size": 1966470,
+     "sha1": "8b05da61a341d6385c62a9a376d357fb2048c49c"
+    },
+    "best": {
+     "path": "bod.traineddata",
+     "size": 8623846,
+     "sha1": "e6309bdc3ebfac9d7163a0de4da978c52ca23e38"
+    }
+   }
+  },
+  {
+   "id": "bos",
+   "kind": "language",
+   "name": "Bosnian",
+   "native": "Bosanski",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "bos.traineddata",
+     "size": 2498242,
+     "sha1": "95bed5c32e3759347db0471569303f06e3485f42"
+    },
+    "standard": {
+     "path": "bos.traineddata",
+     "size": 7930443,
+     "sha1": "4a0e06748ea667c8b4989a050dcdfa1cf2df40e1"
+    },
+    "best": {
+     "path": "bos.traineddata",
+     "size": 5264248,
+     "sha1": "b217d3c2fda11ac8366104679bba533602c76b70"
+    }
+   }
+  },
+  {
+   "id": "bre",
+   "kind": "language",
+   "name": "Breton",
+   "native": "Brezhoneg",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "bre.traineddata",
+     "size": 6335007,
+     "sha1": "c01691329561938fb7d491ea7611c591202952dd"
+    },
+    "standard": {
+     "path": "bre.traineddata",
+     "size": 6335020,
+     "sha1": "ebb6a98c2a60544c40451c9555ac08a8a7bcb98c"
+    },
+    "best": {
+     "path": "bre.traineddata",
+     "size": 15640760,
+     "sha1": "d92118421479211ddae32474795f257134f72499"
+    }
+   }
+  },
+  {
+   "id": "bul",
+   "kind": "language",
+   "name": "Bulgarian",
+   "native": "Български",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "bul.traineddata",
+     "size": 1675212,
+     "sha1": "1e65588d127d918ef3ba95b785b446f15827d60f"
+    },
+    "standard": {
+     "path": "bul.traineddata",
+     "size": 8371797,
+     "sha1": "da4ff782facd6ec3a32e9861fe5941a800d194dd"
+    },
+    "best": {
+     "path": "bul.traineddata",
+     "size": 8844613,
+     "sha1": "72f4f79f886f1ee4af0fb432f1b39e57cc361ee1"
+    }
+   }
+  },
+  {
+   "id": "cat",
+   "kind": "language",
+   "name": "Catalan",
+   "native": "Català",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "cat.traineddata",
+     "size": 1146012,
+     "sha1": "3fcd350dd2bb76503de90249111fff4e3c6aa0f0"
+    },
+    "standard": {
+     "path": "cat.traineddata",
+     "size": 6502025,
+     "sha1": "2602a26aec3622c24fd8687a5028f73163e95d2e"
+    },
+    "best": {
+     "path": "cat.traineddata",
+     "size": 3802329,
+     "sha1": "f68513407b07255f7b3a53215e9bc1fa55686e75"
+    }
+   }
+  },
+  {
+   "id": "ceb",
+   "kind": "language",
+   "name": "Cebuano",
+   "native": "Cebuano",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "ceb.traineddata",
+     "size": 716214,
+     "sha1": "5a1b96928e54b175db96f00d2aa84b5878d301b9"
+    },
+    "standard": {
+     "path": "ceb.traineddata",
+     "size": 2402839,
+     "sha1": "f3d4f3f51514bcd85102f3830dd8a353020c9379"
+    },
+    "best": {
+     "path": "ceb.traineddata",
+     "size": 3452674,
+     "sha1": "afa487092c3a865ca6090d6097a7adbbdbe80a96"
+    }
+   }
+  },
+  {
+   "id": "ces",
+   "kind": "language",
+   "name": "Czech",
+   "native": "Čeština",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "ces.traineddata",
+     "size": 3795684,
+     "sha1": "dd6fc79a62f9fcd1c7c6da06b31bb4fdb10dc173"
+    },
+    "standard": {
+     "path": "ces.traineddata",
+     "size": 16238266,
+     "sha1": "d8384a707dac23ef68011499c476b6deda41ec33"
+    },
+    "best": {
+     "path": "ces.traineddata",
+     "size": 10918912,
+     "sha1": "d762752614325b5b60733804b70b8281ab9c8543"
+    }
+   }
+  },
+  {
+   "id": "chi_sim",
+   "kind": "language",
+   "name": "Chinese (Simplified)",
+   "native": "简体中文",
+   "script": "Han",
+   "files": {
+    "fast": {
+     "path": "chi_sim.traineddata",
+     "size": 2469156,
+     "sha1": "388bac276d033d06e5ed5ba7a7ad14ae58f97dab"
+    },
+    "standard": {
+     "path": "chi_sim.traineddata",
+     "size": 44366093,
+     "sha1": "eeb66cfbd9c02b170a6aeeece673910793d8d8c4"
+    },
+    "best": {
+     "path": "chi_sim.traineddata",
+     "size": 13077423,
+     "sha1": "da7fa49ded2895ebe974c6ea3a6cc1af8595f1af"
+    }
+   }
+  },
+  {
+   "id": "chi_sim_vert",
+   "kind": "language",
+   "name": "Chinese (Simplified",
+   "native": "简体中文（竖排）",
+   "script": "Han",
+   "files": {
+    "fast": {
+     "path": "chi_sim_vert.traineddata",
+     "size": 1927902,
+     "sha1": "f9898e91068a9d04bcacf6d2a244da40e9f30c0c"
+    },
+    "standard": {
+     "path": "chi_sim_vert.traineddata",
+     "size": 2470991,
+     "sha1": "851996ca18c6c894925a17ab4eb74b78b94b9448"
+    },
+    "best": {
+     "path": "chi_sim_vert.traineddata",
+     "size": 13077507,
+     "sha1": "2284498de65d8ba930bc2ff71495dccbb5e69832"
+    }
+   }
+  },
+  {
+   "id": "chi_tra",
+   "kind": "language",
+   "name": "Chinese (Traditional)",
+   "native": "繁體中文",
+   "script": "Han",
+   "files": {
+    "fast": {
+     "path": "chi_tra.traineddata",
+     "size": 2366642,
+     "sha1": "1955cd8b8d076b898616e9c2c1ace65b43105356"
+    },
+    "standard": {
+     "path": "chi_tra.traineddata",
+     "size": 59025073,
+     "sha1": "5f1fe2712b7f7e44d8ca43f351307375b67f08f9"
+    },
+    "best": {
+     "path": "chi_tra.traineddata",
+     "size": 12985735,
+     "sha1": "c1dd109cd5bbec27381f578e9a425cef88466244"
+    }
+   }
+  },
+  {
+   "id": "chi_tra_vert",
+   "kind": "language",
+   "name": "Chinese (Traditional",
+   "native": "繁體中文（直排）",
+   "script": "Han",
+   "files": {
+    "fast": {
+     "path": "chi_tra_vert.traineddata",
+     "size": 1824756,
+     "sha1": "94bc5dbd7fa25dd89ac9c5bd18f3fc6d8409aa0e"
+    },
+    "standard": {
+     "path": "chi_tra_vert.traineddata",
+     "size": 2368306,
+     "sha1": "a7949354a4d7fcf3eaff8da6c94c6546f0b9de1e"
+    },
+    "best": {
+     "path": "chi_tra_vert.traineddata",
+     "size": 12985521,
+     "sha1": "930343b23e1a4fa13fd2c666e0655bfaaeba8ec1"
+    }
+   }
+  },
+  {
+   "id": "chr",
+   "kind": "language",
+   "name": "Cherokee",
+   "native": "ᏣᎳᎩ",
+   "script": "Cherokee",
+   "files": {
+    "fast": {
+     "path": "chr.traineddata",
+     "size": 374944,
+     "sha1": "e0799a2b888466e5bc2ca60f1f2fb4a7ff4c6990"
+    },
+    "standard": {
+     "path": "chr.traineddata",
+     "size": 1458011,
+     "sha1": "928c5e9ba4e68d2a8a00e39477df405198facfa6"
+    },
+    "best": {
+     "path": "chr.traineddata",
+     "size": 2258703,
+     "sha1": "87337066d1f6e85eefe33058d5a69b1988e4fa6d"
+    }
+   }
+  },
+  {
+   "id": "cos",
+   "kind": "language",
+   "name": "Corsican",
+   "native": "Corsu",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "cos.traineddata",
+     "size": 2299099,
+     "sha1": "3105b7fb0cd6c26f4fb144ec5d594430e88927cb"
+    },
+    "standard": {
+     "path": "cos.traineddata",
+     "size": 2299112,
+     "sha1": "57eb6199a871485933f369ab5df2663331544df1"
+    },
+    "best": {
+     "path": "cos.traineddata",
+     "size": 8830216,
+     "sha1": "a9c0fec80af495e94a5d1400beea6fe97b8a0652"
+    }
+   }
+  },
+  {
+   "id": "cym",
+   "kind": "language",
+   "name": "Welsh",
+   "native": "Cymraeg",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "cym.traineddata",
+     "size": 2208919,
+     "sha1": "900cf17f74514934f87e9a8df3b29cb16b5606fe"
+    },
+    "standard": {
+     "path": "cym.traineddata",
+     "size": 5998144,
+     "sha1": "b0a06d239c0189071812335dd4aa1150899e2870"
+    },
+    "best": {
+     "path": "cym.traineddata",
+     "size": 8750784,
+     "sha1": "ded660f6f9f1917be5c3e97e7a790da055975906"
+    }
+   }
+  },
+  {
+   "id": "dan",
+   "kind": "language",
+   "name": "Danish",
+   "native": "Dansk",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "dan.traineddata",
+     "size": 2580059,
+     "sha1": "85501b582937493f9ae6a64ccd0a6bb0a2ea33d5"
+    },
+    "standard": {
+     "path": "dan.traineddata",
+     "size": 10578171,
+     "sha1": "f32034cc427963d917a2804d080c52ba1479c1ba"
+    },
+    "best": {
+     "path": "dan.traineddata",
+     "size": 9758142,
+     "sha1": "c790ec5c7ae4b0134fce9daa4699334c27bac8fd"
+    }
+   }
+  },
+  {
+   "id": "dan_frak",
+   "kind": "language",
+   "name": "Danish (Fraktur)",
+   "native": "Dansk (fraktur)",
+   "script": "Fraktur",
+   "historical": true,
+   "files": {
+    "standard": {
+     "path": "dan_frak.traineddata",
+     "size": 1622858,
+     "sha1": "5833aee8137d5675a769febedc71abbcdbc15840"
+    }
+   }
+  },
+  {
+   "id": "deu",
+   "kind": "language",
+   "name": "German",
+   "native": "Deutsch",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "deu.traineddata",
+     "size": 1525436,
+     "sha1": "97ed7b2b60f2771c07040660ef0f6daf596dc7bf"
+    },
+    "standard": {
+     "path": "deu.traineddata",
+     "size": 15437534,
+     "sha1": "36f623a0b724d546ba831e7eeead33bf4c6cb24f"
+    },
+    "best": {
+     "path": "deu.traineddata",
+     "size": 8628461,
+     "sha1": "6dd654880db617f3edfa00bc2ed9c9e3107b8fd0"
+    }
+   }
+  },
+  {
+   "id": "deu_frak",
+   "kind": "language",
+   "name": "German (Fraktur)",
+   "native": "Deutsch (Fraktur)",
+   "script": "Fraktur",
+   "historical": true,
+   "files": {
+    "standard": {
+     "path": "deu_frak.traineddata",
+     "size": 1978741,
+     "sha1": "79c115d5fadfc371a15efe194b0e45a040a34cca"
+    }
+   }
+  },
+  {
+   "id": "deu_latf",
+   "kind": "language",
+   "name": "German (Fraktur",
+   "native": "Deutsch (Fraktur)",
+   "script": "Fraktur",
+   "historical": true,
+   "files": {
+    "fast": {
+     "path": "deu_latf.traineddata",
+     "size": 6423052,
+     "sha1": "11a641044a93413454f75fbb8e05b085bd0b9d8d"
+    },
+    "standard": {
+     "path": "deu_latf.traineddata",
+     "size": 22874034,
+     "sha1": "6b83eb0f1e806d9a8e56073debbae7e7a1978e4f"
+    },
+    "best": {
+     "path": "deu_latf.traineddata",
+     "size": 12938047,
+     "sha1": "cc64c41d469dd0d2791e26d6da8c0fa5d4ef94c0"
+    }
+   }
+  },
+  {
+   "id": "div",
+   "kind": "language",
+   "name": "Dhivehi",
+   "native": "ދިވެހި",
+   "script": "Thaana",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "div.traineddata",
+     "size": 1774535,
+     "sha1": "53b46df7d6ae94f75913d6377182867ea09d950b"
+    },
+    "standard": {
+     "path": "div.traineddata",
+     "size": 1774548,
+     "sha1": "fcbefb5840f031cd6f6c0120709238c77518760e"
+    },
+    "best": {
+     "path": "div.traineddata",
+     "size": 4574116,
+     "sha1": "f1c2794521c8b430f1f29878485b197a6a0d9001"
+    }
+   }
+  },
+  {
+   "id": "dzo",
+   "kind": "language",
+   "name": "Dzongkha",
+   "native": "རྫོང་ཁ",
+   "script": "Tibetan",
+   "files": {
+    "fast": {
+     "path": "dzo.traineddata",
+     "size": 449596,
+     "sha1": "3c31175be56ab4db42af614f384ea52ce949082c"
+    },
+    "standard": {
+     "path": "dzo.traineddata",
+     "size": 449626,
+     "sha1": "1ba85d80f7807379b5c572a979a9bbe7dca5a2e7"
+    },
+    "best": {
+     "path": "dzo.traineddata",
+     "size": 3243805,
+     "sha1": "b24a17af8b1354e6947b327fcf5a8fc783932d2b"
+    }
+   }
+  },
+  {
+   "id": "ell",
+   "kind": "language",
+   "name": "Greek",
+   "native": "Ελληνικά",
+   "script": "Greek",
+   "files": {
+    "fast": {
+     "path": "ell.traineddata",
+     "size": 1419514,
+     "sha1": "ed98ae1a88d84414da316e6eeab3232f2c68639b"
+    },
+    "standard": {
+     "path": "ell.traineddata",
+     "size": 7543380,
+     "sha1": "6e60373e4d2421b5248d1f2476903d685c9efb9e"
+    },
+    "best": {
+     "path": "ell.traineddata",
+     "size": 8945021,
+     "sha1": "f6f73870885f4fd6e63371244c7f3d5904e1b276"
+    }
+   }
+  },
+  {
+   "id": "eng",
+   "kind": "language",
+   "name": "English",
+   "native": "English",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "eng.traineddata",
+     "size": 4113088,
+     "sha1": "bbef4675053b5b468cdb477053e28b1c698ba08e"
+    },
+    "standard": {
+     "path": "eng.traineddata",
+     "size": 23466654,
+     "sha1": "f4744c201359d02ced6914c77f0de68ee9bbdd74"
+    },
+    "best": {
+     "path": "eng.traineddata",
+     "size": 15400601,
+     "sha1": "176dc3220de7db34d3b3aecbfa42043a6038348b"
+    }
+   }
+  },
+  {
+   "id": "enm",
+   "kind": "language",
+   "name": "Middle English",
+   "native": "Middle English",
+   "script": "Latin",
+   "historical": true,
+   "files": {
+    "fast": {
+     "path": "enm.traineddata",
+     "size": 3101551,
+     "sha1": "e49b5b86da60f2e728ff2b7f4357692ac32b6a6d"
+    },
+    "standard": {
+     "path": "enm.traineddata",
+     "size": 5207312,
+     "sha1": "492743cf52c091497aea9d768e21648dc38c2cef"
+    },
+    "best": {
+     "path": "enm.traineddata",
+     "size": 13281564,
+     "sha1": "95c4bcce8e0325c81cba03351a322608e0330dff"
+    }
+   }
+  },
+  {
+   "id": "epo",
+   "kind": "language",
+   "name": "Esperanto",
+   "native": "Esperanto",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "epo.traineddata",
+     "size": 4728393,
+     "sha1": "235fc67adf52f43d34b409d44d426d560aefc8e3"
+    },
+    "standard": {
+     "path": "epo.traineddata",
+     "size": 11330444,
+     "sha1": "96229c590378d621ef8b62e5b5919f6c15c20b9c"
+    },
+    "best": {
+     "path": "epo.traineddata",
+     "size": 7402169,
+     "sha1": "90aefd6d452e144ba48b5770341be7592cdda76a"
+    }
+   }
+  },
+  {
+   "id": "equ",
+   "kind": "special",
+   "name": "Math equations",
+   "native": "Math equations",
+   "script": "Common",
+   "files": {
+    "fast": {
+     "path": "equ.traineddata",
+     "size": 2251950,
+     "sha1": "27b470378dc8718f1dc5a93931fefa3340336e4d"
+    },
+    "standard": {
+     "path": "equ.traineddata",
+     "size": 2251950,
+     "sha1": "27b470378dc8718f1dc5a93931fefa3340336e4d"
+    },
+    "best": {
+     "path": "equ.traineddata",
+     "size": 2251950,
+     "sha1": "27b470378dc8718f1dc5a93931fefa3340336e4d"
+    }
+   }
+  },
+  {
+   "id": "est",
+   "kind": "language",
+   "name": "Estonian",
+   "native": "Eesti",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "est.traineddata",
+     "size": 4458101,
+     "sha1": "a2b52c3388358e6dfc4eb8d64d8fc6afbb3630ea"
+    },
+    "standard": {
+     "path": "est.traineddata",
+     "size": 15301628,
+     "sha1": "35b510c39e9a37ad5364f5f813fce748cc7f5634"
+    },
+    "best": {
+     "path": "est.traineddata",
+     "size": 15833749,
+     "sha1": "0a5bc369b103b9486f0fc364262dccf2348d3871"
+    }
+   }
+  },
+  {
+   "id": "eus",
+   "kind": "language",
+   "name": "Basque",
+   "native": "Euskara",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "eus.traineddata",
+     "size": 5175921,
+     "sha1": "6247f975443ec82c219c39e0b5ea76b4833c82fe"
+    },
+    "standard": {
+     "path": "eus.traineddata",
+     "size": 10145441,
+     "sha1": "541e17457927106697754503088b805711232fd7"
+    },
+    "best": {
+     "path": "eus.traineddata",
+     "size": 7933869,
+     "sha1": "1ad03ea7fee8bf4fb144b34568db3cf8cfd57096"
+    }
+   }
+  },
+  {
+   "id": "fao",
+   "kind": "language",
+   "name": "Faroese",
+   "native": "Føroyskt",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "fao.traineddata",
+     "size": 3439772,
+     "sha1": "1b845e73759785908aef57161ae4c86a70cce622"
+    },
+    "standard": {
+     "path": "fao.traineddata",
+     "size": 3439785,
+     "sha1": "bae700b870bec421f405d6dd3a75e78b685050c0"
+    },
+    "best": {
+     "path": "fao.traineddata",
+     "size": 10030003,
+     "sha1": "53ded67d0be8744a32327a8da92ee7b3b20bdcb4"
+    }
+   }
+  },
+  {
+   "id": "fas",
+   "kind": "language",
+   "name": "Persian",
+   "native": "فارسی",
+   "script": "Arabic",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "fas.traineddata",
+     "size": 431500,
+     "sha1": "1a17ee02076107e73abd15d2038389150c8f824f"
+    },
+    "standard": {
+     "path": "fas.traineddata",
+     "size": 561272,
+     "sha1": "a0b9843164d928caad5afb0bd6973c964ba5b0b9"
+    },
+    "best": {
+     "path": "fas.traineddata",
+     "size": 3325955,
+     "sha1": "326a26e8522dce12596fc0de314710c5cc7055d0"
+    }
+   }
+  },
+  {
+   "id": "fil",
+   "kind": "language",
+   "name": "Filipino",
+   "native": "Filipino",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "fil.traineddata",
+     "size": 1841715,
+     "sha1": "785f80decce6ddb6b50bd99f4840414359c806ff"
+    },
+    "standard": {
+     "path": "fil.traineddata",
+     "size": 2509440,
+     "sha1": "4e8d922c4fff8534f151f6a71a5e229523c98a5d"
+    },
+    "best": {
+     "path": "fil.traineddata",
+     "size": 8978743,
+     "sha1": "7fa2c5af5bdd9c9f308a0429727cb55c0dd41ccf"
+    }
+   }
+  },
+  {
+   "id": "fin",
+   "kind": "language",
+   "name": "Finnish",
+   "native": "Suomi",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "fin.traineddata",
+     "size": 7865732,
+     "sha1": "73f92402f1891b9066e0e145f245145a2402105c"
+    },
+    "standard": {
+     "path": "fin.traineddata",
+     "size": 21140513,
+     "sha1": "a0b6d153611c0e15246c85752cbba35e81cf5658"
+    },
+    "best": {
+     "path": "fin.traineddata",
+     "size": 14369979,
+     "sha1": "5896d6214ad70a02b8ce4ef969d9d369398324f7"
+    }
+   }
+  },
+  {
+   "id": "fra",
+   "kind": "language",
+   "name": "French",
+   "native": "Français",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "fra.traineddata",
+     "size": 1130365,
+     "sha1": "d9e2b2160be0d1ca3b8f1bf2730fae476ef3b4a6"
+    },
+    "standard": {
+     "path": "fra.traineddata",
+     "size": 14213351,
+     "sha1": "250c7749ba301ce50c3317631c6a61b03b6410ce"
+    },
+    "best": {
+     "path": "fra.traineddata",
+     "size": 3972885,
+     "sha1": "f73e7dec0669dbac6443d8f83054b8b2a3146729"
+    }
+   }
+  },
+  {
+   "id": "frk",
+   "kind": "language",
+   "name": "Frankish (Fraktur)",
+   "native": "Fraktur",
+   "script": "Fraktur",
+   "historical": true,
+   "files": {
+    "fast": {
+     "path": "frk.traineddata",
+     "size": 20,
+     "sha1": "d473893bcabcef536ed36480f976fcce482bd87c"
+    }
+   }
+  },
+  {
+   "id": "frm",
+   "kind": "language",
+   "name": "Middle French",
+   "native": "Moyen français",
+   "script": "Latin",
+   "historical": true,
+   "files": {
+    "fast": {
+     "path": "frm.traineddata",
+     "size": 2024948,
+     "sha1": "ed06039efef821b78f22c86abb6c5aea7f02461e"
+    },
+    "standard": {
+     "path": "frm.traineddata",
+     "size": 17856636,
+     "sha1": "4a5671ba9dfaa41031da2d16bcfb1c1e29fe4ff9"
+    },
+    "best": {
+     "path": "frm.traineddata",
+     "size": 4043005,
+     "sha1": "b1cf37686d494bcdacd177417ffc3c8ccee1b3e9"
+    }
+   }
+  },
+  {
+   "id": "fry",
+   "kind": "language",
+   "name": "Western Frisian",
+   "native": "Frysk",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "fry.traineddata",
+     "size": 1906018,
+     "sha1": "17199d2c33e201d6ad4003a6c86db5f8f273ddc1"
+    },
+    "standard": {
+     "path": "fry.traineddata",
+     "size": 1906031,
+     "sha1": "8a4b54268e10024f431256701f7ab78899578a39"
+    },
+    "best": {
+     "path": "fry.traineddata",
+     "size": 8442509,
+     "sha1": "e085d033be5d871d74a9244ae3dc629c5bdb8bf3"
+    }
+   }
+  },
+  {
+   "id": "gla",
+   "kind": "language",
+   "name": "Scottish Gaelic",
+   "native": "Gàidhlig",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "gla.traineddata",
+     "size": 3068307,
+     "sha1": "e8bae7f1863dd1872ab7d2b2e7f319874c480e60"
+    },
+    "standard": {
+     "path": "gla.traineddata",
+     "size": 3068320,
+     "sha1": "af3f2f03291f32b7b83753376e9a989f93f35561"
+    },
+    "best": {
+     "path": "gla.traineddata",
+     "size": 9599424,
+     "sha1": "cef7956da4065d023625e759ff9e84a21598b9f5"
+    }
+   }
+  },
+  {
+   "id": "gle",
+   "kind": "language",
+   "name": "Irish",
+   "native": "Gaeilge",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "gle.traineddata",
+     "size": 1181824,
+     "sha1": "a7abc7be9aadc862b31ab7c7bc672051cd0245fb"
+    },
+    "standard": {
+     "path": "gle.traineddata",
+     "size": 4664254,
+     "sha1": "c508b329ea9e2eab2968b6a73dd5c631072f4088"
+    },
+    "best": {
+     "path": "gle.traineddata",
+     "size": 3942458,
+     "sha1": "32f0536d856fa407650e819e31c7a16978bf971e"
+    }
+   }
+  },
+  {
+   "id": "glg",
+   "kind": "language",
+   "name": "Galician",
+   "native": "Galego",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "glg.traineddata",
+     "size": 2554555,
+     "sha1": "7bc00b38f40f8de1575397f7d05387e5fbbacca4"
+    },
+    "standard": {
+     "path": "glg.traineddata",
+     "size": 8074927,
+     "sha1": "45743ab5f7e79e728ea3fe4ce55e66c52ce04175"
+    },
+    "best": {
+     "path": "glg.traineddata",
+     "size": 12709487,
+     "sha1": "ed95a43108559b215a43ffce9f58108326028d3c"
+    }
+   }
+  },
+  {
+   "id": "grc",
+   "kind": "language",
+   "name": "Ancient Greek",
+   "native": "Ἑλληνική",
+   "script": "Greek",
+   "historical": true,
+   "files": {
+    "fast": {
+     "path": "grc.traineddata",
+     "size": 2246328,
+     "sha1": "e94990006fc18e88ab120e7ca6681cc3b290269b"
+    },
+    "standard": {
+     "path": "grc.traineddata",
+     "size": 7428728,
+     "sha1": "a306f3e7ce0bb55ff5a45e4b6c4432180e488d08"
+    },
+    "best": {
+     "path": "grc.traineddata",
+     "size": 5168122,
+     "sha1": "d556abf33b3347f0b7a50c55072fc59619f900aa"
+    }
+   }
+  },
+  {
+   "id": "guj",
+   "kind": "language",
+   "name": "Gujarati",
+   "native": "ગુજરાતી",
+   "script": "Gujarati",
+   "files": {
+    "fast": {
+     "path": "guj.traineddata",
+     "size": 1418394,
+     "sha1": "151b9aad2945e3103118e5d36eee288f631d985a"
+    },
+    "standard": {
+     "path": "guj.traineddata",
+     "size": 1963128,
+     "sha1": "f8567c21069972aca110852f7dd2fb4ddc62148b"
+    },
+    "best": {
+     "path": "guj.traineddata",
+     "size": 8515761,
+     "sha1": "2284f7e1c8aeecd01cc1a4c01315b1d739ba762a"
+    }
+   }
+  },
+  {
+   "id": "hat",
+   "kind": "language",
+   "name": "Haitian Creole",
+   "native": "Kreyòl ayisyen",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "hat.traineddata",
+     "size": 1976902,
+     "sha1": "30d3baeaeef791781d782e58feb415b25921df3f"
+    },
+    "standard": {
+     "path": "hat.traineddata",
+     "size": 3326722,
+     "sha1": "d6025d7d09bfab5fa2c52d1f1a13f4320459d3cc"
+    },
+    "best": {
+     "path": "hat.traineddata",
+     "size": 12128251,
+     "sha1": "0f3d42574c4233a7c67ecda0b0d6329b2271e4f6"
+    }
+   }
+  },
+  {
+   "id": "heb",
+   "kind": "language",
+   "name": "Hebrew",
+   "native": "עברית",
+   "script": "Hebrew",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "heb.traineddata",
+     "size": 961404,
+     "sha1": "7356caf3cddc9c867fe6727e17726727b8284608"
+    },
+    "standard": {
+     "path": "heb.traineddata",
+     "size": 5413459,
+     "sha1": "3463445a64e4c6e985fa3ef158c641d729e31511"
+    },
+    "best": {
+     "path": "heb.traineddata",
+     "size": 3704077,
+     "sha1": "0fc27335b628e0e7992c58804c0437662ec54b06"
+    }
+   }
+  },
+  {
+   "id": "hin",
+   "kind": "language",
+   "name": "Hindi",
+   "native": "हिन्दी",
+   "script": "Devanagari",
+   "files": {
+    "fast": {
+     "path": "hin.traineddata",
+     "size": 1122751,
+     "sha1": "a8f0aaec09378115b12a2c6287c57695d082aea2"
+    },
+    "standard": {
+     "path": "hin.traineddata",
+     "size": 1651010,
+     "sha1": "aa169cf89557769348aba38b9f5ecbcc682db806"
+    },
+    "best": {
+     "path": "hin.traineddata",
+     "size": 11895564,
+     "sha1": "bb1e1c2da68a2b56d74fdf49a9dd53e7198b3302"
+    }
+   }
+  },
+  {
+   "id": "hrv",
+   "kind": "language",
+   "name": "Croatian",
+   "native": "Hrvatski",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "hrv.traineddata",
+     "size": 4103348,
+     "sha1": "6dd4f8638a58eb0663e8f9a80a355c505dcf01a6"
+    },
+    "standard": {
+     "path": "hrv.traineddata",
+     "size": 13797409,
+     "sha1": "0f3604756d8deabaef4b4e244d133b56d726f9c9"
+    },
+    "best": {
+     "path": "hrv.traineddata",
+     "size": 11195424,
+     "sha1": "0c81abc72092231abdd0221279b9f5d963ef649d"
+    }
+   }
+  },
+  {
+   "id": "hun",
+   "kind": "language",
+   "name": "Hungarian",
+   "native": "Magyar",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "hun.traineddata",
+     "size": 5296273,
+     "sha1": "5d24fa8e922d6b57853dcb0cc490060c76643cab"
+    },
+    "standard": {
+     "path": "hun.traineddata",
+     "size": 18051690,
+     "sha1": "750965161e2964523be07fdbbca6ec15c0a3dd2c"
+    },
+    "best": {
+     "path": "hun.traineddata",
+     "size": 12350405,
+     "sha1": "d2cd8ec070f4341f4cf75bdc7da08755c272ffc1"
+    }
+   }
+  },
+  {
+   "id": "hye",
+   "kind": "language",
+   "name": "Armenian",
+   "native": "Հայերեն",
+   "script": "Armenian",
+   "files": {
+    "fast": {
+     "path": "hye.traineddata",
+     "size": 3463717,
+     "sha1": "ec2e2f3adea785e8964b9771871c44349a6e1b40"
+    },
+    "standard": {
+     "path": "hye.traineddata",
+     "size": 3594112,
+     "sha1": "fd7b0b81795288c007139d43f50dd7edec341043"
+    },
+    "best": {
+     "path": "hye.traineddata",
+     "size": 6372242,
+     "sha1": "33938b0d9c2e1befec0e485c75a4e2059c022b0b"
+    }
+   }
+  },
+  {
+   "id": "iku",
+   "kind": "language",
+   "name": "Inuktitut",
+   "native": "ᐃᓄᒃᑎᑐᑦ",
+   "script": "Canadian_Aboriginal",
+   "files": {
+    "fast": {
+     "path": "iku.traineddata",
+     "size": 2802266,
+     "sha1": "6eab87ffe818b5f89baa869c458cb0a6dbed6b2d"
+    },
+    "standard": {
+     "path": "iku.traineddata",
+     "size": 3797385,
+     "sha1": "9aea84d105de89fbb3b064cd66491e4e35713fb2"
+    },
+    "best": {
+     "path": "iku.traineddata",
+     "size": 6139484,
+     "sha1": "b964752686f526da8bbac7f10b78ff069539bd5f"
+    }
+   }
+  },
+  {
+   "id": "ind",
+   "kind": "language",
+   "name": "Indonesian",
+   "native": "Bahasa Indonesia",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "ind.traineddata",
+     "size": 1122661,
+     "sha1": "3013f50cd2af9aceca00e865ed889144865f0848"
+    },
+    "standard": {
+     "path": "ind.traineddata",
+     "size": 8279230,
+     "sha1": "7019b8dc4d3c10a0f92a1f2ee8d954392f5a6cfa"
+    },
+    "best": {
+     "path": "ind.traineddata",
+     "size": 8253606,
+     "sha1": "8df4926187c806b35607519eee0c5a6e970a630a"
+    }
+   }
+  },
+  {
+   "id": "isl",
+   "kind": "language",
+   "name": "Icelandic",
+   "native": "Íslenska",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "isl.traineddata",
+     "size": 2278973,
+     "sha1": "20d3bdf8cb8f2289a1f45aa9cdf4ddf2a22e7462"
+    },
+    "standard": {
+     "path": "isl.traineddata",
+     "size": 9037703,
+     "sha1": "20b20af536bdb996196d96b294283f6fa4768a82"
+    },
+    "best": {
+     "path": "isl.traineddata",
+     "size": 9486436,
+     "sha1": "bbcd030b8113176ab168f8fcc3df66258a5c4b78"
+    }
+   }
+  },
+  {
+   "id": "ita",
+   "kind": "language",
+   "name": "Italian",
+   "native": "Italiano",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "ita.traineddata",
+     "size": 2701314,
+     "sha1": "edbffbe0e51892b240630b5eeabededa7e7c9c4f"
+    },
+    "standard": {
+     "path": "ita.traineddata",
+     "size": 15951669,
+     "sha1": "92ef3007914cc07e23a57fd3b3c6347cee97abf3"
+    },
+    "best": {
+     "path": "ita.traineddata",
+     "size": 8863635,
+     "sha1": "8a09dcab553d22307b8110af0848ed71e5560cc8"
+    }
+   }
+  },
+  {
+   "id": "ita_old",
+   "kind": "language",
+   "name": "Italian (Old)",
+   "native": "Italiano antico",
+   "script": "Latin",
+   "historical": true,
+   "files": {
+    "fast": {
+     "path": "ita_old.traineddata",
+     "size": 3286123,
+     "sha1": "c8a2c3c3d8c82a2d953b0fc64b949c1aa0918c09"
+    },
+    "standard": {
+     "path": "ita_old.traineddata",
+     "size": 17345259,
+     "sha1": "694c68bc27bd25d09275bf79eb05e5178e3c6656"
+    },
+    "best": {
+     "path": "ita_old.traineddata",
+     "size": 9852171,
+     "sha1": "25ead0d26f2f0d81b7e7f3864247a75c88820ed3"
+    }
+   }
+  },
+  {
+   "id": "jav",
+   "kind": "language",
+   "name": "Javanese",
+   "native": "Basa Jawa",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "jav.traineddata",
+     "size": 2982741,
+     "sha1": "3155b8184d50af28dbf8dcbd972e26b388ab1581"
+    },
+    "standard": {
+     "path": "jav.traineddata",
+     "size": 7386965,
+     "sha1": "d1df3d6b91150de5699c696c2a0300698751095b"
+    },
+    "best": {
+     "path": "jav.traineddata",
+     "size": 8650382,
+     "sha1": "81e409548f90e43f4bf6fd50a32463553f743ffd"
+    }
+   }
+  },
+  {
+   "id": "jpn",
+   "kind": "language",
+   "name": "Japanese",
+   "native": "日本語",
+   "script": "Japanese",
+   "files": {
+    "fast": {
+     "path": "jpn.traineddata",
+     "size": 2471260,
+     "sha1": "c4178f89991bde90b7fdc647e3e1901868423bd0"
+    },
+    "standard": {
+     "path": "jpn.traineddata",
+     "size": 35659159,
+     "sha1": "7fd5b76b53b2dca7e49e6fb13f704ee31aa16509"
+    },
+    "best": {
+     "path": "jpn.traineddata",
+     "size": 14330109,
+     "sha1": "d2a8eab80ba3aba7654ac789b82f70b64d1cf051"
+    }
+   }
+  },
+  {
+   "id": "jpn_vert",
+   "kind": "language",
+   "name": "Japanese (vertical)",
+   "native": "日本語（縦書き）",
+   "script": "Japanese",
+   "files": {
+    "fast": {
+     "path": "jpn_vert.traineddata",
+     "size": 3037480,
+     "sha1": "43f38defe4b83588876d0d7a6dee928be1b73af0"
+    },
+    "standard": {
+     "path": "jpn_vert.traineddata",
+     "size": 3039939,
+     "sha1": "b1a31da4ce8e0da4d3849edfbb41650df41ea2db"
+    },
+    "best": {
+     "path": "jpn_vert.traineddata",
+     "size": 14330809,
+     "sha1": "ea8e1ab655d629e7865f289f3a8ea6daeb50bb89"
+    }
+   }
+  },
+  {
+   "id": "kan",
+   "kind": "language",
+   "name": "Kannada",
+   "native": "ಕನ್ನಡ",
+   "script": "Kannada",
+   "files": {
+    "fast": {
+     "path": "kan.traineddata",
+     "size": 3608331,
+     "sha1": "78252baeed24bcf327e62226c321c60242108a24"
+    },
+    "standard": {
+     "path": "kan.traineddata",
+     "size": 3608311,
+     "sha1": "5be4daf6b6fb716f37ffde9c2cf9b06d6b01488c"
+    },
+    "best": {
+     "path": "kan.traineddata",
+     "size": 10233763,
+     "sha1": "8f2e98e1d36ee516a1638522e569d2c4d11ac86d"
+    }
+   }
+  },
+  {
+   "id": "kat",
+   "kind": "language",
+   "name": "Georgian",
+   "native": "ქართული",
+   "script": "Georgian",
+   "files": {
+    "fast": {
+     "path": "kat.traineddata",
+     "size": 2524769,
+     "sha1": "1a3ae11fdd248891dd3fc74f156a0ce246ec1a15"
+    },
+    "standard": {
+     "path": "kat.traineddata",
+     "size": 8744377,
+     "sha1": "5bdabae7939de8ff4ae7a9d5adc74669b02a84df"
+    },
+    "best": {
+     "path": "kat.traineddata",
+     "size": 4487336,
+     "sha1": "8abab366b817b7f39a6330cfb6d90205cd32086e"
+    }
+   }
+  },
+  {
+   "id": "kat_old",
+   "kind": "language",
+   "name": "Georgian (Old)",
+   "native": "ძველი ქართული",
+   "script": "Georgian",
+   "historical": true,
+   "files": {
+    "fast": {
+     "path": "kat_old.traineddata",
+     "size": 423167,
+     "sha1": "f4ae5ab4b3fe4bb3226639d9b23fa71513a40ec8"
+    },
+    "standard": {
+     "path": "kat_old.traineddata",
+     "size": 1082383,
+     "sha1": "53a737cfb517ec65bd3562d028b670b9450523ea"
+    },
+    "best": {
+     "path": "kat_old.traineddata",
+     "size": 3174400,
+     "sha1": "ec7fe2afe5bca3c257d3a692f606ba0bff4b24f9"
+    }
+   }
+  },
+  {
+   "id": "kaz",
+   "kind": "language",
+   "name": "Kazakh",
+   "native": "Қазақ тілі",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "kaz.traineddata",
+     "size": 4734644,
+     "sha1": "f889e2b8ffd093d4f2dff8ffca2fa0b73296c028"
+    },
+    "standard": {
+     "path": "kaz.traineddata",
+     "size": 9263539,
+     "sha1": "9f66a948a05545b1947bb3c02eec8ea38f643eaf"
+    },
+    "best": {
+     "path": "kaz.traineddata",
+     "size": 7528853,
+     "sha1": "ef5f6c521b066935bf8a8d5c4d4c7e3436ee3315"
+    }
+   }
+  },
+  {
+   "id": "khm",
+   "kind": "language",
+   "name": "Khmer",
+   "native": "ខ្មែរ",
+   "script": "Khmer",
+   "files": {
+    "fast": {
+     "path": "khm.traineddata",
+     "size": 1446926,
+     "sha1": "d466dc2a7e35bf90cb7b54364985703728398687"
+    },
+    "standard": {
+     "path": "khm.traineddata",
+     "size": 1446906,
+     "sha1": "c6af44581b9e517e480b79b7bea0b6857b91b1aa"
+    },
+    "best": {
+     "path": "khm.traineddata",
+     "size": 8104332,
+     "sha1": "4b5ab11f50df8205657f407f027a2a25edcbe6f1"
+    }
+   }
+  },
+  {
+   "id": "kir",
+   "kind": "language",
+   "name": "Kyrgyz",
+   "native": "Кыргызча",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "kir.traineddata",
+     "size": 9928497,
+     "sha1": "3e04f2954f33dd021b95de4befffb68904d9e142"
+    },
+    "standard": {
+     "path": "kir.traineddata",
+     "size": 15430595,
+     "sha1": "388778a7f54f2b36a58167c088e720f933be6ec0"
+    },
+    "best": {
+     "path": "kir.traineddata",
+     "size": 11948344,
+     "sha1": "77c0efe7dfe613507717dad6a26172f7e5bb5733"
+    }
+   }
+  },
+  {
+   "id": "kmr",
+   "kind": "language",
+   "name": "Kurdish (Kurmanji)",
+   "native": "Kurdî",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "kmr.traineddata",
+     "size": 3568615,
+     "sha1": "d1afefb7c5a67e273c6612aba77753021506b557"
+    },
+    "standard": {
+     "path": "kmr.traineddata",
+     "size": 3568645,
+     "sha1": "1f7671f19acdfb3a3ca6993701e5068118138d69"
+    },
+    "best": {
+     "path": "kmr.traineddata",
+     "size": 10196464,
+     "sha1": "fa1780bb1b0c31eab4f17de9d3ee23f6a4cb6e42"
+    }
+   }
+  },
+  {
+   "id": "kor",
+   "kind": "language",
+   "name": "Korean",
+   "native": "한국어",
+   "script": "Hangul",
+   "files": {
+    "fast": {
+     "path": "kor.traineddata",
+     "size": 1677415,
+     "sha1": "60986d44497689f3abace0b148199476d93292e1"
+    },
+    "standard": {
+     "path": "kor.traineddata",
+     "size": 15317715,
+     "sha1": "cc689b2b2569fdfadd68b55b3914f68c004f5253"
+    },
+    "best": {
+     "path": "kor.traineddata",
+     "size": 12528128,
+     "sha1": "c82615b5228c9981c33a0985b32224d97b7fb43a"
+    }
+   }
+  },
+  {
+   "id": "kor_vert",
+   "kind": "language",
+   "name": "Korean (vertical)",
+   "native": "한국어 (세로쓰기)",
+   "script": "Hangul",
+   "files": {
+    "fast": {
+     "path": "kor_vert.traineddata",
+     "size": 1113715,
+     "sha1": "ea0a4963591f153a21c8f237de2a1c644b57f2b9"
+    },
+    "standard": {
+     "path": "kor_vert.traineddata",
+     "size": 1128590,
+     "sha1": "016065ca0641b03c43ba2676347a500488300fe6"
+    },
+    "best": {
+     "path": "kor_vert.traineddata",
+     "size": 3964469,
+     "sha1": "8d5ee900d7cb7b874cb46d615b7873969e783cd1"
+    }
+   }
+  },
+  {
+   "id": "lao",
+   "kind": "language",
+   "name": "Lao",
+   "native": "ລາວ",
+   "script": "Lao",
+   "files": {
+    "fast": {
+     "path": "lao.traineddata",
+     "size": 6386744,
+     "sha1": "10bd41ae9352889f85a489eb3183eb0cbebc2516"
+    },
+    "standard": {
+     "path": "lao.traineddata",
+     "size": 7055204,
+     "sha1": "6c70a236adebda5f63536fe63304b9bcf1fd517f"
+    },
+    "best": {
+     "path": "lao.traineddata",
+     "size": 13532551,
+     "sha1": "bdd2715bd1f76852b9430997eef890495e8637ef"
+    }
+   }
+  },
+  {
+   "id": "lat",
+   "kind": "language",
+   "name": "Latin",
+   "native": "Latina",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "lat.traineddata",
+     "size": 3187463,
+     "sha1": "30dab6a24339f262d1eb21a3ee272d16c46aeba3"
+    },
+    "standard": {
+     "path": "lat.traineddata",
+     "size": 9215366,
+     "sha1": "5ccd52da62fc14472f1981598b0cf5f936a2f6e2"
+    },
+    "best": {
+     "path": "lat.traineddata",
+     "size": 9705145,
+     "sha1": "02b4059d9a5e53d110b072729183d63472d47ec9"
+    }
+   }
+  },
+  {
+   "id": "lav",
+   "kind": "language",
+   "name": "Latvian",
+   "native": "Latviešu",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "lav.traineddata",
+     "size": 2717247,
+     "sha1": "71d925c8b6c73980157fd0128412b46e6e8396b5"
+    },
+    "standard": {
+     "path": "lav.traineddata",
+     "size": 10635271,
+     "sha1": "2735c157d6aa261b68531063d0c733691a76c83a"
+    },
+    "best": {
+     "path": "lav.traineddata",
+     "size": 5623473,
+     "sha1": "bb98786317620461b8253ee5c3f498f4ff9da6ef"
+    }
+   }
+  },
+  {
+   "id": "lit",
+   "kind": "language",
+   "name": "Lithuanian",
+   "native": "Lietuvių",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "lit.traineddata",
+     "size": 3154896,
+     "sha1": "af9e2b3cd6a65650206b7d89f1b93b51683b9692"
+    },
+    "standard": {
+     "path": "lit.traineddata",
+     "size": 12629538,
+     "sha1": "fae4c3669c91c79d2b1ab787ec2108dfd091d391"
+    },
+    "best": {
+     "path": "lit.traineddata",
+     "size": 10252680,
+     "sha1": "1f0b242ee68123ffbfe9eb63e90b2f6e4803c230"
+    }
+   }
+  },
+  {
+   "id": "ltz",
+   "kind": "language",
+   "name": "Luxembourgish",
+   "native": "Lëtzebuergesch",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "ltz.traineddata",
+     "size": 2606426,
+     "sha1": "c1ac5b922bbcad34b2654ba471c0a752c0397404"
+    },
+    "standard": {
+     "path": "ltz.traineddata",
+     "size": 2606439,
+     "sha1": "7aa29169a8dc209b960daf0c2a19742e24a6e278"
+    },
+    "best": {
+     "path": "ltz.traineddata",
+     "size": 12721945,
+     "sha1": "8f4b19a1c6e84cae7255cdc74cb2377724816d68"
+    }
+   }
+  },
+  {
+   "id": "mal",
+   "kind": "language",
+   "name": "Malayalam",
+   "native": "മലയാളം",
+   "script": "Malayalam",
+   "files": {
+    "fast": {
+     "path": "mal.traineddata",
+     "size": 5275996,
+     "sha1": "70e96f02cbc2f26630225112cd323a7f0b6ccdf3"
+    },
+    "standard": {
+     "path": "mal.traineddata",
+     "size": 5953416,
+     "sha1": "d9dbf0471ba60dcec41333e59ac858c6a519b4c7"
+    },
+    "best": {
+     "path": "mal.traineddata",
+     "size": 12524967,
+     "sha1": "349b089a477374a6d3bc535f99c0c734b9275a71"
+    }
+   }
+  },
+  {
+   "id": "mar",
+   "kind": "language",
+   "name": "Marathi",
+   "native": "मराठी",
+   "script": "Devanagari",
+   "files": {
+    "fast": {
+     "path": "mar.traineddata",
+     "size": 2118233,
+     "sha1": "79138fadcdb256ec7b59e3bf9df18bd5fb492bee"
+    },
+    "standard": {
+     "path": "mar.traineddata",
+     "size": 3193116,
+     "sha1": "21b2679a0c7e0acbc436eef41edd6928f87897ba"
+    },
+    "best": {
+     "path": "mar.traineddata",
+     "size": 13437670,
+     "sha1": "93d5e21d8c2eeeff34f7865bdef3c87fe472f26a"
+    }
+   }
+  },
+  {
+   "id": "mkd",
+   "kind": "language",
+   "name": "Macedonian",
+   "native": "Македонски",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "mkd.traineddata",
+     "size": 1600188,
+     "sha1": "fb0b245fb9ec61696e818887a70d8413b2914905"
+    },
+    "standard": {
+     "path": "mkd.traineddata",
+     "size": 5323418,
+     "sha1": "303578a7aa1eaf3c1b0ff5f3494d9de5cb7ecd36"
+    },
+    "best": {
+     "path": "mkd.traineddata",
+     "size": 3453054,
+     "sha1": "24be6b1287c8675b747a512c3f71e6609f813a36"
+    }
+   }
+  },
+  {
+   "id": "mlt",
+   "kind": "language",
+   "name": "Maltese",
+   "native": "Malti",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "mlt.traineddata",
+     "size": 2308796,
+     "sha1": "4242f9cd016987f16feb06973e988eced9604787"
+    },
+    "standard": {
+     "path": "mlt.traineddata",
+     "size": 7426902,
+     "sha1": "712765599364625897134f589a992c1729100846"
+    },
+    "best": {
+     "path": "mlt.traineddata",
+     "size": 5060029,
+     "sha1": "c53d788d276525896ee79609b97a94da06e33b4a"
+    }
+   }
+  },
+  {
+   "id": "mon",
+   "kind": "language",
+   "name": "Mongolian",
+   "native": "Монгол",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "mon.traineddata",
+     "size": 2137042,
+     "sha1": "2ef212c519edc66ff2508f48dbe1bb836a4ea274"
+    },
+    "standard": {
+     "path": "mon.traineddata",
+     "size": 2137055,
+     "sha1": "a7be4dd6c6ab13e2ac3edc1e540d0df97d8ee279"
+    },
+    "best": {
+     "path": "mon.traineddata",
+     "size": 8646663,
+     "sha1": "d56f13ede00ec99bda944c87cb62e5b6306be7d3"
+    }
+   }
+  },
+  {
+   "id": "mri",
+   "kind": "language",
+   "name": "Māori",
+   "native": "Te Reo Māori",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "mri.traineddata",
+     "size": 862973,
+     "sha1": "eab6b1a98e4b6ed510d6443a5e3d14519da3b338"
+    },
+    "standard": {
+     "path": "mri.traineddata",
+     "size": 862986,
+     "sha1": "5047877b26bfe4d7207cdad3c3503c3edc1b8315"
+    },
+    "best": {
+     "path": "mri.traineddata",
+     "size": 3610177,
+     "sha1": "55e52377e078992701d91d36790b21c6731c5514"
+    }
+   }
+  },
+  {
+   "id": "msa",
+   "kind": "language",
+   "name": "Malay",
+   "native": "Bahasa Melayu",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "msa.traineddata",
+     "size": 1747801,
+     "sha1": "f0e2b8bef0a681f09baac99a418529205ee80201"
+    },
+    "standard": {
+     "path": "msa.traineddata",
+     "size": 8243366,
+     "sha1": "406d26835bd9ad47767f387d5fa632a0a84c2adc"
+    },
+    "best": {
+     "path": "msa.traineddata",
+     "size": 8230552,
+     "sha1": "c4816abcc62dab52fe2bb74518b3927fb664e2c8"
+    }
+   }
+  },
+  {
+   "id": "mya",
+   "kind": "language",
+   "name": "Burmese",
+   "native": "မြန်မာ",
+   "script": "Myanmar",
+   "files": {
+    "fast": {
+     "path": "mya.traineddata",
+     "size": 4640561,
+     "sha1": "cf28ddca604dc7f46bc34f2f4c6a193a0706c03b"
+    },
+    "standard": {
+     "path": "mya.traineddata",
+     "size": 4640591,
+     "sha1": "0075bb6f9daf0273d2f838b78da3c8bdc5a40799"
+    },
+    "best": {
+     "path": "mya.traineddata",
+     "size": 14971060,
+     "sha1": "4adbb96ab500fb339f988de33eb8bb5717e8e6a6"
+    }
+   }
+  },
+  {
+   "id": "nep",
+   "kind": "language",
+   "name": "Nepali",
+   "native": "नेपाली",
+   "script": "Devanagari",
+   "files": {
+    "fast": {
+     "path": "nep.traineddata",
+     "size": 1002911,
+     "sha1": "948e365b55f9fe8179dde2ff0134feffb210496e"
+    },
+    "standard": {
+     "path": "nep.traineddata",
+     "size": 2189424,
+     "sha1": "98e530c8356872f32f7d98a2c09b174277bbd1ed"
+    },
+    "best": {
+     "path": "nep.traineddata",
+     "size": 12387399,
+     "sha1": "2e552631af6d03efb9700819c2302481e31f27d3"
+    }
+   }
+  },
+  {
+   "id": "nld",
+   "kind": "language",
+   "name": "Dutch",
+   "native": "Nederlands",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "nld.traineddata",
+     "size": 6050296,
+     "sha1": "53ce95a9c2488a9a0228939944a184157373d0ae"
+    },
+    "standard": {
+     "path": "nld.traineddata",
+     "size": 23163950,
+     "sha1": "db30235cd1a3f68be97895b735e5386a868d3ae1"
+    },
+    "best": {
+     "path": "nld.traineddata",
+     "size": 8903736,
+     "sha1": "e4d30d0e558bab61d618b60722764a1a30596a04"
+    }
+   }
+  },
+  {
+   "id": "nor",
+   "kind": "language",
+   "name": "Norwegian",
+   "native": "Norsk",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "nor.traineddata",
+     "size": 3610079,
+     "sha1": "9209df2c9904c127437c07e16c287cdefd024e7c"
+    },
+    "standard": {
+     "path": "nor.traineddata",
+     "size": 12397893,
+     "sha1": "f2ce26114b63edb4f18ac3ddf49a16502ce54458"
+    },
+    "best": {
+     "path": "nor.traineddata",
+     "size": 14312333,
+     "sha1": "8913672c357f44d44b40540dfce7d0469fb7f991"
+    }
+   }
+  },
+  {
+   "id": "oci",
+   "kind": "language",
+   "name": "Occitan",
+   "native": "Occitan",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "oci.traineddata",
+     "size": 6322087,
+     "sha1": "4017d4405b09333f22a3de2a4d30cf009bdb4a9b"
+    },
+    "standard": {
+     "path": "oci.traineddata",
+     "size": 6322100,
+     "sha1": "614c489e10f1bdff83ed0900760ab717b8d3eb7e"
+    },
+    "best": {
+     "path": "oci.traineddata",
+     "size": 12917692,
+     "sha1": "59da8803d1842ac8a2377d70cc47752fc25f0e17"
+    }
+   }
+  },
+  {
+   "id": "ori",
+   "kind": "language",
+   "name": "Odia",
+   "native": "ଓଡ଼ିଆ",
+   "script": "Oriya",
+   "files": {
+    "fast": {
+     "path": "ori.traineddata",
+     "size": 1480066,
+     "sha1": "ae0f9ed13d5c9ad4a4de57c7266c434b83a9f583"
+    },
+    "standard": {
+     "path": "ori.traineddata",
+     "size": 1480096,
+     "sha1": "1062bf0734201cf1e9be51c2e1d733d570abc2f9"
+    },
+    "best": {
+     "path": "ori.traineddata",
+     "size": 8110602,
+     "sha1": "7cf73f62541de3eac181453614983e13d1dea0a6"
+    }
+   }
+  },
+  {
+   "id": "osd",
+   "kind": "special",
+   "name": "Orientation and script detection",
+   "native": "OSD",
+   "script": "Common",
+   "files": {
+    "fast": {
+     "path": "osd.traineddata",
+     "size": 10562727,
+     "sha1": "527457ca8f8fe1fda7c2f88bce3c0e4be12be9d0"
+    },
+    "standard": {
+     "path": "osd.traineddata",
+     "size": 10562874,
+     "sha1": "183644aa5754fd5be0eaad08dc35d3cd68ccd8e4"
+    },
+    "best": {
+     "path": "osd.traineddata",
+     "size": 10562727,
+     "sha1": "527457ca8f8fe1fda7c2f88bce3c0e4be12be9d0"
+    }
+   }
+  },
+  {
+   "id": "pan",
+   "kind": "language",
+   "name": "Punjabi",
+   "native": "ਪੰਜਾਬੀ",
+   "script": "Gurmukhi",
+   "files": {
+    "fast": {
+     "path": "pan.traineddata",
+     "size": 497721,
+     "sha1": "d4f00533a6c76ce4045aa6ad40b39f47eeaa333f"
+    },
+    "standard": {
+     "path": "pan.traineddata",
+     "size": 1698789,
+     "sha1": "328f806ae121f8070d1c0d7a8ad9149a82a30ecc"
+    },
+    "best": {
+     "path": "pan.traineddata",
+     "size": 11893154,
+     "sha1": "bb8e64abf7cb56938dce621c149bdc20a9bbee03"
+    }
+   }
+  },
+  {
+   "id": "pol",
+   "kind": "language",
+   "name": "Polish",
+   "native": "Polski",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "pol.traineddata",
+     "size": 4765518,
+     "sha1": "2382f568f0ce0c4c0a7f4380a291255514e5e97f"
+    },
+    "standard": {
+     "path": "pol.traineddata",
+     "size": 19344135,
+     "sha1": "fba79589cd619c21cb5989ec8be2388f1963b52f"
+    },
+    "best": {
+     "path": "pol.traineddata",
+     "size": 11978867,
+     "sha1": "6c149bd1f9bc6da3948ebc81be1a0d9de0a597f4"
+    }
+   }
+  },
+  {
+   "id": "por",
+   "kind": "language",
+   "name": "Portuguese",
+   "native": "Português",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "por.traineddata",
+     "size": 1982756,
+     "sha1": "e9f373e95c66b4bf557c263721ef31f78e5bc301"
+    },
+    "standard": {
+     "path": "por.traineddata",
+     "size": 15336931,
+     "sha1": "992bb0f4cd4d36cae179b9497bec56873e82eaf2"
+    },
+    "best": {
+     "path": "por.traineddata",
+     "size": 8159939,
+     "sha1": "01743fdba931e706f79d86620ce18424036220f2"
+    }
+   }
+  },
+  {
+   "id": "pus",
+   "kind": "language",
+   "name": "Pashto",
+   "native": "پښتو",
+   "script": "Arabic",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "pus.traineddata",
+     "size": 1772087,
+     "sha1": "220cdf92efdc76a227439c0b8734196af9743b98"
+    },
+    "standard": {
+     "path": "pus.traineddata",
+     "size": 1772117,
+     "sha1": "696b52f7d576b9d7684b2ebca637cc2686f606d8"
+    },
+    "best": {
+     "path": "pus.traineddata",
+     "size": 11987930,
+     "sha1": "18c502919b3c031cca8cc219ac54cbea90a12bdf"
+    }
+   }
+  },
+  {
+   "id": "que",
+   "kind": "language",
+   "name": "Quechua",
+   "native": "Runasimi",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "que.traineddata",
+     "size": 5026336,
+     "sha1": "d80c1f308973b3129183843759f23fdcb1c5c2be"
+    },
+    "standard": {
+     "path": "que.traineddata",
+     "size": 5026349,
+     "sha1": "ea481c6f01e6792bf358cd413a5453562d248827"
+    },
+    "best": {
+     "path": "que.traineddata",
+     "size": 10774587,
+     "sha1": "8f10669b361bdfc1924938c361ba7b6db90f9e51"
+    }
+   }
+  },
+  {
+   "id": "ron",
+   "kind": "language",
+   "name": "Romanian",
+   "native": "Română",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "ron.traineddata",
+     "size": 2376323,
+     "sha1": "04cd2bc7b471431354e9446e973f3472f442e189"
+    },
+    "standard": {
+     "path": "ron.traineddata",
+     "size": 11008634,
+     "sha1": "df596d431da3c68cdb98ebefa441959ea139d360"
+    },
+    "best": {
+     "path": "ron.traineddata",
+     "size": 9595755,
+     "sha1": "cafc0e00a05a68175c46c56f6ef3d717231878c2"
+    }
+   }
+  },
+  {
+   "id": "rus",
+   "kind": "language",
+   "name": "Russian",
+   "native": "Русский",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "rus.traineddata",
+     "size": 3861738,
+     "sha1": "b146cb2263acbc6383f8e92ea0ce759537687bb8"
+    },
+    "standard": {
+     "path": "rus.traineddata",
+     "size": 19920885,
+     "sha1": "8b71c2d3814369d85f8ca75e7a265aaa3d3ab9ae"
+    },
+    "best": {
+     "path": "rus.traineddata",
+     "size": 15301764,
+     "sha1": "702e3c43c863cf3325002c9d2cc38045e01314a9"
+    }
+   }
+  },
+  {
+   "id": "san",
+   "kind": "language",
+   "name": "Sanskrit",
+   "native": "संस्कृतम्",
+   "script": "Devanagari",
+   "files": {
+    "fast": {
+     "path": "san.traineddata",
+     "size": 12404677,
+     "sha1": "3df043f3247fd41a21ac47c3b199bc87643e984b"
+    },
+    "standard": {
+     "path": "san.traineddata",
+     "size": 12404680,
+     "sha1": "7678f930a7bb1973aa0eaf55c4b79aba46122fe5"
+    },
+    "best": {
+     "path": "san.traineddata",
+     "size": 15136202,
+     "sha1": "41a7c21605b0b8e2fd636a38e2969cb606162f06"
+    }
+   }
+  },
+  {
+   "id": "script/Arabic",
+   "kind": "script",
+   "name": "Arabic script",
+   "native": "العربية",
+   "script": "Arabic",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "script/Arabic.traineddata",
+     "size": 9311038,
+     "sha1": "4d4bac05b8be69aafb537d3a753efec6be473953"
+    },
+    "standard": {
+     "path": "script/Arabic.traineddata",
+     "size": 10021388,
+     "sha1": "9ae8b5a1ff45c4aadb57d9f57bb1bbc4507f9821"
+    },
+    "best": {
+     "path": "script/Arabic.traineddata",
+     "size": 17095279,
+     "sha1": "54a6fd7e612bf839169eca536c7680bd5069331a"
+    }
+   }
+  },
+  {
+   "id": "script/Armenian",
+   "kind": "script",
+   "name": "Armenian script",
+   "native": "Հայերեն",
+   "script": "Armenian",
+   "files": {
+    "fast": {
+     "path": "script/Armenian.traineddata",
+     "size": 7879909,
+     "sha1": "7e4cf10f1fb571dbce0afea837db15cd11b44f39"
+    },
+    "standard": {
+     "path": "script/Armenian.traineddata",
+     "size": 8416947,
+     "sha1": "e75f51af18526e3444cee396351bd6f0683b4817"
+    },
+    "best": {
+     "path": "script/Armenian.traineddata",
+     "size": 18908681,
+     "sha1": "fbc3aa2e54701a7f5d096cdd85c4ede5c955d4c6"
+    }
+   }
+  },
+  {
+   "id": "script/Bengali",
+   "kind": "script",
+   "name": "Bengali script",
+   "native": "বাংলা লিপি",
+   "script": "Bengali",
+   "files": {
+    "fast": {
+     "path": "script/Bengali.traineddata",
+     "size": 5712242,
+     "sha1": "a1b888e492320fb9b941dbf0d7fe9d767e5f6a42"
+    },
+    "standard": {
+     "path": "script/Bengali.traineddata",
+     "size": 6248306,
+     "sha1": "17427fba6bef5fd387d2773b8743dddd991938a4"
+    },
+    "best": {
+     "path": "script/Bengali.traineddata",
+     "size": 16711376,
+     "sha1": "8b0d80bd54d57bf4b762f9706e33cc50de0ce81d"
+    }
+   }
+  },
+  {
+   "id": "script/Canadian_Aboriginal",
+   "kind": "script",
+   "name": "Canadian Aboriginal syllabics",
+   "native": "ᑲᓇᑕ",
+   "script": "Canadian_Aboriginal",
+   "files": {
+    "fast": {
+     "path": "script/Canadian_Aboriginal.traineddata",
+     "size": 7180795,
+     "sha1": "9ba41b35b6b06892657a61dd33003bc8a0a9483a"
+    },
+    "standard": {
+     "path": "script/Canadian_Aboriginal.traineddata",
+     "size": 7180795,
+     "sha1": "9ba41b35b6b06892657a61dd33003bc8a0a9483a"
+    },
+    "best": {
+     "path": "script/Canadian_Aboriginal.traineddata",
+     "size": 15184388,
+     "sha1": "283e8f8f8a15e7a19a92e31113a4b2a534f7ad88"
+    }
+   }
+  },
+  {
+   "id": "script/Cherokee",
+   "kind": "script",
+   "name": "Cherokee script",
+   "native": "ᏣᎳᎩ",
+   "script": "Cherokee",
+   "files": {
+    "fast": {
+     "path": "script/Cherokee.traineddata",
+     "size": 4231619,
+     "sha1": "94834e6e395e97209c59846dc78320e830f67a12"
+    },
+    "standard": {
+     "path": "script/Cherokee.traineddata",
+     "size": 4231619,
+     "sha1": "94834e6e395e97209c59846dc78320e830f67a12"
+    },
+    "best": {
+     "path": "script/Cherokee.traineddata",
+     "size": 7126553,
+     "sha1": "aa926b34c60bfd65947369c10280d15563612c2c"
+    }
+   }
+  },
+  {
+   "id": "script/Cyrillic",
+   "kind": "script",
+   "name": "Cyrillic script",
+   "native": "Кириллица",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "script/Cyrillic.traineddata",
+     "size": 29252466,
+     "sha1": "1901a7483cccad6c43d1052bb40d754ae53694b4"
+    },
+    "standard": {
+     "path": "script/Cyrillic.traineddata",
+     "size": 29936292,
+     "sha1": "4d85e1e5cbb90ba6e093c96a3d21f30efad78e96"
+    },
+    "best": {
+     "path": "script/Cyrillic.traineddata",
+     "size": 36730735,
+     "sha1": "e59e62b1cfe708339004436d8af2a965684e5250"
+    }
+   }
+  },
+  {
+   "id": "script/Devanagari",
+   "kind": "script",
+   "name": "Devanagari script",
+   "native": "देवनागरी",
+   "script": "Devanagari",
+   "files": {
+    "fast": {
+     "path": "script/Devanagari.traineddata",
+     "size": 17943870,
+     "sha1": "3c33bd676b0ae7a480ec1c1f5ebdd13513aa5433"
+    },
+    "standard": {
+     "path": "script/Devanagari.traineddata",
+     "size": 18926275,
+     "sha1": "376f81db3fcf1a979b009c1cb4efe278dcb83a8b"
+    },
+    "best": {
+     "path": "script/Devanagari.traineddata",
+     "size": 28561664,
+     "sha1": "ccc9f09fee2bfa35fd0c0a781c02e1f185d24af5"
+    }
+   }
+  },
+  {
+   "id": "script/Ethiopic",
+   "kind": "script",
+   "name": "Ethiopic script",
+   "native": "ግዕዝ",
+   "script": "Ethiopic",
+   "files": {
+    "fast": {
+     "path": "script/Ethiopic.traineddata",
+     "size": 9074416,
+     "sha1": "e6c0944e630c580f4a9d6d4a8ebeaeaca3583164"
+    },
+    "standard": {
+     "path": "script/Ethiopic.traineddata",
+     "size": 9074416,
+     "sha1": "e6c0944e630c580f4a9d6d4a8ebeaeaca3583164"
+    },
+    "best": {
+     "path": "script/Ethiopic.traineddata",
+     "size": 11211460,
+     "sha1": "36183266417bd95eaa790d4fe443fd49d95d1ff9"
+    }
+   }
+  },
+  {
+   "id": "script/Fraktur",
+   "kind": "script",
+   "name": "Fraktur script",
+   "native": "Fraktur",
+   "script": "Fraktur",
+   "files": {
+    "fast": {
+     "path": "script/Fraktur.traineddata",
+     "size": 10915632,
+     "sha1": "28262227524b894a1f283e8edd2245f11d9e3e9f"
+    },
+    "standard": {
+     "path": "script/Fraktur.traineddata",
+     "size": 10915632,
+     "sha1": "28262227524b894a1f283e8edd2245f11d9e3e9f"
+    },
+    "best": {
+     "path": "script/Fraktur.traineddata",
+     "size": 17613343,
+     "sha1": "9b477389c81768dc95f82bbb6de2e5ff39be278e"
+    }
+   }
+  },
+  {
+   "id": "script/Georgian",
+   "kind": "script",
+   "name": "Georgian script",
+   "native": "ქართული",
+   "script": "Georgian",
+   "files": {
+    "fast": {
+     "path": "script/Georgian.traineddata",
+     "size": 6949865,
+     "sha1": "77511502fa8dd8d1aec6700b697bdd3cc501a78d"
+    },
+    "standard": {
+     "path": "script/Georgian.traineddata",
+     "size": 6949865,
+     "sha1": "77511502fa8dd8d1aec6700b697bdd3cc501a78d"
+    },
+    "best": {
+     "path": "script/Georgian.traineddata",
+     "size": 13806109,
+     "sha1": "f08c67da97d487d583a5df8e81ee2f63577acc20"
+    }
+   }
+  },
+  {
+   "id": "script/Greek",
+   "kind": "script",
+   "name": "Greek script",
+   "native": "Ελληνικά",
+   "script": "Greek",
+   "files": {
+    "fast": {
+     "path": "script/Greek.traineddata",
+     "size": 3041556,
+     "sha1": "0fdbf7f0eb07e1c4a72f580afba84cd85cafc177"
+    },
+    "standard": {
+     "path": "script/Greek.traineddata",
+     "size": 3748948,
+     "sha1": "2b318cfd5aef5b598038fbf327ac0753a505a09d"
+    },
+    "best": {
+     "path": "script/Greek.traineddata",
+     "size": 10634749,
+     "sha1": "618ca5f0528510996a4e5c3711253299ad1938d3"
+    }
+   }
+  },
+  {
+   "id": "script/Gujarati",
+   "kind": "script",
+   "name": "Gujarati script",
+   "native": "ગુજરાતી લિપિ",
+   "script": "Gujarati",
+   "files": {
+    "fast": {
+     "path": "script/Gujarati.traineddata",
+     "size": 5017100,
+     "sha1": "9f203b6620b479149fe022553278a48032c87f21"
+    },
+    "standard": {
+     "path": "script/Gujarati.traineddata",
+     "size": 5017100,
+     "sha1": "3e0679d53e087369d295eaaae918105a3e58b7cb"
+    },
+    "best": {
+     "path": "script/Gujarati.traineddata",
+     "size": 7074537,
+     "sha1": "071dbf3233ee9dd58b1daf725123b41e3c268903"
+    }
+   }
+  },
+  {
+   "id": "script/Gurmukhi",
+   "kind": "script",
+   "name": "Gurmukhi script",
+   "native": "ਗੁਰਮੁਖੀ",
+   "script": "Gurmukhi",
+   "files": {
+    "fast": {
+     "path": "script/Gurmukhi.traineddata",
+     "size": 4213597,
+     "sha1": "36e1161b20dac2826f80c7e27f753670177116a2"
+    },
+    "standard": {
+     "path": "script/Gurmukhi.traineddata",
+     "size": 4906703,
+     "sha1": "18817c6c514412b3e17ec1701033688d17511627"
+    },
+    "best": {
+     "path": "script/Gurmukhi.traineddata",
+     "size": 11642032,
+     "sha1": "9e9a6dc8823e4c09b414a196e2284af712031183"
+    }
+   }
+  },
+  {
+   "id": "script/HanS",
+   "kind": "script",
+   "name": "Han (Simplified) script",
+   "native": "简体汉字",
+   "script": "Han",
+   "files": {
+    "fast": {
+     "path": "script/HanS.traineddata",
+     "size": 5972903,
+     "sha1": "41d7386cacc0faf19b381f9bba035cb3bcc7f8f9"
+    },
+    "standard": {
+     "path": "script/HanS.traineddata",
+     "size": 5972903,
+     "sha1": "41d7386cacc0faf19b381f9bba035cb3bcc7f8f9"
+    },
+    "best": {
+     "path": "script/HanS.traineddata",
+     "size": 16633038,
+     "sha1": "06ae4a541a1547848967be63c1db53f342437bb5"
+    }
+   }
+  },
+  {
+   "id": "script/HanS_vert",
+   "kind": "script",
+   "name": "Han (Simplified",
+   "native": "简体汉字（竖排）",
+   "script": "Han",
+   "files": {
+    "fast": {
+     "path": "script/HanS_vert.traineddata",
+     "size": 5429738,
+     "sha1": "a0464cb0478f089f00cbfa715a15ba5aba5d0e37"
+    },
+    "standard": {
+     "path": "script/HanS_vert.traineddata",
+     "size": 5429738,
+     "sha1": "a0464cb0478f089f00cbfa715a15ba5aba5d0e37"
+    },
+    "best": {
+     "path": "script/HanS_vert.traineddata",
+     "size": 12320913,
+     "sha1": "efe174f4800b5d5e9c40cb98938bec754283176c"
+    }
+   }
+  },
+  {
+   "id": "script/HanT",
+   "kind": "script",
+   "name": "Han (Traditional) script",
+   "native": "繁體漢字",
+   "script": "Han",
+   "files": {
+    "fast": {
+     "path": "script/HanT.traineddata",
+     "size": 5448070,
+     "sha1": "ac8c8e97a2e75db8afd1a843527f350737973435"
+    },
+    "standard": {
+     "path": "script/HanT.traineddata",
+     "size": 5448070,
+     "sha1": "ac8c8e97a2e75db8afd1a843527f350737973435"
+    },
+    "best": {
+     "path": "script/HanT.traineddata",
+     "size": 12344619,
+     "sha1": "2f777647f54355c1c6168ea78de9e272f7674cb4"
+    }
+   }
+  },
+  {
+   "id": "script/HanT_vert",
+   "kind": "script",
+   "name": "Han (Traditional",
+   "native": "繁體漢字（直排）",
+   "script": "Han",
+   "files": {
+    "fast": {
+     "path": "script/HanT_vert.traineddata",
+     "size": 5448267,
+     "sha1": "99757fde125138e5d889784d0d9f2edd659defac"
+    },
+    "standard": {
+     "path": "script/HanT_vert.traineddata",
+     "size": 5448317,
+     "sha1": "ac3d896e23586bf88dc9278a019a435534b8db36"
+    },
+    "best": {
+     "path": "script/HanT_vert.traineddata",
+     "size": 12344866,
+     "sha1": "428a4dd7a1f27771aeedbed2f843572d33d8dece"
+    }
+   }
+  },
+  {
+   "id": "script/Hangul",
+   "kind": "script",
+   "name": "Hangul script",
+   "native": "한글",
+   "script": "Hangul",
+   "files": {
+    "fast": {
+     "path": "script/Hangul.traineddata",
+     "size": 4845849,
+     "sha1": "977fd63d7430853e04f49c43400dc576144cfe0e"
+    },
+    "standard": {
+     "path": "script/Hangul.traineddata",
+     "size": 5409369,
+     "sha1": "385440a87fee5691e7d3986a3a64d7672967ebb2"
+    },
+    "best": {
+     "path": "script/Hangul.traineddata",
+     "size": 12225308,
+     "sha1": "bc2e54a701d482acb5629da4691fc28f7da2d2f2"
+    }
+   }
+  },
+  {
+   "id": "script/Hangul_vert",
+   "kind": "script",
+   "name": "Hangul (vertical) script",
+   "native": "한글 (세로쓰기)",
+   "script": "Hangul",
+   "files": {
+    "fast": {
+     "path": "script/Hangul_vert.traineddata",
+     "size": 4725034,
+     "sha1": "4e421ca8baa936ffad67b6bd78df848bbfb4fa03"
+    },
+    "standard": {
+     "path": "script/Hangul_vert.traineddata",
+     "size": 5951580,
+     "sha1": "8a4ed75829db83347026239bd877e620d1ed756a"
+    },
+    "best": {
+     "path": "script/Hangul_vert.traineddata",
+     "size": 16522140,
+     "sha1": "e61781f030e54166d2a5c27e539aa8ac3376268f"
+    }
+   }
+  },
+  {
+   "id": "script/Hebrew",
+   "kind": "script",
+   "name": "Hebrew script",
+   "native": "עברית",
+   "script": "Hebrew",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "script/Hebrew.traineddata",
+     "size": 4866337,
+     "sha1": "590055a3db20484eb90e6bd1a9223f36b69ea907"
+    },
+    "standard": {
+     "path": "script/Hebrew.traineddata",
+     "size": 5552737,
+     "sha1": "663a587f42189ac554593335903c918cb88a0c4f"
+    },
+    "best": {
+     "path": "script/Hebrew.traineddata",
+     "size": 12218204,
+     "sha1": "b4af29b97663460cac508f7fc6d7264813eba0ed"
+    }
+   }
+  },
+  {
+   "id": "script/Japanese",
+   "kind": "script",
+   "name": "Japanese script",
+   "native": "日本語",
+   "script": "Japanese",
+   "files": {
+    "fast": {
+     "path": "script/Japanese.traineddata",
+     "size": 5877645,
+     "sha1": "89481f2c257019f1ea58c82b7daaac9688f7b172"
+    },
+    "standard": {
+     "path": "script/Japanese.traineddata",
+     "size": 6445247,
+     "sha1": "66f655f27eda0e73318a09038816e0aa79c5b0ea"
+    },
+    "best": {
+     "path": "script/Japanese.traineddata",
+     "size": 17789735,
+     "sha1": "d4822548f0751c1da02ebe84d783c309f90fc059"
+    }
+   }
+  },
+  {
+   "id": "script/Japanese_vert",
+   "kind": "script",
+   "name": "Japanese (vertical) script",
+   "native": "日本語（縦書き）",
+   "script": "Japanese",
+   "files": {
+    "fast": {
+     "path": "script/Japanese_vert.traineddata",
+     "size": 6445356,
+     "sha1": "5c211c42046ada01847b1628a6f1766826c2a371"
+    },
+    "standard": {
+     "path": "script/Japanese_vert.traineddata",
+     "size": 6445356,
+     "sha1": "5c211c42046ada01847b1628a6f1766826c2a371"
+    },
+    "best": {
+     "path": "script/Japanese_vert.traineddata",
+     "size": 17789844,
+     "sha1": "54935e8b44752cc14e3d794a035bf315e1e33164"
+    }
+   }
+  },
+  {
+   "id": "script/Kannada",
+   "kind": "script",
+   "name": "Kannada script",
+   "native": "ಕನ್ನಡ ಲಿಪಿ",
+   "script": "Kannada",
+   "files": {
+    "fast": {
+     "path": "script/Kannada.traineddata",
+     "size": 6777791,
+     "sha1": "238f7a104e604a27b14ca956df2f346f7750099b"
+    },
+    "standard": {
+     "path": "script/Kannada.traineddata",
+     "size": 7341745,
+     "sha1": "d92360042eba6ecc24a5981bdaa2237d0b44052e"
+    },
+    "best": {
+     "path": "script/Kannada.traineddata",
+     "size": 14163058,
+     "sha1": "19ffb69e077e2d4a218c60c05f5a5ee0efa28706"
+    }
+   }
+  },
+  {
+   "id": "script/Khmer",
+   "kind": "script",
+   "name": "Khmer script",
+   "native": "អក្សរខ្មែរ",
+   "script": "Khmer",
+   "files": {
+    "fast": {
+     "path": "script/Khmer.traineddata",
+     "size": 4476365,
+     "sha1": "635b310e6a79c3aac2fe5aa12dd5bcb7718c2e15"
+    },
+    "standard": {
+     "path": "script/Khmer.traineddata",
+     "size": 5179967,
+     "sha1": "85d9bf2f331c2ae09cb8e2f21ad6344519d40a8a"
+    },
+    "best": {
+     "path": "script/Khmer.traineddata",
+     "size": 12025463,
+     "sha1": "91c99f923b45f457dc78e0625e6d11ef7a3508fd"
+    }
+   }
+  },
+  {
+   "id": "script/Lao",
+   "kind": "script",
+   "name": "Lao script",
+   "native": "ອັກສອນລາວ",
+   "script": "Lao",
+   "files": {
+    "fast": {
+     "path": "script/Lao.traineddata",
+     "size": 10103937,
+     "sha1": "0bdf44f32650e6f15ef0491f88dee430994dca62"
+    },
+    "standard": {
+     "path": "script/Lao.traineddata",
+     "size": 10792435,
+     "sha1": "f88a0e47c55c7cb595baeaf758a5b606dece739d"
+    },
+    "best": {
+     "path": "script/Lao.traineddata",
+     "size": 17479398,
+     "sha1": "188c92ef8a421d4d30f327ecb4db6e1c251155e7"
+    }
+   }
+  },
+  {
+   "id": "script/Latin",
+   "kind": "script",
+   "name": "Latin script",
+   "native": "Latin",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "script/Latin.traineddata",
+     "size": 89384811,
+     "sha1": "8b6e3a3ae06e6b623b587e9f87c988e169fa1c6b"
+    },
+    "standard": {
+     "path": "script/Latin.traineddata",
+     "size": 90517021,
+     "sha1": "e6c9a9b8579442733b2d67d9a7b4a098a86ef350"
+    },
+    "best": {
+     "path": "script/Latin.traineddata",
+     "size": 101402885,
+     "sha1": "e78c193f637e0bcbeeb9ed2919f2e4ac68cb972d"
+    }
+   }
+  },
+  {
+   "id": "script/Malayalam",
+   "kind": "script",
+   "name": "Malayalam script",
+   "native": "മലയാളലിപി",
+   "script": "Malayalam",
+   "files": {
+    "fast": {
+     "path": "script/Malayalam.traineddata",
+     "size": 9007302,
+     "sha1": "9e639ea78e5040c75bce36e1231755901448e4ef"
+    },
+    "standard": {
+     "path": "script/Malayalam.traineddata",
+     "size": 9007302,
+     "sha1": "ae8155e33b4f8e44a56fe1735851c3ba2f6998a5"
+    },
+    "best": {
+     "path": "script/Malayalam.traineddata",
+     "size": 11073689,
+     "sha1": "640dbe320c0112ed90ab383230e002bceefa398b"
+    }
+   }
+  },
+  {
+   "id": "script/Myanmar",
+   "kind": "script",
+   "name": "Myanmar script",
+   "native": "မြန်မာအက္ခရာ",
+   "script": "Myanmar",
+   "files": {
+    "fast": {
+     "path": "script/Myanmar.traineddata",
+     "size": 7840489,
+     "sha1": "733ebd14f67a5a52211abfc6f66b485a23a8b955"
+    },
+    "standard": {
+     "path": "script/Myanmar.traineddata",
+     "size": 7840489,
+     "sha1": "733ebd14f67a5a52211abfc6f66b485a23a8b955"
+    },
+    "best": {
+     "path": "script/Myanmar.traineddata",
+     "size": 14664489,
+     "sha1": "f438c67ea6f1a400459110c2d054ca3dcf823387"
+    }
+   }
+  },
+  {
+   "id": "script/Oriya",
+   "kind": "script",
+   "name": "Odia script",
+   "native": "ଓଡ଼ିଆ ଲିପି",
+   "script": "Oriya",
+   "files": {
+    "fast": {
+     "path": "script/Oriya.traineddata",
+     "size": 5744929,
+     "sha1": "d9ef97617c0914028360f703d810564013542421"
+    },
+    "standard": {
+     "path": "script/Oriya.traineddata",
+     "size": 5744929,
+     "sha1": "d9ef97617c0914028360f703d810564013542421"
+    },
+    "best": {
+     "path": "script/Oriya.traineddata",
+     "size": 16265327,
+     "sha1": "55de12dfbb17aa3803722a6668189791ab74430d"
+    }
+   }
+  },
+  {
+   "id": "script/Sinhala",
+   "kind": "script",
+   "name": "Sinhala script",
+   "native": "සිංහල අක්ෂර",
+   "script": "Sinhala",
+   "files": {
+    "fast": {
+     "path": "script/Sinhala.traineddata",
+     "size": 4782577,
+     "sha1": "98d26bd5f71305d96f947e29d3fcb455ff26bc9f"
+    },
+    "standard": {
+     "path": "script/Sinhala.traineddata",
+     "size": 4782577,
+     "sha1": "98d26bd5f71305d96f947e29d3fcb455ff26bc9f"
+    },
+    "best": {
+     "path": "script/Sinhala.traineddata",
+     "size": 6842699,
+     "sha1": "58df92b859ba35716a829520d4393a3d03607906"
+    }
+   }
+  },
+  {
+   "id": "script/Syriac",
+   "kind": "script",
+   "name": "Syriac script",
+   "native": "ܣܘܪܝܝܐ",
+   "script": "Syriac",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "script/Syriac.traineddata",
+     "size": 5803220,
+     "sha1": "b97923946987070b6ee69ab41d4bc4c87b739001"
+    },
+    "standard": {
+     "path": "script/Syriac.traineddata",
+     "size": 5803220,
+     "sha1": "b97923946987070b6ee69ab41d4bc4c87b739001"
+    },
+    "best": {
+     "path": "script/Syriac.traineddata",
+     "size": 15352617,
+     "sha1": "aadc879f6dadcb3efcf784e27e969db7d90ffa01"
+    }
+   }
+  },
+  {
+   "id": "script/Tamil",
+   "kind": "script",
+   "name": "Tamil script",
+   "native": "தமிழ் எழுத்து",
+   "script": "Tamil",
+   "files": {
+    "fast": {
+     "path": "script/Tamil.traineddata",
+     "size": 7089032,
+     "sha1": "48fede126ba6e563a69ca10eae3604e42143039f"
+    },
+    "standard": {
+     "path": "script/Tamil.traineddata",
+     "size": 8180232,
+     "sha1": "3ac2c7b902b711618730b1fadf31e3c836a44ac3"
+    },
+    "best": {
+     "path": "script/Tamil.traineddata",
+     "size": 18607472,
+     "sha1": "a6af841d13248d50058158090daa143960b054be"
+    }
+   }
+  },
+  {
+   "id": "script/Telugu",
+   "kind": "script",
+   "name": "Telugu script",
+   "native": "తెలుగు లిపి",
+   "script": "Telugu",
+   "files": {
+    "fast": {
+     "path": "script/Telugu.traineddata",
+     "size": 6485174,
+     "sha1": "0468e5dc1eee3059191b4ac2d7109a9431ce42c1"
+    },
+    "standard": {
+     "path": "script/Telugu.traineddata",
+     "size": 7170436,
+     "sha1": "85159f7726595f8329792fad1281679486cd4aa1"
+    },
+    "best": {
+     "path": "script/Telugu.traineddata",
+     "size": 13981001,
+     "sha1": "3dc34024e5b5d55e85e0239bad20c4b7a3e93bdb"
+    }
+   }
+  },
+  {
+   "id": "script/Thaana",
+   "kind": "script",
+   "name": "Thaana script",
+   "native": "ތާނަ",
+   "script": "Thaana",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "script/Thaana.traineddata",
+     "size": 6048323,
+     "sha1": "b13feb9f2af4762a80431e93de11e2e61ae40068"
+    },
+    "standard": {
+     "path": "script/Thaana.traineddata",
+     "size": 6048323,
+     "sha1": "b13feb9f2af4762a80431e93de11e2e61ae40068"
+    },
+    "best": {
+     "path": "script/Thaana.traineddata",
+     "size": 12783652,
+     "sha1": "2f94712918af7bc8788c91b6a3a323a9ea590c9f"
+    }
+   }
+  },
+  {
+   "id": "script/Thai",
+   "kind": "script",
+   "name": "Thai script",
+   "native": "อักษรไทย",
+   "script": "Thai",
+   "files": {
+    "fast": {
+     "path": "script/Thai.traineddata",
+     "size": 4249016,
+     "sha1": "62acc3de815e28c43f764dc7e10e5c8afdfefb20"
+    },
+    "standard": {
+     "path": "script/Thai.traineddata",
+     "size": 4806968,
+     "sha1": "dfa0c2dce8308dde4d2315d0b45b6ca7b4b39403"
+    },
+    "best": {
+     "path": "script/Thai.traineddata",
+     "size": 11544984,
+     "sha1": "b412c35a60e3f3f3a1b494abc26586019b4a6967"
+    }
+   }
+  },
+  {
+   "id": "script/Tibetan",
+   "kind": "script",
+   "name": "Tibetan script",
+   "native": "བོད་ཡིག",
+   "script": "Tibetan",
+   "files": {
+    "fast": {
+     "path": "script/Tibetan.traineddata",
+     "size": 5699531,
+     "sha1": "223459ad4ee20b85075e423975aa44edbed190dd"
+    },
+    "standard": {
+     "path": "script/Tibetan.traineddata",
+     "size": 5699531,
+     "sha1": "223459ad4ee20b85075e423975aa44edbed190dd"
+    },
+    "best": {
+     "path": "script/Tibetan.traineddata",
+     "size": 12523531,
+     "sha1": "e54acf72efbb8003f74a6b4b66026c96cd294ba7"
+    }
+   }
+  },
+  {
+   "id": "script/Vietnamese",
+   "kind": "script",
+   "name": "Vietnamese script",
+   "native": "Tiếng Việt",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "script/Vietnamese.traineddata",
+     "size": 1667794,
+     "sha1": "92c69d17eab37670c3ffc0efce3f7918ef1d9468"
+    },
+    "standard": {
+     "path": "script/Vietnamese.traineddata",
+     "size": 1667794,
+     "sha1": "e1e125d8d24b2fcc0337be6ede5378773cf131f9"
+    },
+    "best": {
+     "path": "script/Vietnamese.traineddata",
+     "size": 12435419,
+     "sha1": "de1e001a41da77311765715ab38c4f9bf9661890"
+    }
+   }
+  },
+  {
+   "id": "sin",
+   "kind": "language",
+   "name": "Sinhala",
+   "native": "සිංහල",
+   "script": "Sinhala",
+   "files": {
+    "fast": {
+     "path": "sin.traineddata",
+     "size": 1727413,
+     "sha1": "d0c8584e78c44666efcd7fbd47940a8a1121550d"
+    },
+    "standard": {
+     "path": "sin.traineddata",
+     "size": 1727443,
+     "sha1": "fb27f5cf979c4d4e0b7857717cfc0d89b3692874"
+    },
+    "best": {
+     "path": "sin.traineddata",
+     "size": 8282713,
+     "sha1": "96c1864bea3a622997887f041761e3a3a84f6490"
+    }
+   }
+  },
+  {
+   "id": "slk",
+   "kind": "language",
+   "name": "Slovak",
+   "native": "Slovenčina",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "slk.traineddata",
+     "size": 4427661,
+     "sha1": "ca99e3e82f69a0e16b48cdfec3c4e706758269f2"
+    },
+    "standard": {
+     "path": "slk.traineddata",
+     "size": 14100356,
+     "sha1": "6eb8f38e62b8850ae154850867a0d7a0d439bd56"
+    },
+    "best": {
+     "path": "slk.traineddata",
+     "size": 11542252,
+     "sha1": "09b2dbe22141bd9973d91507f6ed261392527a29"
+    }
+   }
+  },
+  {
+   "id": "slk_frak",
+   "kind": "language",
+   "name": "Slovak (Fraktur)",
+   "native": "Slovenčina (fraktúra)",
+   "script": "Fraktur",
+   "historical": true,
+   "files": {
+    "standard": {
+     "path": "slk_frak.traineddata",
+     "size": 845398,
+     "sha1": "1d3b4779001fd27e238d593389f5d4b0309092d5"
+    }
+   }
+  },
+  {
+   "id": "slv",
+   "kind": "language",
+   "name": "Slovenian",
+   "native": "Slovenščina",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "slv.traineddata",
+     "size": 3003829,
+     "sha1": "835954e891897d3c8b63db48cb5c2712ef2e6b11"
+    },
+    "standard": {
+     "path": "slv.traineddata",
+     "size": 9942454,
+     "sha1": "89b3622882879c11187156dba7f9a74749afdde1"
+    },
+    "best": {
+     "path": "slv.traineddata",
+     "size": 5879151,
+     "sha1": "28da1ff38ea817481cb38616c9afd26dcafbf6d6"
+    }
+   }
+  },
+  {
+   "id": "snd",
+   "kind": "language",
+   "name": "Sindhi",
+   "native": "سنڌي",
+   "script": "Arabic",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "snd.traineddata",
+     "size": 1694035,
+     "sha1": "1ef6548d22977dc1f236be879dce3a62ac6a47ed"
+    },
+    "standard": {
+     "path": "snd.traineddata",
+     "size": 1694065,
+     "sha1": "27d4842ce140be90f49d5d9aade05734b2b4ed1e"
+    },
+    "best": {
+     "path": "snd.traineddata",
+     "size": 11981538,
+     "sha1": "66c2b387b4b0596d9869d88ea68d146950b0d4d2"
+    }
+   }
+  },
+  {
+   "id": "spa",
+   "kind": "language",
+   "name": "Spanish",
+   "native": "Español",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "spa.traineddata",
+     "size": 2294433,
+     "sha1": "72e901f13ca52cfe34cf239a368b9ed3c0ddaf26"
+    },
+    "standard": {
+     "path": "spa.traineddata",
+     "size": 18256019,
+     "sha1": "f703e0535e08fce166b3554b330b28f86a369de1"
+    },
+    "best": {
+     "path": "spa.traineddata",
+     "size": 13570187,
+     "sha1": "18ceb5679049d25f9e5486a1571359829530e7e0"
+    }
+   }
+  },
+  {
+   "id": "spa_old",
+   "kind": "language",
+   "name": "Spanish (Old)",
+   "native": "Español antiguo",
+   "script": "Latin",
+   "historical": true,
+   "files": {
+    "fast": {
+     "path": "spa_old.traineddata",
+     "size": 2894755,
+     "sha1": "42b281f55736b2f714598accfc2a78f409db1f0c"
+    },
+    "standard": {
+     "path": "spa_old.traineddata",
+     "size": 19628379,
+     "sha1": "76904756d4571d0b32421771acca19885de7a1b7"
+    },
+    "best": {
+     "path": "spa_old.traineddata",
+     "size": 9476925,
+     "sha1": "344d09416d0344be4709f7b5b330a5874dfd28b4"
+    }
+   }
+  },
+  {
+   "id": "sqi",
+   "kind": "language",
+   "name": "Albanian",
+   "native": "Shqip",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "sqi.traineddata",
+     "size": 1874705,
+     "sha1": "9624fbf33452a95dd5a0a3a93fe9876108104895"
+    },
+    "standard": {
+     "path": "sqi.traineddata",
+     "size": 8575759,
+     "sha1": "1b54161035052524e2cb0785931d9353bd64b398"
+    },
+    "best": {
+     "path": "sqi.traineddata",
+     "size": 4631498,
+     "sha1": "45c642b46a964c3b69348bca741978ac2bb998ce"
+    }
+   }
+  },
+  {
+   "id": "srp",
+   "kind": "language",
+   "name": "Serbian (Cyrillic)",
+   "native": "Српски",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "srp.traineddata",
+     "size": 2149931,
+     "sha1": "530fb4b1cb27f369bbee7eb0add89bfd73d6f15c"
+    },
+    "standard": {
+     "path": "srp.traineddata",
+     "size": 7434267,
+     "sha1": "8908c8e7a82b190cd2c8447b209ffeb31d1a2265"
+    },
+    "best": {
+     "path": "srp.traineddata",
+     "size": 9345851,
+     "sha1": "f353b2ec90eb6ffc1343a469c04b967bfa440b40"
+    }
+   }
+  },
+  {
+   "id": "srp_latn",
+   "kind": "language",
+   "name": "Serbian (Latin)",
+   "native": "Srpski",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "srp_latn.traineddata",
+     "size": 3281787,
+     "sha1": "5f81e591adad58a179a2d371aacccaf0801f93a2"
+    },
+    "standard": {
+     "path": "srp_latn.traineddata",
+     "size": 9375025,
+     "sha1": "ec7e93da05ef3b5d5d8318a573e3a9322c21b43b"
+    },
+    "best": {
+     "path": "srp_latn.traineddata",
+     "size": 9831713,
+     "sha1": "76c5c17f14fa9b73cf9a9db6f5961492ce74f72d"
+    }
+   }
+  },
+  {
+   "id": "sun",
+   "kind": "language",
+   "name": "Sundanese",
+   "native": "Basa Sunda",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "sun.traineddata",
+     "size": 1369500,
+     "sha1": "894891425c1fe302ce1d8f115a3c00967c6c2832"
+    },
+    "standard": {
+     "path": "sun.traineddata",
+     "size": 1369513,
+     "sha1": "ffaf69cb6a4b75df535f5c9853d6d854264a8f19"
+    },
+    "best": {
+     "path": "sun.traineddata",
+     "size": 4132820,
+     "sha1": "d8551203bc8b87163e5862b6d40bef14c4d73bd0"
+    }
+   }
+  },
+  {
+   "id": "swa",
+   "kind": "language",
+   "name": "Swahili",
+   "native": "Kiswahili",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "swa.traineddata",
+     "size": 2167651,
+     "sha1": "633d73b35869600452eec58dcd9036cc702c3e48"
+    },
+    "standard": {
+     "path": "swa.traineddata",
+     "size": 6029030,
+     "sha1": "938830f630ca62d9cc4d4479e50f94428e07faa2"
+    },
+    "best": {
+     "path": "swa.traineddata",
+     "size": 4914855,
+     "sha1": "af6272eaa471eb63ee69c86ab66083f648c9622d"
+    }
+   }
+  },
+  {
+   "id": "swe",
+   "kind": "language",
+   "name": "Swedish",
+   "native": "Svenska",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "swe.traineddata",
+     "size": 4167034,
+     "sha1": "684e1fa66e4a55b983febf5f9ed04f26ad946e59"
+    },
+    "standard": {
+     "path": "swe.traineddata",
+     "size": 13627152,
+     "sha1": "df32ac26c28c36ad1920fa8fd1c17d8d92502ecf"
+    },
+    "best": {
+     "path": "swe.traineddata",
+     "size": 14325549,
+     "sha1": "3d8beb8153194cda278c055a45cf4d808bc37469"
+    }
+   }
+  },
+  {
+   "id": "syr",
+   "kind": "language",
+   "name": "Syriac",
+   "native": "ܣܘܪܝܝܐ",
+   "script": "Syriac",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "syr.traineddata",
+     "size": 2207208,
+     "sha1": "462aefc8a1485ae4c38db82f7f50fd105bf30195"
+    },
+    "standard": {
+     "path": "syr.traineddata",
+     "size": 2207238,
+     "sha1": "be57e5986496fdf376dabd381ce3938e9b47615d"
+    },
+    "best": {
+     "path": "syr.traineddata",
+     "size": 12498294,
+     "sha1": "e53e8855703092fae154376c6fe90427c3d2db91"
+    }
+   }
+  },
+  {
+   "id": "tam",
+   "kind": "language",
+   "name": "Tamil",
+   "native": "தமிழ்",
+   "script": "Tamil",
+   "files": {
+    "fast": {
+     "path": "tam.traineddata",
+     "size": 3237963,
+     "sha1": "fa1793d68f9aba8bf191e8ff1036e2271d288e44"
+    },
+    "standard": {
+     "path": "tam.traineddata",
+     "size": 3353079,
+     "sha1": "dec17b5fb968c2e50181e08d46a1c261f92e1a29"
+    },
+    "best": {
+     "path": "tam.traineddata",
+     "size": 6023201,
+     "sha1": "8fbaab122ac77d816de3cc8b58ec314db64ca96e"
+    }
+   }
+  },
+  {
+   "id": "tat",
+   "kind": "language",
+   "name": "Tatar",
+   "native": "Татар",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "tat.traineddata",
+     "size": 1072896,
+     "sha1": "9485ca27d48bb161a47584f8381420462ef6fa27"
+    },
+    "standard": {
+     "path": "tat.traineddata",
+     "size": 1072909,
+     "sha1": "7174273a0f6ae9072f263cca0161532a855466c9"
+    },
+    "best": {
+     "path": "tat.traineddata",
+     "size": 7585204,
+     "sha1": "ac08e8f9bf5b0ee999ec6e379146e738942c7529"
+    }
+   }
+  },
+  {
+   "id": "tel",
+   "kind": "language",
+   "name": "Telugu",
+   "native": "తెలుగు",
+   "script": "Telugu",
+   "files": {
+    "fast": {
+     "path": "tel.traineddata",
+     "size": 2769654,
+     "sha1": "ee8a33b0f658fc75b8cbfe8c10413eac4f41e6ad"
+    },
+    "standard": {
+     "path": "tel.traineddata",
+     "size": 3315170,
+     "sha1": "1b1925d2562bd8ebe3dc319b292cefdd35a763ad"
+    },
+    "best": {
+     "path": "tel.traineddata",
+     "size": 9098795,
+     "sha1": "1c413574a26db896ba3baa4e33f4d17e55f290bd"
+    }
+   }
+  },
+  {
+   "id": "tgk",
+   "kind": "language",
+   "name": "Tajik",
+   "native": "Тоҷикӣ",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "tgk.traineddata",
+     "size": 2602685,
+     "sha1": "044766728ce9cb2cc73976175b970a4cea9a870a"
+    },
+    "standard": {
+     "path": "tgk.traineddata",
+     "size": 3721580,
+     "sha1": "493464182b99cc33f4839f85a98c67f0b1ed90de"
+    },
+    "best": {
+     "path": "tgk.traineddata",
+     "size": 4602842,
+     "sha1": "f2fe50409726f24eec78653f54da85e7e13af263"
+    }
+   }
+  },
+  {
+   "id": "tgl",
+   "kind": "language",
+   "name": "Tagalog",
+   "native": "Tagalog",
+   "script": "Latin",
+   "files": {
+    "standard": {
+     "path": "tgl.traineddata",
+     "size": 7321367,
+     "sha1": "f8d3969075f63bd2c39a2bdf7aae3aa0bc4a4c3c"
+    }
+   }
+  },
+  {
+   "id": "tha",
+   "kind": "language",
+   "name": "Thai",
+   "native": "ไทย",
+   "script": "Thai",
+   "files": {
+    "fast": {
+     "path": "tha.traineddata",
+     "size": 1072600,
+     "sha1": "ea28de3985668cac00d261c5b91f023ea66e19cd"
+    },
+    "standard": {
+     "path": "tha.traineddata",
+     "size": 1072519,
+     "sha1": "fa80ee4baa528376a226e2251b4804593a3f196b"
+    },
+    "best": {
+     "path": "tha.traineddata",
+     "size": 7614571,
+     "sha1": "b975c85f60f82febe6f8c5a52a3eb74f3ceb01b9"
+    }
+   }
+  },
+  {
+   "id": "tir",
+   "kind": "language",
+   "name": "Tigrinya",
+   "native": "ትግርኛ",
+   "script": "Ethiopic",
+   "files": {
+    "fast": {
+     "path": "tir.traineddata",
+     "size": 378822,
+     "sha1": "55e62eb0297e07360db5e9dc5dd86aab8e0a1e9c"
+    },
+    "standard": {
+     "path": "tir.traineddata",
+     "size": 2184930,
+     "sha1": "057009ee738ab32a8d1c5be48fd70ec3ff3252ad"
+    },
+    "best": {
+     "path": "tir.traineddata",
+     "size": 2410256,
+     "sha1": "1001e49c7aa955aa868cdbf13270d4ae36010d64"
+    }
+   }
+  },
+  {
+   "id": "ton",
+   "kind": "language",
+   "name": "Tongan",
+   "native": "Lea fakatonga",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "ton.traineddata",
+     "size": 947249,
+     "sha1": "9eff0fd002798089f5f7d8307be968a36f1ce433"
+    },
+    "standard": {
+     "path": "ton.traineddata",
+     "size": 947262,
+     "sha1": "1d0fe53a088665cf996b52c518d61447a1f157e4"
+    },
+    "best": {
+     "path": "ton.traineddata",
+     "size": 3729371,
+     "sha1": "234fef71961a2f354c98f1ddfd35b648f30aaad8"
+    }
+   }
+  },
+  {
+   "id": "tur",
+   "kind": "language",
+   "name": "Turkish",
+   "native": "Türkçe",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "tur.traineddata",
+     "size": 4550554,
+     "sha1": "1f0b331ef29f50ceb7c44da58e38c7ec42314d0a"
+    },
+    "standard": {
+     "path": "tur.traineddata",
+     "size": 18750612,
+     "sha1": "81f4b0a8be19d85d29321b7b71d5668616b791d2"
+    },
+    "best": {
+     "path": "tur.traineddata",
+     "size": 7456265,
+     "sha1": "297ecddbccd5e597037d2be34043bb0a0c53f3be"
+    }
+   }
+  },
+  {
+   "id": "uig",
+   "kind": "language",
+   "name": "Uyghur",
+   "native": "ئۇيغۇرچە",
+   "script": "Arabic",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "uig.traineddata",
+     "size": 2794272,
+     "sha1": "36124d6b0ed1c2654a13551203c25b44b4013978"
+    },
+    "standard": {
+     "path": "uig.traineddata",
+     "size": 2794302,
+     "sha1": "f8cf2f156d0106f26cb104f02fa3c8ab772e2f64"
+    },
+    "best": {
+     "path": "uig.traineddata",
+     "size": 13074609,
+     "sha1": "9a6b9bf3fd0642c19b8918d93d0c20761ffe7ce3"
+    }
+   }
+  },
+  {
+   "id": "ukr",
+   "kind": "language",
+   "name": "Ukrainian",
+   "native": "Українська",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "ukr.traineddata",
+     "size": 3825102,
+     "sha1": "d02cf90b2911a3da66dac6ae380bcefb18dd7663"
+    },
+    "standard": {
+     "path": "ukr.traineddata",
+     "size": 12408644,
+     "sha1": "65bebacefa7a1df86456df3a7476fdbee252ca85"
+    },
+    "best": {
+     "path": "ukr.traineddata",
+     "size": 10859081,
+     "sha1": "be88f63252a3d9e81cdac161e11e4e8498129cfa"
+    }
+   }
+  },
+  {
+   "id": "urd",
+   "kind": "language",
+   "name": "Urdu",
+   "native": "اردو",
+   "script": "Arabic",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "urd.traineddata",
+     "size": 1398718,
+     "sha1": "715a159d4abea25294c82971be28be215b3d1c4a"
+    },
+    "standard": {
+     "path": "urd.traineddata",
+     "size": 1398748,
+     "sha1": "dfc34ada6ec9ce9fe89ac63427b42a487282902a"
+    },
+    "best": {
+     "path": "urd.traineddata",
+     "size": 7994323,
+     "sha1": "3815f0640b06255391f69e5b184052c442ee3d34"
+    }
+   }
+  },
+  {
+   "id": "uzb",
+   "kind": "language",
+   "name": "Uzbek",
+   "native": "Oʻzbekcha",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "uzb.traineddata",
+     "size": 6470703,
+     "sha1": "109abc765273b2c9eabd55781f0a619320c80007"
+    },
+    "standard": {
+     "path": "uzb.traineddata",
+     "size": 10757098,
+     "sha1": "cf9f7e03d87130a2e5ba19566eed00c97ed62f9d"
+    },
+    "best": {
+     "path": "uzb.traineddata",
+     "size": 12953454,
+     "sha1": "5b240340e79802aed87f57cdff0a35ad6a7c10f7"
+    }
+   }
+  },
+  {
+   "id": "uzb_cyrl",
+   "kind": "language",
+   "name": "Uzbek (Cyrillic)",
+   "native": "Ўзбекча",
+   "script": "Cyrillic",
+   "files": {
+    "fast": {
+     "path": "uzb_cyrl.traineddata",
+     "size": 1563501,
+     "sha1": "c2ff8b9c282a9712b5f24970927377bc18dea7cf"
+    },
+    "standard": {
+     "path": "uzb_cyrl.traineddata",
+     "size": 4905658,
+     "sha1": "434d2776a2a2dcd7eab9069a80bf23f626ec9bf3"
+    },
+    "best": {
+     "path": "uzb_cyrl.traineddata",
+     "size": 4325478,
+     "sha1": "6826c8a36371683d0b29cf2d5b6a717b92f46e7e"
+    }
+   }
+  },
+  {
+   "id": "vie",
+   "kind": "language",
+   "name": "Vietnamese",
+   "native": "Tiếng Việt",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "vie.traineddata",
+     "size": 531275,
+     "sha1": "e54a5912fb634c581c4a45ae9f37cbc021ec7140"
+    },
+    "standard": {
+     "path": "vie.traineddata",
+     "size": 7763728,
+     "sha1": "85c1d84f880889e65e2ba32528a43b04babfb5c1"
+    },
+    "best": {
+     "path": "vie.traineddata",
+     "size": 12435550,
+     "sha1": "28bc301dc848861eb6ba734b866152b2a04732fc"
+    }
+   }
+  },
+  {
+   "id": "yid",
+   "kind": "language",
+   "name": "Yiddish",
+   "native": "ייִדיש",
+   "script": "Hebrew",
+   "rtl": true,
+   "files": {
+    "fast": {
+     "path": "yid.traineddata",
+     "size": 545606,
+     "sha1": "6349588bbabf99f8a812e8231c98c015ea7b60c6"
+    },
+    "standard": {
+     "path": "yid.traineddata",
+     "size": 4882707,
+     "sha1": "6fcd77b109171221d9cd2221b3531c6751678537"
+    },
+    "best": {
+     "path": "yid.traineddata",
+     "size": 3278995,
+     "sha1": "875531660a3b205f3a01519e0aae82186ec8c6ce"
+    }
+   }
+  },
+  {
+   "id": "yor",
+   "kind": "language",
+   "name": "Yoruba",
+   "native": "Èdè Yorùbá",
+   "script": "Latin",
+   "files": {
+    "fast": {
+     "path": "yor.traineddata",
+     "size": 963400,
+     "sha1": "3e0cd582f65f17844039173057dfc015bf19f61d"
+    },
+    "standard": {
+     "path": "yor.traineddata",
+     "size": 963413,
+     "sha1": "35f8142f7327cd563a2fe4d78c9009a2e9ff72f3"
+    },
+    "best": {
+     "path": "yor.traineddata",
+     "size": 3736121,
+     "sha1": "d3c5893d8ca442a6a1e2e05c012f34d9419068d8"
+    }
+   }
+  }
+ ]
+}

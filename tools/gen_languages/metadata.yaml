@@ -1,0 +1,174 @@
+# Hand-curated metadata for every Tesseract model. Script names match Tesseract OSD output so
+# detected scripts can be mapped to suggested languages. Native names follow Unicode CLDR.
+# Fields: name (English), native, script, rtl (optional), group (optional: historical/special).
+languages:
+  afr: {name: Afrikaans, native: Afrikaans, script: Latin}
+  amh: {name: Amharic, native: አማርኛ, script: Ethiopic}
+  ara: {name: Arabic, native: العربية, script: Arabic, rtl: true}
+  asm: {name: Assamese, native: অসমীয়া, script: Bengali}
+  aze: {name: Azerbaijani, native: Azərbaycan, script: Latin}
+  aze_cyrl: {name: Azerbaijani (Cyrillic), native: Азәрбајҹан, script: Cyrillic}
+  bel: {name: Belarusian, native: Беларуская, script: Cyrillic}
+  ben: {name: Bengali, native: বাংলা, script: Bengali}
+  bod: {name: Tibetan, native: བོད་སྐད་, script: Tibetan}
+  bos: {name: Bosnian, native: Bosanski, script: Latin}
+  bre: {name: Breton, native: Brezhoneg, script: Latin}
+  bul: {name: Bulgarian, native: Български, script: Cyrillic}
+  cat: {name: Catalan, native: Català, script: Latin}
+  ceb: {name: Cebuano, native: Cebuano, script: Latin}
+  ces: {name: Czech, native: Čeština, script: Latin}
+  chi_sim: {name: Chinese (Simplified), native: 简体中文, script: Han}
+  chi_sim_vert: {name: Chinese (Simplified, vertical), native: 简体中文（竖排）, script: Han}
+  chi_tra: {name: Chinese (Traditional), native: 繁體中文, script: Han}
+  chi_tra_vert: {name: Chinese (Traditional, vertical), native: 繁體中文（直排）, script: Han}
+  chr: {name: Cherokee, native: ᏣᎳᎩ, script: Cherokee}
+  cos: {name: Corsican, native: Corsu, script: Latin}
+  cym: {name: Welsh, native: Cymraeg, script: Latin}
+  dan: {name: Danish, native: Dansk, script: Latin}
+  dan_frak: {name: Danish (Fraktur), native: Dansk (fraktur), script: Fraktur, group: historical}
+  deu: {name: German, native: Deutsch, script: Latin}
+  deu_frak: {name: German (Fraktur), native: Deutsch (Fraktur), script: Fraktur, group: historical}
+  deu_latf: {name: German (Fraktur, Latin), native: Deutsch (Fraktur), script: Fraktur, group: historical}
+  div: {name: Dhivehi, native: ދިވެހި, script: Thaana, rtl: true}
+  dzo: {name: Dzongkha, native: རྫོང་ཁ, script: Tibetan}
+  ell: {name: Greek, native: Ελληνικά, script: Greek}
+  eng: {name: English, native: English, script: Latin}
+  enm: {name: Middle English, native: Middle English, script: Latin, group: historical}
+  epo: {name: Esperanto, native: Esperanto, script: Latin}
+  equ: {name: Math equations, native: Math equations, script: Common, group: special}
+  est: {name: Estonian, native: Eesti, script: Latin}
+  eus: {name: Basque, native: Euskara, script: Latin}
+  fao: {name: Faroese, native: Føroyskt, script: Latin}
+  fas: {name: Persian, native: فارسی, script: Arabic, rtl: true}
+  fil: {name: Filipino, native: Filipino, script: Latin}
+  fin: {name: Finnish, native: Suomi, script: Latin}
+  fra: {name: French, native: Français, script: Latin}
+  frk: {name: Frankish (Fraktur), native: Fraktur, script: Fraktur, group: historical}
+  frm: {name: Middle French, native: Moyen français, script: Latin, group: historical}
+  fry: {name: Western Frisian, native: Frysk, script: Latin}
+  gla: {name: Scottish Gaelic, native: Gàidhlig, script: Latin}
+  gle: {name: Irish, native: Gaeilge, script: Latin}
+  glg: {name: Galician, native: Galego, script: Latin}
+  grc: {name: Ancient Greek, native: Ἑλληνική, script: Greek, group: historical}
+  guj: {name: Gujarati, native: ગુજરાતી, script: Gujarati}
+  hat: {name: Haitian Creole, native: Kreyòl ayisyen, script: Latin}
+  heb: {name: Hebrew, native: עברית, script: Hebrew, rtl: true}
+  hin: {name: Hindi, native: हिन्दी, script: Devanagari}
+  hrv: {name: Croatian, native: Hrvatski, script: Latin}
+  hun: {name: Hungarian, native: Magyar, script: Latin}
+  hye: {name: Armenian, native: Հայերեն, script: Armenian}
+  iku: {name: Inuktitut, native: ᐃᓄᒃᑎᑐᑦ, script: Canadian_Aboriginal}
+  ind: {name: Indonesian, native: Bahasa Indonesia, script: Latin}
+  isl: {name: Icelandic, native: Íslenska, script: Latin}
+  ita: {name: Italian, native: Italiano, script: Latin}
+  ita_old: {name: Italian (Old), native: Italiano antico, script: Latin, group: historical}
+  jav: {name: Javanese, native: Basa Jawa, script: Latin}
+  jpn: {name: Japanese, native: 日本語, script: Japanese}
+  jpn_vert: {name: Japanese (vertical), native: 日本語（縦書き）, script: Japanese}
+  kan: {name: Kannada, native: ಕನ್ನಡ, script: Kannada}
+  kat: {name: Georgian, native: ქართული, script: Georgian}
+  kat_old: {name: Georgian (Old), native: ძველი ქართული, script: Georgian, group: historical}
+  kaz: {name: Kazakh, native: Қазақ тілі, script: Cyrillic}
+  khm: {name: Khmer, native: ខ្មែរ, script: Khmer}
+  kir: {name: Kyrgyz, native: Кыргызча, script: Cyrillic}
+  kmr: {name: Kurdish (Kurmanji), native: Kurdî, script: Latin}
+  kor: {name: Korean, native: 한국어, script: Hangul}
+  kor_vert: {name: Korean (vertical), native: 한국어 (세로쓰기), script: Hangul}
+  lao: {name: Lao, native: ລາວ, script: Lao}
+  lat: {name: Latin, native: Latina, script: Latin}
+  lav: {name: Latvian, native: Latviešu, script: Latin}
+  lit: {name: Lithuanian, native: Lietuvių, script: Latin}
+  ltz: {name: Luxembourgish, native: Lëtzebuergesch, script: Latin}
+  mal: {name: Malayalam, native: മലയാളം, script: Malayalam}
+  mar: {name: Marathi, native: मराठी, script: Devanagari}
+  mkd: {name: Macedonian, native: Македонски, script: Cyrillic}
+  mlt: {name: Maltese, native: Malti, script: Latin}
+  mon: {name: Mongolian, native: Монгол, script: Cyrillic}
+  mri: {name: Māori, native: Te Reo Māori, script: Latin}
+  msa: {name: Malay, native: Bahasa Melayu, script: Latin}
+  mya: {name: Burmese, native: မြန်မာ, script: Myanmar}
+  nep: {name: Nepali, native: नेपाली, script: Devanagari}
+  nld: {name: Dutch, native: Nederlands, script: Latin}
+  nor: {name: Norwegian, native: Norsk, script: Latin}
+  oci: {name: Occitan, native: Occitan, script: Latin}
+  ori: {name: Odia, native: ଓଡ଼ିଆ, script: Oriya}
+  osd: {name: Orientation and script detection, native: OSD, script: Common, group: special}
+  pan: {name: Punjabi, native: ਪੰਜਾਬੀ, script: Gurmukhi}
+  pol: {name: Polish, native: Polski, script: Latin}
+  por: {name: Portuguese, native: Português, script: Latin}
+  pus: {name: Pashto, native: پښتو, script: Arabic, rtl: true}
+  que: {name: Quechua, native: Runasimi, script: Latin}
+  ron: {name: Romanian, native: Română, script: Latin}
+  rus: {name: Russian, native: Русский, script: Cyrillic}
+  san: {name: Sanskrit, native: संस्कृतम्, script: Devanagari}
+  sin: {name: Sinhala, native: සිංහල, script: Sinhala}
+  slk: {name: Slovak, native: Slovenčina, script: Latin}
+  slk_frak: {name: Slovak (Fraktur), native: Slovenčina (fraktúra), script: Fraktur, group: historical}
+  slv: {name: Slovenian, native: Slovenščina, script: Latin}
+  snd: {name: Sindhi, native: سنڌي, script: Arabic, rtl: true}
+  spa: {name: Spanish, native: Español, script: Latin}
+  spa_old: {name: Spanish (Old), native: Español antiguo, script: Latin, group: historical}
+  sqi: {name: Albanian, native: Shqip, script: Latin}
+  srp: {name: Serbian (Cyrillic), native: Српски, script: Cyrillic}
+  srp_latn: {name: Serbian (Latin), native: Srpski, script: Latin}
+  sun: {name: Sundanese, native: Basa Sunda, script: Latin}
+  swa: {name: Swahili, native: Kiswahili, script: Latin}
+  swe: {name: Swedish, native: Svenska, script: Latin}
+  syr: {name: Syriac, native: ܣܘܪܝܝܐ, script: Syriac, rtl: true}
+  tam: {name: Tamil, native: தமிழ், script: Tamil}
+  tat: {name: Tatar, native: Татар, script: Cyrillic}
+  tel: {name: Telugu, native: తెలుగు, script: Telugu}
+  tgk: {name: Tajik, native: Тоҷикӣ, script: Cyrillic}
+  tgl: {name: Tagalog, native: Tagalog, script: Latin}
+  tha: {name: Thai, native: ไทย, script: Thai}
+  tir: {name: Tigrinya, native: ትግርኛ, script: Ethiopic}
+  ton: {name: Tongan, native: Lea fakatonga, script: Latin}
+  tur: {name: Turkish, native: Türkçe, script: Latin}
+  uig: {name: Uyghur, native: ئۇيغۇرچە, script: Arabic, rtl: true}
+  ukr: {name: Ukrainian, native: Українська, script: Cyrillic}
+  urd: {name: Urdu, native: اردو, script: Arabic, rtl: true}
+  uzb: {name: Uzbek, native: Oʻzbekcha, script: Latin}
+  uzb_cyrl: {name: Uzbek (Cyrillic), native: Ўзбекча, script: Cyrillic}
+  vie: {name: Vietnamese, native: Tiếng Việt, script: Latin}
+  yid: {name: Yiddish, native: ייִדיש, script: Hebrew, rtl: true}
+  yor: {name: Yoruba, native: Èdè Yorùbá, script: Latin}
+
+# script/ models recognise every language written in that script.
+scripts:
+  Arabic: {name: Arabic script, native: العربية, script: Arabic, rtl: true}
+  Armenian: {name: Armenian script, native: Հայերեն, script: Armenian}
+  Bengali: {name: Bengali script, native: বাংলা লিপি, script: Bengali}
+  Canadian_Aboriginal: {name: Canadian Aboriginal syllabics, native: ᑲᓇᑕ, script: Canadian_Aboriginal}
+  Cherokee: {name: Cherokee script, native: ᏣᎳᎩ, script: Cherokee}
+  Cyrillic: {name: Cyrillic script, native: Кириллица, script: Cyrillic}
+  Devanagari: {name: Devanagari script, native: देवनागरी, script: Devanagari}
+  Ethiopic: {name: Ethiopic script, native: ግዕዝ, script: Ethiopic}
+  Fraktur: {name: Fraktur script, native: Fraktur, script: Fraktur}
+  Georgian: {name: Georgian script, native: ქართული, script: Georgian}
+  Greek: {name: Greek script, native: Ελληνικά, script: Greek}
+  Gujarati: {name: Gujarati script, native: ગુજરાતી લિપિ, script: Gujarati}
+  Gurmukhi: {name: Gurmukhi script, native: ਗੁਰਮੁਖੀ, script: Gurmukhi}
+  HanS: {name: Han (Simplified) script, native: 简体汉字, script: Han}
+  HanS_vert: {name: Han (Simplified, vertical) script, native: 简体汉字（竖排）, script: Han}
+  HanT: {name: Han (Traditional) script, native: 繁體漢字, script: Han}
+  HanT_vert: {name: Han (Traditional, vertical) script, native: 繁體漢字（直排）, script: Han}
+  Hangul: {name: Hangul script, native: 한글, script: Hangul}
+  Hangul_vert: {name: Hangul (vertical) script, native: 한글 (세로쓰기), script: Hangul}
+  Hebrew: {name: Hebrew script, native: עברית, script: Hebrew, rtl: true}
+  Japanese: {name: Japanese script, native: 日本語, script: Japanese}
+  Japanese_vert: {name: Japanese (vertical) script, native: 日本語（縦書き）, script: Japanese}
+  Kannada: {name: Kannada script, native: ಕನ್ನಡ ಲಿಪಿ, script: Kannada}
+  Khmer: {name: Khmer script, native: អក្សរខ្មែរ, script: Khmer}
+  Lao: {name: Lao script, native: ອັກສອນລາວ, script: Lao}
+  Latin: {name: Latin script, native: Latin, script: Latin}
+  Malayalam: {name: Malayalam script, native: മലയാളലിപി, script: Malayalam}
+  Myanmar: {name: Myanmar script, native: မြန်မာအက္ခရာ, script: Myanmar}
+  Oriya: {name: Odia script, native: ଓଡ଼ିଆ ଲିପି, script: Oriya}
+  Sinhala: {name: Sinhala script, native: සිංහල අක්ෂර, script: Sinhala}
+  Syriac: {name: Syriac script, native: ܣܘܪܝܝܐ, script: Syriac, rtl: true}
+  Tamil: {name: Tamil script, native: தமிழ் எழுத்து, script: Tamil}
+  Telugu: {name: Telugu script, native: తెలుగు లిపి, script: Telugu}
+  Thaana: {name: Thaana script, native: ތާނަ, script: Thaana, rtl: true}
+  Thai: {name: Thai script, native: อักษรไทย, script: Thai}
+  Tibetan: {name: Tibetan script, native: བོད་ཡིག, script: Tibetan}
+  Vietnamese: {name: Vietnamese script, native: Tiếng Việt, script: Latin}

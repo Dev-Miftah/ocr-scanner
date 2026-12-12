@@ -23,7 +23,147 @@
   "aboutVersion": "Version {version}",
   "@aboutVersion": {
     "placeholders": {
-      "version": { "type": "String" }
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "actionCancel": "Cancel",
+  "actionRetry": "Retry",
+  "actionCopy": "Copy text",
+  "actionImportImage": "Import image",
+  "copiedToClipboard": "Copied to clipboard",
+  "ocrRecognizing": "Recognising text…",
+  "ocrResultTitle": "Recognised text",
+  "ocrProgress": "{percent}% done",
+  "@ocrProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrTabText": "Text",
+  "ocrTabImage": "Image",
+  "ocrShowBoxes": "Show word boxes",
+  "ocrLowConfidenceHint": "Words in red were recognised with low confidence",
+  "ocrNoText": "No text was found on this page.",
+  "ocrStats": "{words} words · {confidence}% confidence · {seconds} s",
+  "@ocrStats": {
+    "placeholders": {
+      "words": {
+        "type": "int"
+      },
+      "confidence": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrWordInfo": "“{word}” · {confidence}% confidence",
+  "@ocrWordInfo": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "confidence": {
+        "type": "int"
+      }
+    }
+  },
+  "errorModelMissing": "The language model is missing: {models}. Download it in the language manager.",
+  "@errorModelMissing": {
+    "placeholders": {
+      "models": {
+        "type": "String"
+      }
+    }
+  },
+  "errorCancelled": "Cancelled.",
+  "errorUnsupportedFormat": "This file format can't be opened on this device.",
+  "errorDiskFull": "Not enough storage space. Free some space and try again.",
+  "errorNetwork": "Network error. Check your connection and try again.",
+  "errorChecksum": "The download was corrupted and has been deleted. Please try again.",
+  "errorCameraPermission": "Camera access is needed to scan documents.",
+  "errorUnexpected": "Something went wrong: {error}",
+  "@errorUnexpected": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "actionDelete": "Delete",
+  "actionDownload": "Download",
+  "actionDone": "Done",
+  "actionLanguages": "OCR languages",
+  "languagesTitle": "OCR languages",
+  "languagesSearchHint": "Search 160+ languages and scripts",
+  "languagesNoMatch": "No language matches your search.",
+  "languagesFilterAll": "All",
+  "languagesFilterInstalled": "Installed",
+  "languagesFilterScripts": "Scripts",
+  "languagesFilterHistorical": "Historical",
+  "qualityFast": "Fast",
+  "qualityStandard": "Standard",
+  "qualityBest": "Best",
+  "qualityFastHint": "Small and quick. Good for clear printed text.",
+  "qualityStandardHint": "Larger models that also include the legacy engine.",
+  "qualityBestHint": "Most accurate and slowest. Best for difficult scans.",
+  "languagesBundled": "built in",
+  "languagesInstalledAs": "installed: {qualities}",
+  "@languagesInstalledAs": {
+    "placeholders": {
+      "qualities": {
+        "type": "String"
+      }
+    }
+  },
+  "languagesUnavailable": "Not available",
+  "languagesLargeDownload": "This model is {size}. Download it now?",
+  "@languagesLargeDownload": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "languagesDeleteTitle": "Delete {language}?",
+  "@languagesDeleteTitle": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "languagesDeleteBody": "This frees {size}. You can download it again later.",
+  "@languagesDeleteBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrLanguagesTitle": "Recognition languages",
+  "ocrLanguagesHint": "Pick every language on the page. The first one is the main language.",
+  "ocrLanguagesGetMore": "Download more languages",
+  "actionGetLanguages": "Get languages",
+  "psmAuto": "Automatic layout",
+  "psmSingleColumn": "Single column",
+  "psmSingleBlock": "Single block",
+  "psmSparse": "Sparse text",
+  "psmSingleLine": "Single line",
+  "ocrScriptDetected": "{script} script detected. For better results, add {languages}.",
+  "@ocrScriptDetected": {
+    "placeholders": {
+      "script": {
+        "type": "String"
+      },
+      "languages": {
+        "type": "String"
+      }
     }
   }
 }

@@ -17,6 +17,36 @@ packages are also shown in the app under **Settings → About → Open-source li
 | [package_info_plus](https://pub.dev/packages/package_info_plus) | BSD-3-Clause | App version |
 | [shared_preferences](https://pub.dev/packages/shared_preferences) | BSD-3-Clause | Settings storage |
 | [url_launcher](https://pub.dev/packages/url_launcher) | BSD-3-Clause | Open links |
+| [file_picker](https://pub.dev/packages/file_picker) | MIT | Pick images and files |
+| [http](https://pub.dev/packages/http) | BSD-3-Clause | Language model downloads |
+| [crypto](https://pub.dev/packages/crypto) | BSD-3-Clause | Model checksum verification |
+| [path](https://pub.dev/packages/path), [path_provider](https://pub.dev/packages/path_provider) | BSD-3-Clause | File locations |
+| [dartcv4](https://pub.dev/packages/dartcv4) | Apache-2.0 | OpenCV bindings (image processing) |
+| [characters](https://pub.dev/packages/characters), [meta](https://pub.dev/packages/meta) | BSD-3-Clause | Grapheme handling, annotations |
+| [unorm_dart](https://pub.dev/packages/unorm_dart) | MIT | Unicode normalisation |
+| [ffi](https://pub.dev/packages/ffi), [logging](https://pub.dev/packages/logging) | BSD-3-Clause | Native interop |
+| [hooks](https://pub.dev/packages/hooks), [code_assets](https://pub.dev/packages/code_assets) | BSD-3-Clause | Native build hooks |
+| [native_toolchain_cmake](https://pub.dev/packages/native_toolchain_cmake) | Apache-2.0 | Build native code with CMake |
+
+## Native libraries (built from source at build time)
+
+| Library | Version | Licence | Used for |
+|---|---|---|---|
+| [Tesseract](https://github.com/tesseract-ocr/tesseract) | 5.5.5 | Apache-2.0 | OCR engine |
+| [Leptonica](https://github.com/DanBloomberg/leptonica) | 1.87.0 | BSD-2-Clause | Image library used by Tesseract |
+| [cpu_features](https://github.com/google/cpu_features) | 0.11.0 | Apache-2.0 | CPU detection on Android (Tesseract dependency) |
+| [OpenCV](https://github.com/opencv/opencv) (via dartcv4) | 4.x | Apache-2.0 | Edge detection, perspective correction, filters |
+
+Leptonica is built with every image codec disabled; images reach it as raw pixels.
+OpenCV is built with only the `core`, `imgproc`, `imgcodecs` and `photo` modules.
+
+## Data
+
+| Data | Licence | Notes |
+|---|---|---|
+| [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) `eng`, `osd` | Apache-2.0 | Bundled in the app |
+| [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast), [tessdata](https://github.com/tesseract-ocr/tessdata), [tessdata_best](https://github.com/tesseract-ocr/tessdata_best) | Apache-2.0 | Downloaded only when the user asks, from pinned commits |
+| [Noto fonts](https://github.com/notofonts) (Sans, Bengali, Devanagari, Naskh Arabic, Hebrew, Thai, Tamil) | SIL OFL 1.1 | Rendering text in exports; licence in `assets/fonts/OFL.txt` |
 
 ## Development-only packages (not shipped in the app)
 
@@ -25,3 +55,5 @@ packages are also shown in the app under **Settings → About → Open-source li
 | build_runner, riverpod_generator | BSD-3-Clause / MIT |
 | very_good_analysis | MIT |
 | mocktail | MIT |
+| test, image (test fixtures) | BSD-3-Clause / MIT |
+| args, yaml (tools) | BSD-3-Clause / MIT |

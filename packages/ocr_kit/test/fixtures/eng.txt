@@ -1,0 +1,3 @@
+The quick brown fox jumps over the lazy dog.
+OCR Scanner works fully offline.
+Invoice 2026-12-13 total 4,250.75

@@ -340,6 +340,19 @@ Each milestone ends with the quality gates above and a check-in with you.
 
 ---
 
+## 7a. Deviations found during implementation
+
+- **No pub workspace.** `package:test` and `flutter_test` pin different versions of shared
+  packages, so one resolution fails. The packages use plain `path:` dependencies instead.
+- **Hand-written bindings, no ffigen.** The C surface is 16 small `tffi_*` functions. Writing the
+  `@Native` declarations by hand is shorter than an ffigen setup and has no LLVM dependency.
+- **`package:material_ui`.** Flutter 3.47 moved the Material widgets to `material_ui`. The app
+  imports it instead of `flutter/material.dart`.
+- **Model checksums are git blob SHA-1s.** The tessdata repos publish no checksum file. The git
+  blob hash comes from the pinned commit's tree, so it is tamper-evident through the commit id.
+- **Leptonica builds without codecs.** All decoding goes through OpenCV, so Leptonica never
+  parses untrusted files.
+
 ## 8. Risks
 
 | Risk | Impact | Mitigation |

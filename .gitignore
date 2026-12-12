@@ -55,3 +55,4 @@ key.properties
 *.jks
 *.keystore
 /benchmark/out/
+/packages/*/pubspec.lock
