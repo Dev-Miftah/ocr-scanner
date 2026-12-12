@@ -1,0 +1,29 @@
+import 'package:go_router/go_router.dart';
+import 'package:ocr_scanner/app/routes.dart';
+import 'package:ocr_scanner/features/library/presentation/library_screen.dart';
+import 'package:ocr_scanner/features/settings/presentation/about_screen.dart';
+import 'package:ocr_scanner/features/settings/presentation/settings_screen.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'router.g.dart';
+
+@Riverpod(keepAlive: true)
+GoRouter router(Ref ref) {
+  final router = GoRouter(
+    routes: [
+      GoRoute(
+        path: AppRoutes.library,
+        builder: (_, _) => const LibraryScreen(),
+        routes: [
+          GoRoute(
+            path: 'settings',
+            builder: (_, _) => const SettingsScreen(),
+            routes: [GoRoute(path: 'about', builder: (_, _) => const AboutScreen())],
+          ),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+}

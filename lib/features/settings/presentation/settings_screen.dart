@@ -1,0 +1,70 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/routes.dart';
+import 'package:ocr_scanner/core/l10n/l10n.dart';
+import 'package:ocr_scanner/core/widgets/section_header.dart';
+import 'package:ocr_scanner/features/settings/presentation/settings_controller.dart';
+
+class SettingsScreen extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final settings = ref.watch(settingsControllerProvider);
+    final controller = ref.read(settingsControllerProvider.notifier);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.settingsTitle)),
+      body: ListView(
+        children: [
+          SectionHeader(l10n.settingsSectionAppearance),
+          ListTile(
+            leading: const Icon(Icons.brightness_6_outlined),
+            title: Text(l10n.settingsTheme),
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: SegmentedButton<ThemeMode>(
+                segments: [
+                  ButtonSegment(value: ThemeMode.system, label: Text(l10n.themeSystem)),
+                  ButtonSegment(value: ThemeMode.light, label: Text(l10n.themeLight)),
+                  ButtonSegment(value: ThemeMode.dark, label: Text(l10n.themeDark)),
+                ],
+                selected: {settings.themeMode},
+                onSelectionChanged: (s) => controller.setThemeMode(s.first),
+              ),
+            ),
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.palette_outlined),
+            title: Text(l10n.settingsDynamicColor),
+            subtitle: Text(l10n.settingsDynamicColorSubtitle),
+            value: settings.dynamicColor,
+            onChanged: (v) => controller.setDynamicColor(enabled: v),
+          ),
+          ListTile(
+            leading: const Icon(Icons.translate),
+            title: Text(l10n.settingsAppLanguage),
+            trailing: DropdownButton<String?>(
+              value: settings.localeCode,
+              underline: const SizedBox.shrink(),
+              items: [
+                DropdownMenuItem(child: Text(l10n.appLanguageSystem)),
+                const DropdownMenuItem(value: 'en', child: Text('English')),
+                const DropdownMenuItem(value: 'bn', child: Text('বাংলা')),
+              ],
+              onChanged: controller.setLocaleCode,
+            ),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: Text(l10n.settingsAbout),
+            onTap: () => context.push(AppRoutes.about),
+          ),
+        ],
+      ),
+    );
+  }
+}

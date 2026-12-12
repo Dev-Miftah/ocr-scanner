@@ -1,0 +1,29 @@
+{
+  "@@locale": "en",
+  "appTitle": "OCR Scanner",
+  "libraryTitle": "Documents",
+  "libraryEmptyTitle": "No documents yet",
+  "libraryEmptyBody": "Scan a page or import an image or PDF to get started.",
+  "actionScan": "Scan",
+  "actionSettings": "Settings",
+  "settingsTitle": "Settings",
+  "settingsSectionAppearance": "Appearance",
+  "settingsTheme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsDynamicColor": "Dynamic colour",
+  "settingsDynamicColorSubtitle": "Use colours from your wallpaper (Android 12+)",
+  "settingsAppLanguage": "App language",
+  "appLanguageSystem": "System default",
+  "settingsAbout": "About",
+  "aboutDescription": "An offline, open-source document scanner with on-device OCR in more than 100 languages. Nothing leaves your device.",
+  "aboutSourceCode": "Source code",
+  "aboutLicences": "Open-source licences",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  }
+}

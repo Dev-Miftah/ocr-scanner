@@ -1,0 +1,12 @@
+OCR Scanner
+Copyright 2026 The OCR Scanner Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software and data developed by third parties.
+See THIRD_PARTY_NOTICES.md for the complete list and their licences, including:
+  - Tesseract OCR (Apache-2.0)
+  - Leptonica (BSD-2-Clause)
+  - OpenCV (Apache-2.0)
+  - Tesseract trained models from tesseract-ocr/tessdata* (Apache-2.0)
+  - Noto fonts (SIL Open Font License 1.1)

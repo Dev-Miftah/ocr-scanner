@@ -1,0 +1,54 @@
+name: OCR accuracy report
+description: The recognised text is wrong for a language or kind of document
+labels: ["ocr-accuracy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Concrete samples help most. **Only attach images you are allowed to share publicly**
+        (your own photos, or public-domain material). Remove personal data first.
+  - type: input
+    id: languages
+    attributes:
+      label: OCR languages
+      description: Tesseract codes used, e.g. ben+eng
+    validations:
+      required: true
+  - type: dropdown
+    id: quality
+    attributes:
+      label: Model quality
+      options: [fast, standard, best]
+    validations:
+      required: true
+  - type: input
+    id: settings
+    attributes:
+      label: Preprocessing and page segmentation settings
+      placeholder: Grayscale, deskew, binarise; PSM auto
+  - type: textarea
+    id: image
+    attributes:
+      label: Sample image
+      description: Drag and drop the image here.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected text
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Recognised text
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version and platform
+      placeholder: 0.1.0, Android 15

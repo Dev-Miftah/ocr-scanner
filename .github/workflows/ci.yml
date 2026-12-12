@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.47.6"
+
+jobs:
+  check:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install native build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build pkg-config libgtk-3-dev
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Cache native build hooks
+        uses: actions/cache@v4
+        with:
+          path: |
+            .dart_tool/hooks_runner
+            packages/*/.dart_tool/hooks_runner
+            ~/.cache/ocr_scanner_native
+          key: hooks-${{ runner.os }}-${{ hashFiles('pubspec.lock', 'packages/tesseract_ffi/hook/**', 'packages/tesseract_ffi/src/**') }}
+          restore-keys: hooks-${{ runner.os }}-
+
+      - run: flutter pub get
+
+      - name: Generated code is up to date
+        run: |
+          flutter gen-l10n
+          dart run build_runner build -d
+          git diff --exit-code -- lib packages
+
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test

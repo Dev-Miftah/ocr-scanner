@@ -1,0 +1,31 @@
+- name: bug
+  color: d73a4a
+  description: Something isn't working
+- name: enhancement
+  color: a2eeef
+  description: New feature or request
+- name: good first issue
+  color: 7057ff
+  description: Good for newcomers
+- name: help wanted
+  color: 008672
+  description: Extra attention is needed
+- name: ocr-accuracy
+  color: fbca04
+  description: Recognition quality for a language or document type
+- name: i18n
+  color: 0e8a16
+  description: UI translations
+- name: platform:android
+  color: 3ddc84
+- name: platform:desktop
+  color: 5319e7
+- name: platform:ios
+  color: 999999
+- name: documentation
+  color: 0075ca
+- name: dependencies
+  color: 0366d6
+- name: triage
+  color: ededed
+  description: Needs a maintainer to look at it
