@@ -77,6 +77,18 @@ final class Quad {
     return max;
   }
 
+  // Where the corners land after the image itself is rotated clockwise.
+  Quad rotated(int quarterTurnsClockwise) {
+    final turns = quarterTurnsClockwise % 4;
+    if (turns == 0) return this;
+    NormalizedPoint turn(NormalizedPoint p) => switch (turns) {
+      1 => NormalizedPoint(1 - p.y, p.x),
+      2 => NormalizedPoint(1 - p.x, 1 - p.y),
+      _ => NormalizedPoint(p.y, 1 - p.x),
+    };
+    return Quad.fromPoints([for (final p in points) turn(p)]);
+  }
+
   Quad lerp(Quad other, double t) => Quad(
     _lerp(topLeft, other.topLeft, t),
     _lerp(topRight, other.topRight, t),

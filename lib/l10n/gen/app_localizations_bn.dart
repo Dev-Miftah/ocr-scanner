@@ -263,4 +263,122 @@ class AppLocalizationsBn extends AppLocalizations {
   String ocrScriptDetected(String script, String languages) {
     return '$script লিপি পাওয়া গেছে। ভালো ফলের জন্য $languages যোগ করুন।';
   }
+
+  @override
+  String get actionNewScan => 'নতুন স্ক্যান';
+
+  @override
+  String get actionDiscard => 'বাতিল করুন';
+
+  @override
+  String get addFromCamera => 'ক্যামেরা দিয়ে স্ক্যান';
+
+  @override
+  String get addFromImages => 'ছবি আনুন';
+
+  @override
+  String get addFromPdf => 'PDF আনুন';
+
+  @override
+  String editorTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি পাতা',
+      zero: 'কোনো পাতা নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String editorPageLabel(int number) {
+    return 'পাতা $number';
+  }
+
+  @override
+  String get editorCrop => 'ক্রপ';
+
+  @override
+  String get editorRotate => 'ঘোরান';
+
+  @override
+  String get editorFilter => 'ফিল্টার';
+
+  @override
+  String get editorAddPage => 'পাতা যোগ করুন';
+
+  @override
+  String get editorRecognize => 'লেখা শনাক্ত করুন';
+
+  @override
+  String get editorProcessing => 'প্রক্রিয়া চলছে…';
+
+  @override
+  String get editorEmptyTitle => 'এখনও কোনো পাতা নেই';
+
+  @override
+  String get editorEmptyBody => 'শুরু করতে পাতা স্ক্যান করুন বা আনুন।';
+
+  @override
+  String get editorDiscardTitle => 'এই স্ক্যান বাতিল করবেন?';
+
+  @override
+  String get editorDiscardBody => 'পাতাগুলো সংরক্ষণ করা হয়নি, হারিয়ে যাবে।';
+
+  @override
+  String get editorDeletePageTitle => 'এই পাতা মুছবেন?';
+
+  @override
+  String get filterOriginal => 'আসল';
+
+  @override
+  String get filterGrayscale => 'ধূসর';
+
+  @override
+  String get filterBlackWhite => 'সাদা-কালো';
+
+  @override
+  String get filterEnhanced => 'উন্নত';
+
+  @override
+  String get filterApplyToAll => 'সব পাতায় প্রয়োগ করুন';
+
+  @override
+  String get cropTitle => 'কোণ ঠিক করুন';
+
+  @override
+  String get cropDetect => 'কিনারা খুঁজুন';
+
+  @override
+  String get cropWholeImage => 'পুরো ছবি';
+
+  @override
+  String get cropNoEdges => 'নথির কিনারা পাওয়া যায়নি';
+
+  @override
+  String get cameraFlashOff => 'ফ্ল্যাশ বন্ধ';
+
+  @override
+  String get cameraFlashAuto => 'ফ্ল্যাশ স্বয়ংক্রিয়';
+
+  @override
+  String get cameraFlashOn => 'ফ্ল্যাশ চালু';
+
+  @override
+  String get cameraTorch => 'টর্চ';
+
+  @override
+  String get cameraAutoCapture => 'স্বয়ংক্রিয় ছবি';
+
+  @override
+  String get cameraCapture => 'ছবি তুলুন';
+
+  @override
+  String get cameraLooking => 'নথি খোঁজা হচ্ছে…';
+
+  @override
+  String get cameraHoldSteady => 'স্থির রাখুন…';
+
+  @override
+  String get cameraUnavailable => 'এই ডিভাইসে কোনো ক্যামেরা নেই।';
 }

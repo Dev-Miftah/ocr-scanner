@@ -74,6 +74,13 @@ final class CameraPermissionFailure extends AppFailure {
   String message(AppLocalizations l10n) => l10n.errorCameraPermission;
 }
 
+final class CameraUnavailableFailure extends AppFailure {
+  const new();
+
+  @override
+  String message(AppLocalizations l10n) => l10n.cameraUnavailable;
+}
+
 final class UnexpectedFailure extends AppFailure {
   const new(this.error);
   final Object error;

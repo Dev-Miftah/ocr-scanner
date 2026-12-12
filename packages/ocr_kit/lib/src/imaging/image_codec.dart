@@ -25,6 +25,38 @@ abstract final class ImageCodec {
     }
   }
 
+  // Camera frames: take the Y plane as gray, dropping row padding and subsampling on the way.
+  static OcrImage fromLuminancePlane(
+    Uint8List plane, {
+    required int width,
+    required int height,
+    required int rowStride,
+    int maxDimension = 640,
+  }) {
+    final step = math.max(1, (math.max(width, height) / maxDimension).ceil());
+    final outWidth = width ~/ step;
+    final outHeight = height ~/ step;
+    final out = Uint8List(outWidth * outHeight);
+    var i = 0;
+    for (var y = 0; y < outHeight; y++) {
+      final row = y * step * rowStride;
+      for (var x = 0; x < outWidth; x++) {
+        out[i++] = plane[row + x * step];
+      }
+    }
+    return OcrImage(pixels: out, width: outWidth, height: outHeight, channels: 1);
+  }
+
+  static OcrImage fromRgba(Uint8List rgba, {required int width, required int height}) {
+    final bgr = Uint8List(width * height * 3);
+    for (var src = 0, dst = 0; dst < bgr.length; src += 4, dst += 3) {
+      bgr[dst] = rgba[src + 2];
+      bgr[dst + 1] = rgba[src + 1];
+      bgr[dst + 2] = rgba[src];
+    }
+    return OcrImage(pixels: bgr, width: width, height: height, channels: 3);
+  }
+
   static Uint8List encodeJpeg(OcrImage image, {int quality = 90}) =>
       _encode('.jpg', image, cv.VecI32.fromList([cv.IMWRITE_JPEG_QUALITY, quality]));
 

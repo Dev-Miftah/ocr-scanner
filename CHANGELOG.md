@@ -20,3 +20,10 @@ uses [Semantic Versioning](https://semver.org/).
   quality. Shows the size before download, then gives progress, cancel, resumable retry,
   checksum verification and delete. Only `eng` and `osd` are bundled.
 - `tools/gen_languages` regenerates `assets/languages.json` from pinned tessdata commits.
+- Camera scanning on Android and iOS: live document outline, auto-capture when the page is
+  steady, flash and torch, batch capture.
+- Import from images (including HEIC on Android 9+, iOS and macOS) and PDFs. On Android, images
+  and PDFs can also be shared to the app.
+- Page editor: drag corners with a magnifier, detect edges again, perspective correction,
+  rotation, filters (Original, Grayscale, Black & white, Enhanced) per page or for all pages,
+  and adding, deleting and reordering pages.

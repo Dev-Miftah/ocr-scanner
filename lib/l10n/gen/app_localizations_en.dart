@@ -263,4 +263,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String ocrScriptDetected(String script, String languages) {
     return '$script script detected. For better results, add $languages.';
   }
+
+  @override
+  String get actionNewScan => 'New scan';
+
+  @override
+  String get actionDiscard => 'Discard';
+
+  @override
+  String get addFromCamera => 'Scan with camera';
+
+  @override
+  String get addFromImages => 'Import images';
+
+  @override
+  String get addFromPdf => 'Import PDF';
+
+  @override
+  String editorTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+      zero: 'No pages',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String editorPageLabel(int number) {
+    return 'Page $number';
+  }
+
+  @override
+  String get editorCrop => 'Crop';
+
+  @override
+  String get editorRotate => 'Rotate';
+
+  @override
+  String get editorFilter => 'Filter';
+
+  @override
+  String get editorAddPage => 'Add page';
+
+  @override
+  String get editorRecognize => 'Recognise text';
+
+  @override
+  String get editorProcessing => 'Processing…';
+
+  @override
+  String get editorEmptyTitle => 'No pages yet';
+
+  @override
+  String get editorEmptyBody => 'Scan or import pages to get started.';
+
+  @override
+  String get editorDiscardTitle => 'Discard this scan?';
+
+  @override
+  String get editorDiscardBody => 'The pages have not been saved and will be lost.';
+
+  @override
+  String get editorDeletePageTitle => 'Delete this page?';
+
+  @override
+  String get filterOriginal => 'Original';
+
+  @override
+  String get filterGrayscale => 'Grayscale';
+
+  @override
+  String get filterBlackWhite => 'Black & white';
+
+  @override
+  String get filterEnhanced => 'Enhanced';
+
+  @override
+  String get filterApplyToAll => 'Apply to all pages';
+
+  @override
+  String get cropTitle => 'Adjust corners';
+
+  @override
+  String get cropDetect => 'Detect edges';
+
+  @override
+  String get cropWholeImage => 'Whole image';
+
+  @override
+  String get cropNoEdges => 'No document edges found';
+
+  @override
+  String get cameraFlashOff => 'Flash off';
+
+  @override
+  String get cameraFlashAuto => 'Flash auto';
+
+  @override
+  String get cameraFlashOn => 'Flash on';
+
+  @override
+  String get cameraTorch => 'Torch';
+
+  @override
+  String get cameraAutoCapture => 'Auto-capture';
+
+  @override
+  String get cameraCapture => 'Take photo';
+
+  @override
+  String get cameraLooking => 'Looking for a document…';
+
+  @override
+  String get cameraHoldSteady => 'Hold steady…';
+
+  @override
+  String get cameraUnavailable => 'No camera is available on this device.';
 }

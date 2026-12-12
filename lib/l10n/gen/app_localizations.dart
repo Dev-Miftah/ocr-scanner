@@ -554,6 +554,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{script} script detected. For better results, add {languages}.'**
   String ocrScriptDetected(String script, String languages);
+
+  /// No description provided for @actionNewScan.
+  ///
+  /// In en, this message translates to:
+  /// **'New scan'**
+  String get actionNewScan;
+
+  /// No description provided for @actionDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get actionDiscard;
+
+  /// No description provided for @addFromCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with camera'**
+  String get addFromCamera;
+
+  /// No description provided for @addFromImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Import images'**
+  String get addFromImages;
+
+  /// No description provided for @addFromPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Import PDF'**
+  String get addFromPdf;
+
+  /// No description provided for @editorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No pages} =1{1 page} other{{count} pages}}'**
+  String editorTitle(int count);
+
+  /// No description provided for @editorPageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {number}'**
+  String editorPageLabel(int number);
+
+  /// No description provided for @editorCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get editorCrop;
+
+  /// No description provided for @editorRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get editorRotate;
+
+  /// No description provided for @editorFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get editorFilter;
+
+  /// No description provided for @editorAddPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add page'**
+  String get editorAddPage;
+
+  /// No description provided for @editorRecognize.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognise text'**
+  String get editorRecognize;
+
+  /// No description provided for @editorProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing…'**
+  String get editorProcessing;
+
+  /// No description provided for @editorEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No pages yet'**
+  String get editorEmptyTitle;
+
+  /// No description provided for @editorEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or import pages to get started.'**
+  String get editorEmptyBody;
+
+  /// No description provided for @editorDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this scan?'**
+  String get editorDiscardTitle;
+
+  /// No description provided for @editorDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The pages have not been saved and will be lost.'**
+  String get editorDiscardBody;
+
+  /// No description provided for @editorDeletePageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this page?'**
+  String get editorDeletePageTitle;
+
+  /// No description provided for @filterOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get filterOriginal;
+
+  /// No description provided for @filterGrayscale.
+  ///
+  /// In en, this message translates to:
+  /// **'Grayscale'**
+  String get filterGrayscale;
+
+  /// No description provided for @filterBlackWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Black & white'**
+  String get filterBlackWhite;
+
+  /// No description provided for @filterEnhanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhanced'**
+  String get filterEnhanced;
+
+  /// No description provided for @filterApplyToAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to all pages'**
+  String get filterApplyToAll;
+
+  /// No description provided for @cropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust corners'**
+  String get cropTitle;
+
+  /// No description provided for @cropDetect.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect edges'**
+  String get cropDetect;
+
+  /// No description provided for @cropWholeImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole image'**
+  String get cropWholeImage;
+
+  /// No description provided for @cropNoEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'No document edges found'**
+  String get cropNoEdges;
+
+  /// No description provided for @cameraFlashOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash off'**
+  String get cameraFlashOff;
+
+  /// No description provided for @cameraFlashAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash auto'**
+  String get cameraFlashAuto;
+
+  /// No description provided for @cameraFlashOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash on'**
+  String get cameraFlashOn;
+
+  /// No description provided for @cameraTorch.
+  ///
+  /// In en, this message translates to:
+  /// **'Torch'**
+  String get cameraTorch;
+
+  /// No description provided for @cameraAutoCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-capture'**
+  String get cameraAutoCapture;
+
+  /// No description provided for @cameraCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get cameraCapture;
+
+  /// No description provided for @cameraLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for a document…'**
+  String get cameraLooking;
+
+  /// No description provided for @cameraHoldSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold steady…'**
+  String get cameraHoldSteady;
+
+  /// No description provided for @cameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera is available on this device.'**
+  String get cameraUnavailable;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

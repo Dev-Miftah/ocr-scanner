@@ -165,5 +165,55 @@
         "type": "String"
       }
     }
-  }
+  },
+  "actionNewScan": "New scan",
+  "actionDiscard": "Discard",
+  "addFromCamera": "Scan with camera",
+  "addFromImages": "Import images",
+  "addFromPdf": "Import PDF",
+  "editorTitle": "{count, plural, =0{No pages} =1{1 page} other{{count} pages}}",
+  "@editorTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorPageLabel": "Page {number}",
+  "@editorPageLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "editorCrop": "Crop",
+  "editorRotate": "Rotate",
+  "editorFilter": "Filter",
+  "editorAddPage": "Add page",
+  "editorRecognize": "Recognise text",
+  "editorProcessing": "Processing…",
+  "editorEmptyTitle": "No pages yet",
+  "editorEmptyBody": "Scan or import pages to get started.",
+  "editorDiscardTitle": "Discard this scan?",
+  "editorDiscardBody": "The pages have not been saved and will be lost.",
+  "editorDeletePageTitle": "Delete this page?",
+  "filterOriginal": "Original",
+  "filterGrayscale": "Grayscale",
+  "filterBlackWhite": "Black & white",
+  "filterEnhanced": "Enhanced",
+  "filterApplyToAll": "Apply to all pages",
+  "cropTitle": "Adjust corners",
+  "cropDetect": "Detect edges",
+  "cropWholeImage": "Whole image",
+  "cropNoEdges": "No document edges found",
+  "cameraFlashOff": "Flash off",
+  "cameraFlashAuto": "Flash auto",
+  "cameraFlashOn": "Flash on",
+  "cameraTorch": "Torch",
+  "cameraAutoCapture": "Auto-capture",
+  "cameraCapture": "Take photo",
+  "cameraLooking": "Looking for a document…",
+  "cameraHoldSteady": "Hold steady…",
+  "cameraUnavailable": "No camera is available on this device."
 }

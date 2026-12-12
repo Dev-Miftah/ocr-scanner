@@ -82,6 +82,22 @@ void main() {
       expect(moved.maxDistanceTo(Quad.full), closeTo(0.1, 1e-9));
       expect(Quad.fromJson(moved.toJson()), moved);
     });
+
+    test('follows the image through quarter-turn rotations', () {
+      const quad = Quad(
+        NormalizedPoint(0.1, 0.2),
+        NormalizedPoint(0.7, 0.2),
+        NormalizedPoint(0.7, 0.9),
+        NormalizedPoint(0.1, 0.9),
+      );
+      final once = quad.rotated(1);
+      expect(once.topLeft.x, closeTo(0.1, 1e-9));
+      expect(once.topLeft.y, closeTo(0.1, 1e-9));
+      expect(once.bottomRight.x, closeTo(0.8, 1e-9));
+      expect(once.bottomRight.y, closeTo(0.7, 1e-9));
+      expect(quad.rotated(4), quad);
+      expect(quad.rotated(1).rotated(3).maxDistanceTo(quad), lessThan(1e-9));
+    });
   });
 
   group('ErrorRates', () {

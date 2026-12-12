@@ -29,6 +29,35 @@ void main() {
       );
     });
 
+    test('samples a padded luminance plane', () {
+      final plane = Uint8List(12 * 8);
+      for (var y = 0; y < 8; y++) {
+        for (var x = 0; x < 10; x++) {
+          plane[y * 12 + x] = x + y * 10;
+        }
+      }
+      final image = ImageCodec.fromLuminancePlane(
+        plane,
+        width: 10,
+        height: 8,
+        rowStride: 12,
+        maxDimension: 5,
+      );
+      expect((image.width, image.height, image.channels), (5, 4, 1));
+      expect(image.pixels.sublist(0, 5), [0, 2, 4, 6, 8]);
+      expect(image.pixels[5], 20);
+    });
+
+    test('converts RGBA to BGR', () {
+      final image = ImageCodec.fromRgba(
+        Uint8List.fromList([1, 2, 3, 255, 4, 5, 6, 255]),
+        width: 2,
+        height: 1,
+      );
+      expect(image.channels, 3);
+      expect(image.pixels, [3, 2, 1, 6, 5, 4]);
+    });
+
     test('resizeToFit keeps the aspect ratio', () {
       final image = loadFixture('document.png');
       final small = ImageCodec.resizeToFit(image, 400);

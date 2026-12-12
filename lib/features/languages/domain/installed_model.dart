@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:ocr_scanner/features/languages/domain/language_model.dart';
 
 @immutable

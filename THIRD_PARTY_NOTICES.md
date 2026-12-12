@@ -27,6 +27,12 @@ packages are also shown in the app under **Settings → About → Open-source li
 | [ffi](https://pub.dev/packages/ffi), [logging](https://pub.dev/packages/logging) | BSD-3-Clause | Native interop |
 | [hooks](https://pub.dev/packages/hooks), [code_assets](https://pub.dev/packages/code_assets) | BSD-3-Clause | Native build hooks |
 | [native_toolchain_cmake](https://pub.dev/packages/native_toolchain_cmake) | Apache-2.0 | Build native code with CMake |
+| [camera](https://pub.dev/packages/camera) (CameraX on Android) | BSD-3-Clause | Document capture |
+| [receive_sharing_intent](https://pub.dev/packages/receive_sharing_intent) | Apache-2.0 | Receive images and PDFs shared from other apps |
+| [pdfrx](https://pub.dev/packages/pdfrx), pdfrx_engine, pdfium_flutter, pdfium_dart | MIT | Render PDF pages for import |
+| [rxdart](https://pub.dev/packages/rxdart) | Apache-2.0 | pdfrx dependency |
+| [synchronized](https://pub.dev/packages/synchronized), [archive](https://pub.dev/packages/archive), [posix](https://pub.dev/packages/posix), [image](https://pub.dev/packages/image) | MIT | pdfrx dependencies |
+| [native_toolchain_c](https://pub.dev/packages/native_toolchain_c) | BSD-3-Clause | pdfium_dart build hook |
 
 ## Native libraries (built from source at build time)
 
@@ -36,6 +42,13 @@ packages are also shown in the app under **Settings → About → Open-source li
 | [Leptonica](https://github.com/DanBloomberg/leptonica) | 1.87.0 | BSD-2-Clause | Image library used by Tesseract |
 | [cpu_features](https://github.com/google/cpu_features) | 0.11.0 | Apache-2.0 | CPU detection on Android (Tesseract dependency) |
 | [OpenCV](https://github.com/opencv/opencv) (via dartcv4) | 4.x | Apache-2.0 | Edge detection, perspective correction, filters |
+
+## Prebuilt native libraries
+
+| Library | Licence | Notes |
+|---|---|---|
+| [PDFium](https://pdfium.googlesource.com/pdfium/) from [pdfium-binaries](https://github.com/bblanchon/pdfium-binaries) | BSD-3-Clause (PDFium), Apache-2.0 / MIT for bundled parts | Downloaded by the pdfium_dart build hook and verified with SHA-256. F-Droid builds may need to build PDFium from source instead. |
+| [AndroidX CameraX](https://developer.android.com/jetpack/androidx/releases/camera), [Guava](https://github.com/google/guava) | Apache-2.0 | Maven dependencies of the camera plugin; no Google Play Services |
 
 Leptonica is built with every image codec disabled; images reach it as raw pixels.
 OpenCV is built with only the `core`, `imgproc`, `imgcodecs` and `photo` modules.

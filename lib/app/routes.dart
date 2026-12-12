@@ -4,4 +4,7 @@ abstract final class AppRoutes {
   static const about = '/settings/about';
   static const quickOcr = '/ocr';
   static const languages = '/languages';
+  static const scan = '/scan';
+  static const editor = '/editor';
+  static const crop = '/editor/crop';
 }

@@ -1,8 +1,11 @@
 import 'package:go_router/go_router.dart';
 import 'package:ocr_scanner/app/routes.dart';
+import 'package:ocr_scanner/features/editor/presentation/crop_screen.dart';
+import 'package:ocr_scanner/features/editor/presentation/editor_screen.dart';
 import 'package:ocr_scanner/features/languages/presentation/languages_screen.dart';
 import 'package:ocr_scanner/features/library/presentation/library_screen.dart';
 import 'package:ocr_scanner/features/ocr/presentation/quick_ocr_screen.dart';
+import 'package:ocr_scanner/features/scanner/presentation/camera_screen.dart';
 import 'package:ocr_scanner/features/settings/presentation/about_screen.dart';
 import 'package:ocr_scanner/features/settings/presentation/settings_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -23,6 +26,20 @@ GoRouter router(Ref ref) {
             routes: [GoRoute(path: 'about', builder: (_, _) => const AboutScreen())],
           ),
           GoRoute(path: 'languages', builder: (_, _) => const LanguagesScreen()),
+          GoRoute(
+            path: 'scan',
+            builder: (_, state) => CameraScreen(returnToEditor: state.extra == true),
+          ),
+          GoRoute(
+            path: 'editor',
+            builder: (_, _) => const EditorScreen(),
+            routes: [
+              GoRoute(
+                path: 'crop',
+                builder: (_, state) => CropScreen(pageId: state.extra! as String),
+              ),
+            ],
+          ),
           GoRoute(
             path: 'ocr',
             builder: (_, state) => QuickOcrScreen(imagePath: state.extra! as String),
