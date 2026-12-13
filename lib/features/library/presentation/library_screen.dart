@@ -8,6 +8,7 @@ import 'package:ocr_scanner/app/design_tokens.dart';
 import 'package:ocr_scanner/app/routes.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
+import 'package:ocr_scanner/core/widgets/app_logo.dart';
 import 'package:ocr_scanner/core/widgets/empty_state.dart';
 import 'package:ocr_scanner/features/library/domain/document.dart';
 import 'package:ocr_scanner/features/library/domain/history_filter.dart';
@@ -68,8 +69,28 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       ),
       body: CustomScrollView(
         slivers: [
-          SliverAppBar.large(
-            title: Text(l10n.appTitle),
+          SliverAppBar(
+            pinned: true,
+            centerTitle: false,
+            titleSpacing: Insets.lg,
+            title: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: Insets.md,
+              children: [
+                const AppLogo(),
+                Flexible(
+                  child: Text(
+                    l10n.appTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.3,
+                    ),
+                  ),
+                ),
+              ],
+            ),
             actions: [
               IconButton(
                 tooltip: l10n.actionLanguages,
@@ -99,6 +120,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            const SizedBox(height: Insets.xs),
                             Text(
                               l10n.librarySubtitle,
                               style: theme.textTheme.bodyLarge?.copyWith(

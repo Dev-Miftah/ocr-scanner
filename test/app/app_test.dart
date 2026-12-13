@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_scanner/app/app.dart';
+import 'package:ocr_scanner/core/widgets/app_logo.dart';
 import 'package:ocr_scanner/features/library/presentation/library_controller.dart';
 import 'package:ocr_scanner/features/settings/presentation/settings_controller.dart';
 
@@ -23,7 +24,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('OCR Scanner'), findsWidgets);
+    expect(find.text('OCR Scanner'), findsOneWidget);
+    expect(find.byType(AppLogo), findsOneWidget);
     expect(find.text('Scan your first document'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Settings'));
