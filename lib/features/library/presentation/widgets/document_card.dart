@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/app/design_tokens.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/features/library/domain/document.dart';
@@ -67,7 +68,7 @@ class DocumentCard extends StatelessWidget {
                       const SizedBox(height: Insets.sm + 2),
                       Row(
                         children: [
-                          Icon(Icons.schedule, size: 14, color: muted),
+                          Icon(AppIcons.time, size: 14, color: muted),
                           const SizedBox(width: Insets.xs),
                           Expanded(
                             child: Text(
@@ -132,8 +133,7 @@ class _Thumbnail extends StatelessWidget {
             File(path),
             fit: BoxFit.cover,
             cacheWidth: (_width * dpr).round(),
-            errorBuilder: (_, _, _) =>
-                Icon(Icons.description_outlined, color: scheme.onSurfaceVariant),
+            errorBuilder: (_, _, _) => Icon(AppIcons.document, color: scheme.onSurfaceVariant),
           ),
         ),
       ),

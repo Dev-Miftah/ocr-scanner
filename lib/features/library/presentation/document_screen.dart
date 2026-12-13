@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_kit/ocr_kit.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/app/design_tokens.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
@@ -75,7 +76,7 @@ class _DocumentScreenState extends ConsumerState<DocumentScreen> {
         actions: [
           IconButton(
             tooltip: l10n.documentRecognizeAgain,
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(AppIcons.retry),
             onPressed: state.isRecognizing ? null : _recognizeAgain,
           ),
           PopupMenuButton<_MenuAction>(
@@ -87,7 +88,7 @@ class _DocumentScreenState extends ConsumerState<DocumentScreen> {
               PopupMenuItem(
                 value: _MenuAction.rename,
                 child: ListTile(
-                  leading: const Icon(Icons.edit_outlined),
+                  leading: const Icon(AppIcons.edit),
                   title: Text(l10n.documentRename),
                   contentPadding: EdgeInsets.zero,
                 ),
@@ -95,7 +96,7 @@ class _DocumentScreenState extends ConsumerState<DocumentScreen> {
               PopupMenuItem(
                 value: _MenuAction.delete,
                 child: ListTile(
-                  leading: Icon(Icons.delete_outline, color: theme.colorScheme.error),
+                  leading: Icon(AppIcons.delete, color: theme.colorScheme.error),
                   title: Text(l10n.actionDelete),
                   contentPadding: EdgeInsets.zero,
                 ),
@@ -107,7 +108,7 @@ class _DocumentScreenState extends ConsumerState<DocumentScreen> {
       floatingActionButton: _view == _View.text && page.text.trim().isNotEmpty
           ? FloatingActionButton.extended(
               onPressed: () => _copy(page.text),
-              icon: const Icon(Icons.copy_all_outlined),
+              icon: const Icon(AppIcons.copy),
               label: Text(l10n.actionCopy),
             )
           : null,
@@ -134,10 +135,16 @@ class _DocumentScreenState extends ConsumerState<DocumentScreen> {
                       confidence: page.result.meanConfidence,
                       lowThreshold: lowThreshold,
                     ),
-                  _MetaChip(icon: Icons.notes, label: l10n.documentWords(page.result.words.length)),
+                  _MetaChip(
+                    icon: AppIcons.words,
+                    label: l10n.documentWords(page.result.words.length),
+                  ),
                   if (page.languages.isNotEmpty)
-                    _MetaChip(icon: Icons.translate, label: context.languagesLabel(page.languages)),
-                  _MetaChip(icon: Icons.schedule, label: context.relativeDate(document.updatedAt)),
+                    _MetaChip(
+                      icon: AppIcons.languages,
+                      label: context.languagesLabel(page.languages),
+                    ),
+                  _MetaChip(icon: AppIcons.time, label: context.relativeDate(document.updatedAt)),
                 ],
               ),
             ),
@@ -148,12 +155,12 @@ class _DocumentScreenState extends ConsumerState<DocumentScreen> {
                 segments: [
                   ButtonSegment(
                     value: _View.text,
-                    icon: const Icon(Icons.article_outlined),
+                    icon: const Icon(AppIcons.text),
                     label: Text(l10n.ocrTabText),
                   ),
                   ButtonSegment(
                     value: _View.image,
-                    icon: const Icon(Icons.image_outlined),
+                    icon: const Icon(AppIcons.image),
                     label: Text(l10n.ocrTabImage),
                   ),
                 ],
@@ -433,7 +440,7 @@ class _RecognizeAgainSheet extends StatelessWidget {
             const SizedBox(height: Insets.xl),
             FilledButton.icon(
               onPressed: () => Navigator.pop(context, true),
-              icon: const Icon(Icons.refresh),
+              icon: const Icon(AppIcons.retry),
               label: Text(l10n.documentRecognizeAgain),
             ),
           ],

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 
 enum PageSource { camera, images, pdf }
@@ -20,17 +21,17 @@ Future<PageSource?> showPageSourceSheet(BuildContext context) {
         children: [
           if (isCameraSupported)
             ListTile(
-              leading: const Icon(Icons.document_scanner_outlined),
+              leading: const Icon(AppIcons.scan),
               title: Text(l10n.addFromCamera),
               onTap: () => Navigator.pop(context, PageSource.camera),
             ),
           ListTile(
-            leading: const Icon(Icons.photo_library_outlined),
+            leading: const Icon(AppIcons.images),
             title: Text(l10n.addFromImages),
             onTap: () => Navigator.pop(context, PageSource.images),
           ),
           ListTile(
-            leading: const Icon(Icons.picture_as_pdf_outlined),
+            leading: const Icon(AppIcons.pdf),
             title: Text(l10n.addFromPdf),
             onTap: () => Navigator.pop(context, PageSource.pdf),
           ),

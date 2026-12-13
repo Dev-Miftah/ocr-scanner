@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_kit/ocr_kit.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/core/errors/error_reporter.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/core/widgets/failure_view.dart';
@@ -82,12 +83,12 @@ class _CropScreenState extends ConsumerState<CropScreen> {
                             dimension: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Icon(Icons.auto_awesome_outlined),
+                        : const Icon(AppIcons.magic),
                     label: Text(l10n.cropDetect),
                   ),
                   OutlinedButton.icon(
                     onPressed: () => setState(() => _quad = Quad.full),
-                    icon: const Icon(Icons.fullscreen),
+                    icon: const Icon(AppIcons.fullscreen),
                     label: Text(l10n.cropWholeImage),
                   ),
                 ],
@@ -187,7 +188,7 @@ class _CornerEditorState extends State<_CornerEditor> {
                     decoration: MagnifierDecoration(
                       shape: CircleBorder(side: BorderSide(color: scheme.primary, width: 3)),
                     ),
-                    child: Center(child: Icon(Icons.add, size: 18, color: scheme.primary)),
+                    child: Center(child: Icon(AppIcons.crosshair, size: 18, color: scheme.primary)),
                   ),
                 ),
               ),

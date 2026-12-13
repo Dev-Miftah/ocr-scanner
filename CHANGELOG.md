@@ -29,7 +29,8 @@ uses [Semantic Versioning](https://semver.org/).
   and adding, deleting and reordering pages.
 - Design system: an Ink Blue palette with an amber accent, the Inter typeface (Noto Sans Bengali
   for Bangla) bundled with the app, and consistent shapes, spacing and component styles.
-  Material You colours are now opt-in in Settings.
+  Material You colours are now opt-in in Settings. iOS-style (Cupertino) icons throughout,
+  including the back button.
 - Local recognition history stored in SQLite (drift): page image, thumbnail, text and word boxes
   for each recognised page.
 - Recognised-text page: every recognition is saved and opens on its own page. Shows confidence,

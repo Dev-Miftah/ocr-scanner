@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/app/routes.dart';
 import 'package:ocr_scanner/core/errors/error_reporter.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
@@ -80,7 +81,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
                           dimension: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Icon(Icons.text_snippet_outlined),
+                      : const Icon(AppIcons.recognize),
                   label: Text(l10n.editorRecognize),
                 ),
               ),
@@ -229,12 +230,12 @@ class _EmptyBody extends StatelessWidget {
       );
     }
     return EmptyState(
-      icon: Icons.note_add_outlined,
+      icon: AppIcons.addPage,
       title: l10n.editorEmptyTitle,
       message: l10n.editorEmptyBody,
       action: FilledButton.icon(
         onPressed: onAdd,
-        icon: const Icon(Icons.add),
+        icon: const Icon(AppIcons.add),
         label: Text(l10n.editorAddPage),
       ),
     );
@@ -279,10 +280,10 @@ class _Toolbar extends StatelessWidget {
       padding: EdgeInsets.zero,
       child: Row(
         children: [
-          action(Icons.crop, l10n.editorCrop, onCrop),
-          action(Icons.rotate_right, l10n.editorRotate, onRotate),
-          action(Icons.auto_fix_high_outlined, l10n.editorFilter, onFilter),
-          action(Icons.delete_outline, l10n.actionDelete, onDelete),
+          action(AppIcons.crop, l10n.editorCrop, onCrop),
+          action(AppIcons.rotate, l10n.editorRotate, onRotate),
+          action(AppIcons.imageFilter, l10n.editorFilter, onFilter),
+          action(AppIcons.delete, l10n.actionDelete, onDelete),
         ],
       ),
     );

@@ -10,6 +10,8 @@ packages are also shown in the app under **Settings → About → Open-source li
 |---|---|---|
 | [flutter](https://github.com/flutter/flutter), flutter_localizations | BSD-3-Clause | UI framework |
 | [material_ui](https://pub.dev/packages/material_ui) | BSD-3-Clause | Material Design widgets |
+| [cupertino_ui](https://pub.dev/packages/cupertino_ui) | BSD-3-Clause | Cupertino icon definitions |
+| [cupertino_icons](https://pub.dev/packages/cupertino_icons) | MIT | iOS-style icon font |
 | [dynamic_color](https://pub.dev/packages/dynamic_color) | Apache-2.0 | Material You colours |
 | [flutter_riverpod](https://pub.dev/packages/flutter_riverpod), riverpod_annotation | MIT | State management |
 | [go_router](https://pub.dev/packages/go_router) | BSD-3-Clause | Navigation |

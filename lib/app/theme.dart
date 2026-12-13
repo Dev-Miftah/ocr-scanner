@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/app/app_palette.dart';
 import 'package:ocr_scanner/app/design_tokens.dart';
 import 'package:ocr_scanner/core/config/app_config.dart';
@@ -48,6 +49,10 @@ abstract final class AppTheme {
 
     return base.copyWith(
       extensions: [palette],
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(AppIcons.back),
+        closeButtonIconBuilder: (_) => const Icon(AppIcons.close),
+      ),
       scaffoldBackgroundColor: scheme.surface,
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,

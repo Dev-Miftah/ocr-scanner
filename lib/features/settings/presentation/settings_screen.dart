@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/app/design_tokens.dart';
 import 'package:ocr_scanner/app/routes.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
@@ -25,7 +26,7 @@ class SettingsScreen extends ConsumerWidget {
           _Group(
             children: [
               ListTile(
-                leading: const Icon(Icons.brightness_6_outlined),
+                leading: const Icon(AppIcons.theme),
                 title: Text(l10n.settingsTheme),
                 subtitle: Padding(
                   padding: const EdgeInsets.only(top: 8),
@@ -42,14 +43,14 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               SwitchListTile(
-                secondary: const Icon(Icons.palette_outlined),
+                secondary: const Icon(AppIcons.palette),
                 title: Text(l10n.settingsDynamicColor),
                 subtitle: Text(l10n.settingsDynamicColorSubtitle),
                 value: settings.dynamicColor,
                 onChanged: (v) => controller.setDynamicColor(enabled: v),
               ),
               ListTile(
-                leading: const Icon(Icons.translate),
+                leading: const Icon(AppIcons.languages),
                 title: Text(l10n.settingsAppLanguage),
                 trailing: DropdownButton<String?>(
                   value: settings.localeCode,
@@ -68,9 +69,9 @@ class SettingsScreen extends ConsumerWidget {
           _Group(
             children: [
               ListTile(
-                leading: const Icon(Icons.info_outline),
+                leading: const Icon(AppIcons.info),
                 title: Text(l10n.settingsAbout),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const Icon(AppIcons.forward),
                 onTap: () => context.push(AppRoutes.about),
               ),
             ],

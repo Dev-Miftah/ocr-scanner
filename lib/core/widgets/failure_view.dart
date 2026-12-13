@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 
@@ -20,7 +21,7 @@ class FailureView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.error_outline, size: 56, color: theme.colorScheme.error),
+            Icon(AppIcons.error, size: 56, color: theme.colorScheme.error),
             const SizedBox(height: 16),
             Text(
               failure.message(l10n),

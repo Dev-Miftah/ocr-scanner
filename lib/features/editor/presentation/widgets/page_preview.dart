@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/features/editor/data/page_render_service.dart';
 import 'package:ocr_scanner/features/scanner/domain/scan_page.dart';
 
@@ -34,7 +35,7 @@ class _PagePreviewState extends ConsumerState<PagePreview> {
         if (shown != null)
           Image.memory(shown, fit: widget.fit, gaplessPlayback: true)
         else if (preview.hasError)
-          const Center(child: Icon(Icons.broken_image_outlined))
+          const Center(child: Icon(AppIcons.brokenImage))
         else
           const SizedBox.shrink(),
         if (preview.isLoading)

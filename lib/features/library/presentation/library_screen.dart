@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/app/design_tokens.dart';
 import 'package:ocr_scanner/app/routes.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
@@ -53,7 +54,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _newScan,
-        icon: const Icon(Icons.add),
+        icon: const Icon(AppIcons.add),
         label: Text(l10n.actionNewScan),
       ),
       body: CustomScrollView(
@@ -63,12 +64,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             actions: [
               IconButton(
                 tooltip: l10n.actionLanguages,
-                icon: const Icon(Icons.translate),
+                icon: const Icon(AppIcons.languages),
                 onPressed: () => context.push(AppRoutes.languages),
               ),
               IconButton(
                 tooltip: l10n.actionSettings,
-                icon: const Icon(Icons.settings_outlined),
+                icon: const Icon(AppIcons.settings),
                 onPressed: () => context.push(AppRoutes.settings),
               ),
               const SizedBox(width: Insets.xs),
@@ -91,12 +92,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   SearchBar(
                     controller: _search,
                     hintText: l10n.librarySearchHint,
-                    leading: const Icon(Icons.search),
+                    leading: const Icon(AppIcons.search),
                     trailing: [
                       if (query.isNotEmpty)
                         IconButton(
                           tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
-                          icon: const Icon(Icons.close),
+                          icon: const Icon(AppIcons.clear),
                           onPressed: () {
                             _search.clear();
                             ref.read(librarySearchProvider.notifier).update('');
@@ -131,7 +132,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           return [
             SliverToBoxAdapter(
               child: EmptyState(
-                icon: Icons.document_scanner_outlined,
+                icon: AppIcons.scan,
                 title: l10n.libraryEmptyTitle,
                 message: l10n.libraryEmptyBody,
               ),
@@ -185,7 +186,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         return [
           SliverToBoxAdapter(
             child: EmptyState(
-              icon: Icons.error_outline,
+              icon: AppIcons.error,
               title: l10n.libraryLoadFailed,
               message: AppFailure.from(error).message(l10n),
               action: FilledButton.tonal(
@@ -260,7 +261,7 @@ class _SwipeBackground extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: Insets.sm,
             children: [
-              Icon(Icons.delete_outline, color: scheme.onErrorContainer),
+              Icon(AppIcons.delete, color: scheme.onErrorContainer),
               Text(
                 context.l10n.actionDelete,
                 style: Theme.of(context).textTheme.labelLarge

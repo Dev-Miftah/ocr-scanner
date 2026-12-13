@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_kit/ocr_kit.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/app/routes.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
 import 'package:ocr_scanner/core/errors/error_reporter.dart';
@@ -328,10 +329,10 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final (icon, label) = switch (flash) {
-      FlashMode.off => (Icons.flash_off, l10n.cameraFlashOff),
-      FlashMode.auto => (Icons.flash_auto, l10n.cameraFlashAuto),
-      FlashMode.always => (Icons.flash_on, l10n.cameraFlashOn),
-      FlashMode.torch => (Icons.highlight, l10n.cameraTorch),
+      FlashMode.off => (AppIcons.flashOff, l10n.cameraFlashOff),
+      FlashMode.auto => (AppIcons.flashAuto, l10n.cameraFlashAuto),
+      FlashMode.always => (AppIcons.flashOn, l10n.cameraFlashOn),
+      FlashMode.torch => (AppIcons.torch, l10n.cameraTorch),
     };
     return IconTheme(
       data: const IconThemeData(color: Colors.white),
@@ -339,7 +340,7 @@ class _TopBar extends StatelessWidget {
         children: [
           IconButton(
             tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-            icon: const Icon(Icons.close),
+            icon: const Icon(AppIcons.close),
             onPressed: onClose,
           ),
           const Spacer(),
@@ -347,8 +348,8 @@ class _TopBar extends StatelessWidget {
           IconButton(
             tooltip: l10n.cameraAutoCapture,
             isSelected: autoCapture,
-            icon: const Icon(Icons.motion_photos_off_outlined),
-            selectedIcon: const Icon(Icons.motion_photos_auto),
+            icon: const Icon(AppIcons.autoCaptureOff),
+            selectedIcon: const Icon(AppIcons.autoCaptureOn),
             onPressed: onAutoCapture,
           ),
         ],
@@ -440,7 +441,7 @@ class _BottomBar extends StatelessWidget {
             child: IconButton.filled(
               tooltip: l10n.actionDone,
               onPressed: onDone,
-              icon: const Icon(Icons.check),
+              icon: const Icon(AppIcons.check),
             ),
           ),
         ],

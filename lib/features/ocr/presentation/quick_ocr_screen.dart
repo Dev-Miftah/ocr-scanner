@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/app/design_tokens.dart';
 import 'package:ocr_scanner/app/routes.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
@@ -97,7 +98,7 @@ class _Progress extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               spacing: Insets.xs + 2,
               children: [
-                Icon(Icons.lock_outline, size: 16, color: muted),
+                Icon(AppIcons.lock, size: 16, color: muted),
                 Flexible(
                   child: Text(
                     l10n.ocrOnDevice,

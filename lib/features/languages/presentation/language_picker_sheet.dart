@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/app/routes.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/features/languages/data/language_catalog_repository.dart';
@@ -71,7 +72,7 @@ class _LanguagePickerSheetState extends ConsumerState<_LanguagePickerSheet> {
                     }),
                   ),
                 ListTile(
-                  leading: const Icon(Icons.download_outlined),
+                  leading: const Icon(AppIcons.download),
                   title: Text(l10n.ocrLanguagesGetMore),
                   onTap: () {
                     Navigator.pop(context);

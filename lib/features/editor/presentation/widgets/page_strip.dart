@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/features/editor/presentation/widgets/page_preview.dart';
 import 'package:ocr_scanner/features/scanner/domain/scan_page.dart';
@@ -104,7 +105,7 @@ class PageStrip extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                     ),
-                    child: Icon(Icons.add, semanticLabel: l10n.editorAddPage),
+                    child: Icon(AppIcons.add, semanticLabel: l10n.editorAddPage),
                   ),
           ),
         ),

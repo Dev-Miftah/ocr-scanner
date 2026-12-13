@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/app/design_tokens.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/features/scanner/presentation/page_source_picker.dart';
@@ -22,7 +23,7 @@ class QuickActions extends StatelessWidget {
           if (showCamera ?? isCameraSupported)
             Expanded(
               child: _ActionCard(
-                icon: Icons.document_scanner_outlined,
+                icon: AppIcons.scan,
                 label: l10n.actionScan,
                 caption: l10n.quickActionScanHint,
                 emphasized: true,
@@ -31,7 +32,7 @@ class QuickActions extends StatelessWidget {
             ),
           Expanded(
             child: _ActionCard(
-              icon: Icons.photo_library_outlined,
+              icon: AppIcons.images,
               label: l10n.quickActionImages,
               caption: l10n.quickActionImagesHint,
               onTap: () => onSelected(PageSource.images),
@@ -39,7 +40,7 @@ class QuickActions extends StatelessWidget {
           ),
           Expanded(
             child: _ActionCard(
-              icon: Icons.picture_as_pdf_outlined,
+              icon: AppIcons.pdf,
               label: l10n.quickActionPdf,
               caption: l10n.quickActionPdfHint,
               onTap: () => onSelected(PageSource.pdf),

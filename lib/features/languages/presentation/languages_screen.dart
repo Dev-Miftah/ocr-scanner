@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/core/utils/format.dart';
@@ -41,7 +42,7 @@ class _LanguagesScreenState extends ConsumerState<LanguagesScreen> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             child: SearchBar(
               hintText: l10n.languagesSearchHint,
-              leading: const Icon(Icons.search),
+              leading: const Icon(AppIcons.search),
               elevation: const WidgetStatePropertyAll(0),
               onChanged: (q) => setState(() => _query = q),
             ),
@@ -203,18 +204,18 @@ class LanguageTile extends ConsumerWidget {
         ),
         (DownloadTask(status: DownloadStatus.failed, :final failure), _, _) => IconButton(
           tooltip: failure?.message(l10n),
-          icon: Icon(Icons.refresh, color: Theme.of(context).colorScheme.error),
+          icon: Icon(AppIcons.retry, color: Theme.of(context).colorScheme.error),
           onPressed: () => ref.read(downloadControllerProvider.notifier).start(model, quality),
         ),
         (_, final InstalledModel m, _) when !m.bundled => IconButton(
           tooltip: l10n.actionDelete,
-          icon: const Icon(Icons.delete_outline),
+          icon: const Icon(AppIcons.delete),
           onPressed: () => _confirmDelete(context, ref, m),
         ),
-        (_, InstalledModel(), _) => const Icon(Icons.check_circle_outline),
+        (_, InstalledModel(), _) => const Icon(AppIcons.installed),
         (_, null, null) => Text(l10n.languagesUnavailable),
         (_, null, final ModelFile f) => TextButton.icon(
-          icon: const Icon(Icons.download_outlined),
+          icon: const Icon(AppIcons.download),
           label: Text(formatBytes(f.size)),
           onPressed: () => _download(context, ref, f),
         ),
@@ -286,7 +287,7 @@ class _DownloadingIndicator extends StatelessWidget {
           IconButton(
             tooltip: context.l10n.actionCancel,
             iconSize: 18,
-            icon: const Icon(Icons.close),
+            icon: const Icon(AppIcons.close),
             onPressed: onCancel,
           ),
         ],
