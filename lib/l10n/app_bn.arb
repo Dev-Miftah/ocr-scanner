@@ -1,7 +1,6 @@
 {
   "@@locale": "bn",
   "appTitle": "ওসিআর স্ক্যানার",
-  "libraryTitle": "ডকুমেন্ট",
   "libraryEmptyTitle": "আপনার প্রথম ডকুমেন্ট স্ক্যান করুন",
   "libraryEmptyBody": "শনাক্ত করা লেখা এখানে সংরক্ষিত থাকে, শুধু এই ডিভাইসে।",
   "actionScan": "স্ক্যান",

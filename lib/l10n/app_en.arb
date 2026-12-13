@@ -1,7 +1,6 @@
 {
   "@@locale": "en",
   "appTitle": "OCR Scanner",
-  "libraryTitle": "Documents",
   "libraryEmptyTitle": "Scan your first document",
   "libraryEmptyBody": "Recognised text is saved here, on this device only.",
   "actionScan": "Scan",

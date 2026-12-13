@@ -3,60 +3,273 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocr_scanner/app/design_tokens.dart';
 import 'package:ocr_scanner/app/routes.dart';
+import 'package:ocr_scanner/core/errors/app_failure.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/core/widgets/empty_state.dart';
+import 'package:ocr_scanner/features/library/domain/document.dart';
+import 'package:ocr_scanner/features/library/presentation/delete_document.dart';
+import 'package:ocr_scanner/features/library/presentation/library_controller.dart';
+import 'package:ocr_scanner/features/library/presentation/widgets/document_card.dart';
+import 'package:ocr_scanner/features/library/presentation/widgets/quick_actions.dart';
 import 'package:ocr_scanner/features/scanner/presentation/page_source_picker.dart';
 import 'package:ocr_scanner/features/scanner/presentation/scan_session_controller.dart';
+import 'package:ocr_scanner/features/settings/presentation/settings_controller.dart';
 
-class LibraryScreen extends ConsumerWidget {
-  const new({super.key});
+class LibraryScreen extends ConsumerStatefulWidget {
+  const new({this.showCamera, super.key});
+
+  // Overrides the platform camera check; for tests.
+  final bool? showCamera;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LibraryScreen> createState() => _LibraryScreenState();
+}
+
+class _LibraryScreenState extends ConsumerState<LibraryScreen> {
+  static const _fabClearance = 96.0;
+  static const _skeletonCount = 3;
+
+  final _search = TextEditingController();
+
+  // A dismissed card must leave the tree at once, before the database stream catches up.
+  final _dismissed = <String>{};
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final summaries = ref.watch(documentSummariesProvider);
+    final query = ref.watch(librarySearchProvider);
+    final hasDocuments = query.isNotEmpty || (summaries.value?.isNotEmpty ?? true);
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.libraryTitle),
-        actions: [
-          IconButton(
-            tooltip: l10n.actionLanguages,
-            icon: const Icon(Icons.translate),
-            onPressed: () => context.push(AppRoutes.languages),
-          ),
-          IconButton(
-            tooltip: l10n.actionSettings,
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => context.push(AppRoutes.settings),
-          ),
-        ],
-      ),
-      body: EmptyState(
-        icon: Icons.document_scanner_outlined,
-        title: l10n.libraryEmptyTitle,
-        message: l10n.libraryEmptyBody,
-      ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _newScan(context, ref),
+        onPressed: _newScan,
         icon: const Icon(Icons.add),
         label: Text(l10n.actionNewScan),
+      ),
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar.large(
+            title: Text(l10n.appTitle),
+            actions: [
+              IconButton(
+                tooltip: l10n.actionLanguages,
+                icon: const Icon(Icons.translate),
+                onPressed: () => context.push(AppRoutes.languages),
+              ),
+              IconButton(
+                tooltip: l10n.actionSettings,
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: () => context.push(AppRoutes.settings),
+              ),
+              const SizedBox(width: Insets.xs),
+            ],
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
+            sliver: SliverList.list(
+              children: [
+                Text(
+                  l10n.librarySubtitle,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: Insets.xl),
+                QuickActions(onSelected: _start, showCamera: widget.showCamera),
+                if (hasDocuments) ...[
+                  const SizedBox(height: Insets.xl),
+                  SearchBar(
+                    controller: _search,
+                    hintText: l10n.librarySearchHint,
+                    leading: const Icon(Icons.search),
+                    trailing: [
+                      if (query.isNotEmpty)
+                        IconButton(
+                          tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+                          icon: const Icon(Icons.close),
+                          onPressed: () {
+                            _search.clear();
+                            ref.read(librarySearchProvider.notifier).update('');
+                          },
+                        ),
+                    ],
+                    onChanged: ref.read(librarySearchProvider.notifier).update,
+                  ),
+                  const SizedBox(height: Insets.xl),
+                  Text(l10n.libraryRecent, style: theme.textTheme.titleMedium),
+                  const SizedBox(height: Insets.md),
+                ],
+              ],
+            ),
+          ),
+          ..._history(summaries, query),
+          const SliverToBoxAdapter(child: SizedBox(height: _fabClearance)),
+        ],
       ),
     );
   }
 
-  Future<void> _newScan(BuildContext context, WidgetRef ref) async {
+  List<Widget> _history(AsyncValue<List<DocumentSummary>> summaries, String query) {
+    final l10n = context.l10n;
+    switch (summaries) {
+      case AsyncValue(:final value?):
+        final visible = [
+          for (final s in value)
+            if (!_dismissed.contains(s.id)) s,
+        ];
+        if (visible.isEmpty && query.isEmpty) {
+          return [
+            SliverToBoxAdapter(
+              child: EmptyState(
+                icon: Icons.document_scanner_outlined,
+                title: l10n.libraryEmptyTitle,
+                message: l10n.libraryEmptyBody,
+              ),
+            ),
+          ];
+        }
+        if (visible.isEmpty) {
+          return [
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(Insets.xl),
+                child: Text(
+                  l10n.librarySearchEmpty(query),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+              ),
+            ),
+          ];
+        }
+        final lowThreshold = ref.watch(
+          settingsControllerProvider.select((s) => s.lowConfidenceThreshold),
+        );
+        return [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
+            sliver: SliverList.separated(
+              itemCount: visible.length,
+              separatorBuilder: (_, _) => const SizedBox(height: Insets.md),
+              itemBuilder: (context, i) {
+                final summary = visible[i];
+                return Dismissible(
+                  key: ValueKey(summary.id),
+                  background: const _SwipeBackground(alignment: AlignmentDirectional.centerStart),
+                  secondaryBackground: const _SwipeBackground(
+                    alignment: AlignmentDirectional.centerEnd,
+                  ),
+                  onDismissed: (_) => _delete(summary.id),
+                  child: DocumentCard(
+                    summary: summary,
+                    lowThreshold: lowThreshold,
+                    onTap: () => context.push(AppRoutes.documentPath(summary.id)),
+                    onDelete: () => _delete(summary.id),
+                  ),
+                );
+              },
+            ),
+          ),
+        ];
+      case AsyncValue(:final error?):
+        return [
+          SliverToBoxAdapter(
+            child: EmptyState(
+              icon: Icons.error_outline,
+              title: l10n.libraryLoadFailed,
+              message: AppFailure.from(error).message(l10n),
+              action: FilledButton.tonal(
+                onPressed: () => ref.invalidate(documentSummariesProvider),
+                child: Text(l10n.actionRetry),
+              ),
+            ),
+          ),
+        ];
+      default:
+        return [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
+            sliver: SliverList.separated(
+              itemCount: _skeletonCount,
+              separatorBuilder: (_, _) => const SizedBox(height: Insets.md),
+              itemBuilder: (_, _) => const DocumentCardSkeleton(),
+            ),
+          ),
+        ];
+    }
+  }
+
+  Future<void> _delete(String id) async {
+    setState(() => _dismissed.add(id));
+    final deleted = await deleteDocumentWithUndo(
+      context,
+      ref,
+      id,
+      onUndone: () {
+        if (mounted) setState(() => _dismissed.remove(id));
+      },
+    );
+    if (!deleted && mounted) setState(() => _dismissed.remove(id));
+  }
+
+  Future<void> _newScan() async {
     final source = await showPageSourceSheet(context);
-    if (source == null || !context.mounted) return;
+    if (source != null) await _start(source);
+  }
+
+  Future<void> _start(PageSource source) async {
     final session = ref.read(scanSessionControllerProvider.notifier);
     if (source == PageSource.camera) {
       await session.clear();
-      if (context.mounted) await context.push(AppRoutes.scan);
+      if (mounted) await context.push(AppRoutes.scan);
       return;
     }
     final paths = await pickPageFiles(source);
-    if (paths.isEmpty || !context.mounted) return;
+    if (paths.isEmpty || !mounted) return;
     await session.clear();
     unawaited(session.importFiles(paths));
-    if (context.mounted) await context.push(AppRoutes.editor);
+    if (mounted) await context.push(AppRoutes.editor);
+  }
+}
+
+class _SwipeBackground extends StatelessWidget {
+  const new({required this.alignment});
+
+  final AlignmentGeometry alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(color: scheme.errorContainer, borderRadius: Radii.card),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Insets.xl),
+        child: Align(
+          alignment: alignment,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: Insets.sm,
+            children: [
+              Icon(Icons.delete_outline, color: scheme.onErrorContainer),
+              Text(
+                context.l10n.actionDelete,
+                style: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(color: scheme.onErrorContainer),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

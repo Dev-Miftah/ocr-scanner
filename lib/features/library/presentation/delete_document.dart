@@ -8,7 +8,8 @@ import 'package:ocr_scanner/core/widgets/failure_view.dart';
 import 'package:ocr_scanner/features/library/data/document_repository.dart';
 
 // Deletes at once and offers Undo; files go only when the snackbar closes without it.
-Future<void> deleteDocumentWithUndo(
+// Returns false when nothing was deleted, so callers can restore any optimistic UI.
+Future<bool> deleteDocumentWithUndo(
   BuildContext context,
   WidgetRef ref,
   String documentId, {
@@ -24,9 +25,9 @@ Future<void> deleteDocumentWithUndo(
   } on Object catch (e, stack) {
     reportError(e, stack, context: 'while deleting document $documentId');
     if (context.mounted) context.showFailure(e);
-    return;
+    return false;
   }
-  if (deleted == null) return;
+  if (deleted == null) return false;
 
   messenger.hideCurrentSnackBar();
   final snackBar = messenger.showSnackBar(
@@ -54,4 +55,5 @@ Future<void> deleteDocumentWithUndo(
       await repository.purgeFiles(documentId);
     }),
   );
+  return true;
 }

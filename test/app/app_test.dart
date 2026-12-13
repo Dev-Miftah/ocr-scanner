@@ -1,19 +1,30 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_scanner/app/app.dart';
+import 'package:ocr_scanner/features/library/presentation/library_controller.dart';
 import 'package:ocr_scanner/features/settings/presentation/settings_controller.dart';
 
 import '../helpers/pump_app.dart';
 
+// The library reads from the database, which widget tests don't open.
+final Override _noDocuments = documentSummariesProvider.overrideWith(
+  (ref) => Stream.value(const []),
+);
+
 void main() {
   testWidgets('starts on the library and opens settings', (tester) async {
     await tester.pumpWidget(
-      ProviderScope(overrides: await baseOverrides(), child: const OcrScannerApp()),
+      ProviderScope(
+        overrides: [...await baseOverrides(), _noDocuments],
+        child: const OcrScannerApp(),
+      ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Documents'), findsOneWidget);
+    expect(find.text('OCR Scanner'), findsWidgets);
+    expect(find.text('Scan your first document'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
@@ -36,11 +47,14 @@ void main() {
   testWidgets('renders in Bangla', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: await baseOverrides({'settings.locale': 'bn'}),
+        overrides: [
+          ...await baseOverrides({'settings.locale': 'bn'}),
+          _noDocuments,
+        ],
         child: const OcrScannerApp(),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('ডকুমেন্ট'), findsOneWidget);
+    expect(find.text('ওসিআর স্ক্যানার'), findsWidgets);
   });
 }

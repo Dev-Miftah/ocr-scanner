@@ -17,7 +17,7 @@ part 'document_repository.g.dart';
 
 // Opaque snapshot of a deleted document, handed back to [DocumentRepository.restore] for undo.
 final class DeletedDocument {
-  const new _(this.document, this.pages);
+  const new(this.document, this.pages);
 
   final DocumentRow document;
   final List<PageRow> pages;
@@ -223,7 +223,7 @@ class DocumentRepository {
       _db.pages,
     )..where((pg) => pg.documentId.equals(documentId))).get();
     await (_db.delete(_db.documents)..where((d) => d.id.equals(documentId))).go();
-    return DeletedDocument._(document, pages);
+    return DeletedDocument(document, pages);
   });
 
   Future<void> restore(DeletedDocument deleted) => _db.transaction(() async {

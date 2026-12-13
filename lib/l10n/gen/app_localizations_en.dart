@@ -13,9 +13,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'OCR Scanner';
 
   @override
-  String get libraryTitle => 'Documents';
-
-  @override
   String get libraryEmptyTitle => 'Scan your first document';
 
   @override

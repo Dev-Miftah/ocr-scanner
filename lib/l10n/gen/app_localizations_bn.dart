@@ -13,9 +13,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get appTitle => 'ওসিআর স্ক্যানার';
 
   @override
-  String get libraryTitle => 'ডকুমেন্ট';
-
-  @override
   String get libraryEmptyTitle => 'আপনার প্রথম ডকুমেন্ট স্ক্যান করুন';
 
   @override

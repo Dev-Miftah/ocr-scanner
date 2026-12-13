@@ -99,12 +99,6 @@ abstract class AppLocalizations {
   /// **'OCR Scanner'**
   String get appTitle;
 
-  /// No description provided for @libraryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Documents'**
-  String get libraryTitle;
-
   /// No description provided for @libraryEmptyTitle.
   ///
   /// In en, this message translates to:

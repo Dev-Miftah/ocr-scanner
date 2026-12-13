@@ -48,4 +48,4 @@ final class DocumentRepositoryProvider
   }
 }
 
-String _$documentRepositoryHash() => r'aa5294b52cdb32d67214b189dd25bd33d1e6a3ad';
+String _$documentRepositoryHash() => r'c96c17b0ecfd95e6cc08762e99eac38bb0f9fafa';

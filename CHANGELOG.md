@@ -35,6 +35,8 @@ uses [Semantic Versioning](https://semver.org/).
 - Recognised-text page: every recognition is saved and opens on its own page. Shows confidence,
   word count and languages; the text can be edited (saved automatically), copied, renamed,
   recognised again with other languages, or deleted with undo.
+- Home screen: quick actions for scanning and importing, search, and the recognition history.
+  Swipe a card left or right to delete it (with undo); tap it to open the recognised text.
 
 ### Fixed
 - "Object is unsendable" error on every image when recognising text.
