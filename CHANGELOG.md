@@ -27,3 +27,8 @@ uses [Semantic Versioning](https://semver.org/).
 - Page editor: drag corners with a magnifier, detect edges again, perspective correction,
   rotation, filters (Original, Grayscale, Black & white, Enhanced) per page or for all pages,
   and adding, deleting and reordering pages.
+
+### Fixed
+- "Object is unsendable" error on every image when recognising text.
+- Text inside a closed outline (a ring, box or table border) was skipped by Tesseract. Such
+  frames are now removed from the OCR input; documents without frames are unaffected.

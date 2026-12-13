@@ -145,10 +145,63 @@ void main() {
     });
 
     test('options survive a JSON round trip', () {
-      expect(
-        PreprocessOptions.fromJson(PreprocessOptions.aggressive.toJson()),
+      for (final options in [
         PreprocessOptions.aggressive,
-      );
+        PreprocessOptions.none,
+        PreprocessOptions.standard.copyWith(removeFrames: false),
+      ]) {
+        expect(PreprocessOptions.fromJson(options.toJson()), options);
+      }
+    });
+
+    test('ink threshold stays below a coloured background', () {
+      // 10% ink, 60% coloured background, 30% white: plain Otsu splits background from white.
+      final pixels = Uint8List(1000)
+        ..fillRange(0, 100, 20)
+        ..fillRange(100, 700, 180)
+        ..fillRange(700, 1000, 250);
+      final mat = matFromImage(OcrImage(pixels: pixels, width: 100, height: 10, channels: 1));
+      final threshold = Preprocessor.inkThreshold(mat);
+      expect(threshold, inInclusiveRange(20, 179));
+      mat.dispose();
+    });
+
+    group('removeFrames', () {
+      int darkPixels(OcrImage image, {required int left, required int top, int size = 1}) {
+        var dark = 0;
+        for (var y = top; y < top + size; y++) {
+          for (var x = left; x < left + size; x++) {
+            if (image.pixels[y * image.width + x] < 100) dark++;
+          }
+        }
+        return dark;
+      }
+
+      OcrImage removeFrom(OcrImage gray) {
+        final mat = matFromImage(gray);
+        final out = Preprocessor.removeFrames(mat);
+        final image = imageFromMat(out);
+        mat.dispose();
+        out.dispose();
+        return image;
+      }
+
+      // Geometry from tools/fixtures/render_scene.py: ring centre (252, 118), radius 74.
+      test('erases a ring around text and keeps the letters', () {
+        final gray = loadFixture('scene.png', grayscale: true);
+        final cleaned = removeFrom(gray);
+        expect(darkPixels(gray, left: 252 - 74 + 2, top: 116, size: 4), greaterThan(0));
+        expect(darkPixels(cleaned, left: 252 - 74 + 2, top: 116, size: 4), 0);
+
+        final letters = darkPixels(gray, left: 200, top: 88, size: 50);
+        expect(letters, greaterThan(200));
+        expect(darkPixels(cleaned, left: 200, top: 88, size: 50), letters);
+      });
+
+      test('leaves a page without frames untouched', () {
+        final gray = loadFixture('eng.png', grayscale: true);
+        expect(removeFrom(gray).pixels, gray.pixels);
+      });
     });
   });
 }

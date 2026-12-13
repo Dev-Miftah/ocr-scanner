@@ -86,4 +86,21 @@ void main() {
     );
     expect(result.text, contains('quick brown fox'));
   });
+
+  // Tesseract treats letters inside a closed outline as part of that shape and skips them.
+  test('reads a word enclosed by a ring once frames are removed', () async {
+    final scene = loadFixture('scene.png');
+    Future<String> read(PreprocessOptions options) async {
+      final prepared = Preprocessor.run(scene, options);
+      return (await engine.recognize(prepared.image, const OcrRequest(models: ['eng']))).text;
+    }
+
+    expect(
+      await read(PreprocessOptions.standard.copyWith(removeFrames: false)),
+      isNot(contains('SCAN')),
+    );
+    final text = await read(PreprocessOptions.standard);
+    expect(text, contains('SCAN'));
+    expect(text, contains('4815162342'));
+  });
 }
