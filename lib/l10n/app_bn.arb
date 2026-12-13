@@ -136,5 +136,14 @@
   "actionSave": "সংরক্ষণ",
   "ocrOnDevice": "সবকিছু এই ডিভাইসেই হয়। কিছুই আপলোড হয় না।",
   "documentRecognizeAgain": "আবার শনাক্ত করুন",
-  "documentRecognizeAgainHint": "ভাষা ও লেআউট বেছে নিয়ে আবার শনাক্ত করুন। এতে লেখায় আপনার পরিবর্তনগুলো মুছে যাবে।"
+  "documentRecognizeAgainHint": "ভাষা ও লেআউট বেছে নিয়ে আবার শনাক্ত করুন। এতে লেখায় আপনার পরিবর্তনগুলো মুছে যাবে।",
+  "filterByDate": "তারিখ অনুযায়ী ফিল্টার",
+  "dateAnyTime": "যেকোনো সময়",
+  "dateFilterToday": "আজ",
+  "dateLast7Days": "গত ৭ দিন",
+  "dateLast30Days": "গত ৩০ দিন",
+  "dateThisYear": "এই বছর",
+  "dateCustomRange": "নির্দিষ্ট সময়সীমা…",
+  "libraryResults": "{count, plural, other{{count}টি ফলাফল}}",
+  "libraryFilterEmpty": "এই ফিল্টারে কোনো ডকুমেন্ট মেলেনি।"
 }

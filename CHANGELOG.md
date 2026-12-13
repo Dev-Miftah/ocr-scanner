@@ -38,6 +38,9 @@ uses [Semantic Versioning](https://semver.org/).
   recognised again with other languages, or deleted with undo.
 - Home screen: quick actions for scanning and importing, search, and the recognition history.
   Swipe a card left or right to delete it (with undo); tap it to open the recognised text.
+- History filter by date (today, last 7 days, last 30 days, this year or a custom range) next to
+  the search box. While searching or filtering, the quick actions fold away and the list shows a
+  result count. Untitled scans can be found by searching for "Scan".
 
 ### Fixed
 - "Object is unsendable" error on every image when recognising text.

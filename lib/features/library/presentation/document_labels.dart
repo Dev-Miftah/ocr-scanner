@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
+import 'package:ocr_scanner/features/library/domain/history_filter.dart';
 
 extension DocumentLabels on BuildContext {
   String get _locale => Localizations.localeOf(this).toLanguageTag();
@@ -23,4 +24,21 @@ extension DocumentLabels on BuildContext {
   }
 
   String languagesLabel(List<String> languages) => languages.join(' + ');
+
+  String dateFilterLabel(DateFilter filter) => switch (filter.preset) {
+    DatePreset.anyTime => l10n.dateAnyTime,
+    DatePreset.today => l10n.dateFilterToday,
+    DatePreset.last7Days => l10n.dateLast7Days,
+    DatePreset.last30Days => l10n.dateLast30Days,
+    DatePreset.thisYear => l10n.dateThisYear,
+    DatePreset.custom => _rangeLabel(filter.firstDay!, filter.lastDay!),
+  };
+
+  String _rangeLabel(DateTime first, DateTime last) {
+    final sameYear = first.year == last.year && first.year == DateTime.now().year;
+    final format = sameYear ? DateFormat.MMMd(_locale) : DateFormat.yMMMd(_locale);
+    return first == last
+        ? format.format(first)
+        : '${format.format(first)} – ${format.format(last)}';
+  }
 }

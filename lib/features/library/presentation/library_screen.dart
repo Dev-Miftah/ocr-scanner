@@ -10,8 +10,11 @@ import 'package:ocr_scanner/core/errors/app_failure.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/core/widgets/empty_state.dart';
 import 'package:ocr_scanner/features/library/domain/document.dart';
+import 'package:ocr_scanner/features/library/domain/history_filter.dart';
 import 'package:ocr_scanner/features/library/presentation/delete_document.dart';
+import 'package:ocr_scanner/features/library/presentation/document_labels.dart';
 import 'package:ocr_scanner/features/library/presentation/library_controller.dart';
+import 'package:ocr_scanner/features/library/presentation/widgets/date_filter_sheet.dart';
 import 'package:ocr_scanner/features/library/presentation/widgets/document_card.dart';
 import 'package:ocr_scanner/features/library/presentation/widgets/quick_actions.dart';
 import 'package:ocr_scanner/features/scanner/presentation/page_source_picker.dart';
@@ -48,8 +51,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final summaries = ref.watch(documentSummariesProvider);
-    final query = ref.watch(librarySearchProvider);
-    final hasDocuments = query.isNotEmpty || (summaries.value?.isNotEmpty ?? true);
+    final filter = ref.watch(libraryFilterProvider);
+    final visible = summaries.value == null
+        ? null
+        : [
+            for (final s in summaries.value!)
+              if (!_dismissed.contains(s.id)) s,
+          ];
+    final hasDocuments = filter.isActive || (visible?.isNotEmpty ?? true);
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
@@ -79,56 +88,96 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
             sliver: SliverList.list(
               children: [
-                Text(
-                  l10n.librarySubtitle,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: Insets.xl),
-                QuickActions(onSelected: _start, showCamera: widget.showCamera),
-                if (hasDocuments) ...[
-                  const SizedBox(height: Insets.xl),
-                  SearchBar(
-                    controller: _search,
-                    hintText: l10n.librarySearchHint,
-                    leading: const Icon(AppIcons.search),
-                    trailing: [
-                      if (query.isNotEmpty)
-                        IconButton(
-                          tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
-                          icon: const Icon(AppIcons.clear),
-                          onPressed: () {
-                            _search.clear();
-                            ref.read(librarySearchProvider.notifier).update('');
-                          },
+                // Collapses while filtering so results sit right under the search box, above
+                // the keyboard, instead of below the fold.
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOutCubic,
+                  alignment: Alignment.topCenter,
+                  child: filter.isActive
+                      ? const SizedBox(width: double.infinity)
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              l10n.librarySubtitle,
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: Insets.xl),
+                            QuickActions(onSelected: _start, showCamera: widget.showCamera),
+                            if (hasDocuments) const SizedBox(height: Insets.xl),
+                          ],
                         ),
+                ),
+                if (hasDocuments) ...[
+                  Row(
+                    spacing: Insets.sm,
+                    children: [
+                      Expanded(
+                        child: SearchBar(
+                          controller: _search,
+                          hintText: l10n.librarySearchHint,
+                          leading: const Icon(AppIcons.search),
+                          trailing: [
+                            if (filter.query.isNotEmpty)
+                              IconButton(
+                                tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+                                icon: const Icon(AppIcons.clear),
+                                onPressed: () {
+                                  _search.clear();
+                                  _setQuery('');
+                                },
+                              ),
+                          ],
+                          onChanged: _setQuery,
+                        ),
+                      ),
+                      _FilterButton(active: filter.date.isActive, onPressed: _pickDate),
                     ],
-                    onChanged: ref.read(librarySearchProvider.notifier).update,
                   ),
+                  if (filter.date.isActive) ...[
+                    const SizedBox(height: Insets.md),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: InputChip(
+                        avatar: const Icon(AppIcons.calendar, size: 18),
+                        label: Text(context.dateFilterLabel(filter.date)),
+                        onPressed: _pickDate,
+                        onDeleted: () =>
+                            ref.read(libraryFilterProvider.notifier).setDate(DateFilter.anyTime),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: Insets.xl),
-                  Text(l10n.libraryRecent, style: theme.textTheme.titleMedium),
+                  Text(
+                    filter.isActive && visible != null
+                        ? l10n.libraryResults(visible.length)
+                        : l10n.libraryRecent,
+                    style: theme.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: Insets.md),
                 ],
               ],
             ),
           ),
-          ..._history(summaries, query),
+          ..._history(summaries, visible, filter),
           const SliverToBoxAdapter(child: SizedBox(height: _fabClearance)),
         ],
       ),
     );
   }
 
-  List<Widget> _history(AsyncValue<List<DocumentSummary>> summaries, String query) {
+  List<Widget> _history(
+    AsyncValue<List<DocumentSummary>> summaries,
+    List<DocumentSummary>? visible,
+    HistoryFilter filter,
+  ) {
     final l10n = context.l10n;
     switch (summaries) {
-      case AsyncValue(:final value?):
-        final visible = [
-          for (final s in value)
-            if (!_dismissed.contains(s.id)) s,
-        ];
-        if (visible.isEmpty && query.isEmpty) {
+      case AsyncValue(hasValue: true) when visible != null:
+        if (visible.isEmpty && !filter.isActive) {
           return [
             SliverToBoxAdapter(
               child: EmptyState(
@@ -145,7 +194,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(Insets.xl),
                 child: Text(
-                  l10n.librarySearchEmpty(query),
+                  filter.query.isEmpty
+                      ? l10n.libraryFilterEmpty
+                      : l10n.librarySearchEmpty(filter.query),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
@@ -210,6 +261,16 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
   }
 
+  void _setQuery(String query) => ref
+      .read(libraryFilterProvider.notifier)
+      .setQuery(query, untitledLabel: context.l10n.documentUntitled('').replaceAll('·', ''));
+
+  Future<void> _pickDate() async {
+    final current = ref.read(libraryFilterProvider).date;
+    final picked = await showDateFilterSheet(context, current);
+    if (picked != null) ref.read(libraryFilterProvider.notifier).setDate(picked);
+  }
+
   Future<void> _delete(String id) async {
     setState(() => _dismissed.add(id));
     final deleted = await deleteDocumentWithUndo(
@@ -240,6 +301,35 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     await session.clear();
     unawaited(session.importFiles(paths));
     if (mounted) await context.push(AppRoutes.editor);
+  }
+}
+
+class _FilterButton extends StatelessWidget {
+  const new({required this.active, required this.onPressed});
+
+  final bool active;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Badge(
+      isLabelVisible: active,
+      smallSize: 10,
+      backgroundColor: scheme.tertiary,
+      child: IconButton.filledTonal(
+        tooltip: context.l10n.filterByDate,
+        iconSize: 22,
+        constraints: const BoxConstraints.tightFor(width: 56, height: 56),
+        style: IconButton.styleFrom(
+          shape: const RoundedRectangleBorder(borderRadius: Radii.card),
+          backgroundColor: active ? scheme.primaryContainer : scheme.surfaceContainerHigh,
+          foregroundColor: active ? scheme.onPrimaryContainer : scheme.onSurfaceVariant,
+        ),
+        icon: const Icon(AppIcons.filter),
+        onPressed: onPressed,
+      ),
+    );
   }
 }
 

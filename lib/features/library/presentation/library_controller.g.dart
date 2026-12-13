@@ -9,44 +9,53 @@ part of 'library_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(LibrarySearch)
-final librarySearchProvider = LibrarySearchProvider._();
+@ProviderFor(LibraryFilter)
+final libraryFilterProvider = LibraryFilterProvider._();
 
-final class LibrarySearchProvider extends $NotifierProvider<LibrarySearch, String> {
-  LibrarySearchProvider._()
+final class LibraryFilterProvider extends $NotifierProvider<LibraryFilter, HistoryFilter> {
+  LibraryFilterProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'librarySearchProvider',
+        name: r'libraryFilterProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$librarySearchHash();
+  String debugGetCreateSourceHash() => _$libraryFilterHash();
 
   @$internal
   @override
-  LibrarySearch create() => LibrarySearch();
+  LibraryFilter create() => LibraryFilter();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(String value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<String>(value));
+  Override overrideWithValue(HistoryFilter value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<HistoryFilter>(value),
+    );
   }
 }
 
-String _$librarySearchHash() => r'd252b787e6866ab72464f7fa09e85c79ad309087';
+String _$libraryFilterHash() => r'389fc67ca5d201d204b51687dd2cd5957124ed78';
 
-abstract class _$LibrarySearch extends $Notifier<String> {
-  String build();
+abstract class _$LibraryFilter extends $Notifier<HistoryFilter> {
+  HistoryFilter build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<String, String>;
+    final ref = this.ref as $Ref<HistoryFilter, HistoryFilter>;
     final element =
-        ref.element as $ClassProviderElement<AnyNotifier<String, String>, String, Object?, Object?>;
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<HistoryFilter, HistoryFilter>,
+              HistoryFilter,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }
@@ -87,4 +96,4 @@ final class DocumentSummariesProvider
   }
 }
 
-String _$documentSummariesHash() => r'e4b58f31071812ee0f8091755a0d8bccf01e5577';
+String _$documentSummariesHash() => r'c0616dd3e8864e024c22d7584a4b803d4e7f35ea';

@@ -288,5 +288,21 @@
   "actionSave": "Save",
   "ocrOnDevice": "Everything happens on this device. Nothing is uploaded.",
   "documentRecognizeAgain": "Recognise again",
-  "documentRecognizeAgainHint": "Pick the languages and layout, then run recognition again. This replaces your edits to the text."
+  "documentRecognizeAgainHint": "Pick the languages and layout, then run recognition again. This replaces your edits to the text.",
+  "filterByDate": "Filter by date",
+  "dateAnyTime": "Any time",
+  "dateFilterToday": "Today",
+  "dateLast7Days": "Last 7 days",
+  "dateLast30Days": "Last 30 days",
+  "dateThisYear": "This year",
+  "dateCustomRange": "Custom range…",
+  "libraryResults": "{count, plural, =0{No results} =1{1 result} other{{count} results}}",
+  "@libraryResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryFilterEmpty": "No documents match these filters."
 }

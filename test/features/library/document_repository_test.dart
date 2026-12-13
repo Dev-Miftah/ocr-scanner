@@ -35,9 +35,10 @@ void main() {
   late AppDatabase db;
   late Directory root;
   late DocumentRepository repo;
-  var now = DateTime(2026, 12, 13, 9);
+  late DateTime now;
 
   setUp(() {
+    now = DateTime(2026, 12, 13, 9);
     db = AppDatabase(NativeDatabase.memory());
     root = Directory.systemTemp.createTempSync('documents_test');
     repo = DocumentRepository(db, root, clock: () => now);
@@ -85,6 +86,29 @@ void main() {
     expect([for (final s in await repo.watchSummaries(query: '100%').first) s.id], [letter]);
     expect(await repo.watchSummaries(query: '%').first, hasLength(1));
     expect(await repo.watchSummaries(query: 'nothing').first, isEmpty);
+  });
+
+  test('summaries can be limited to a date range', () async {
+    final early = await repo.create(imageBytes: _image, result: _result('Early note'));
+    now = DateTime(2026, 12, 20, 9);
+    final late = await repo.create(imageBytes: _image, result: _result('Late note'));
+
+    Future<List<String>> ids({DateTime? from, DateTime? to}) async => [
+      for (final s in await repo.watchSummaries(from: from, to: to).first) s.id,
+    ];
+    expect(await ids(from: DateTime(2026, 12, 20)), [late]);
+    expect(await ids(to: DateTime(2026, 12, 20)), [early]);
+    expect(await ids(from: DateTime(2026, 12, 13), to: DateTime(2026, 12, 14)), [early]);
+    expect(await ids(from: DateTime(2026, 12, 21)), isEmpty);
+  });
+
+  test('untitled documents match only when asked for', () async {
+    final untitled = await repo.create(imageBytes: _image, result: _result('42'));
+    await repo.create(imageBytes: _image, result: _result('Receipt'));
+
+    expect(await repo.watchSummaries(query: 'scan').first, isEmpty);
+    final [match] = await repo.watchSummaries(query: 'scan', includeUntitled: true).first;
+    expect(match.id, untitled);
   });
 
   test('editing text and renaming bump the document to the top', () async {

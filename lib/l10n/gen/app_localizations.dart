@@ -914,6 +914,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick the languages and layout, then run recognition again. This replaces your edits to the text.'**
   String get documentRecognizeAgainHint;
+
+  /// No description provided for @filterByDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by date'**
+  String get filterByDate;
+
+  /// No description provided for @dateAnyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Any time'**
+  String get dateAnyTime;
+
+  /// No description provided for @dateFilterToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dateFilterToday;
+
+  /// No description provided for @dateLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get dateLast7Days;
+
+  /// No description provided for @dateLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get dateLast30Days;
+
+  /// No description provided for @dateThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get dateThisYear;
+
+  /// No description provided for @dateCustomRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom range…'**
+  String get dateCustomRange;
+
+  /// No description provided for @libraryResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{1 result} other{{count} results}}'**
+  String libraryResults(int count);
+
+  /// No description provided for @libraryFilterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents match these filters.'**
+  String get libraryFilterEmpty;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

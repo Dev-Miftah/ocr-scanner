@@ -468,4 +468,34 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get documentRecognizeAgainHint =>
       'ভাষা ও লেআউট বেছে নিয়ে আবার শনাক্ত করুন। এতে লেখায় আপনার পরিবর্তনগুলো মুছে যাবে।';
+
+  @override
+  String get filterByDate => 'তারিখ অনুযায়ী ফিল্টার';
+
+  @override
+  String get dateAnyTime => 'যেকোনো সময়';
+
+  @override
+  String get dateFilterToday => 'আজ';
+
+  @override
+  String get dateLast7Days => 'গত ৭ দিন';
+
+  @override
+  String get dateLast30Days => 'গত ৩০ দিন';
+
+  @override
+  String get dateThisYear => 'এই বছর';
+
+  @override
+  String get dateCustomRange => 'নির্দিষ্ট সময়সীমা…';
+
+  @override
+  String libraryResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$countটি ফলাফল');
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryFilterEmpty => 'এই ফিল্টারে কোনো ডকুমেন্ট মেলেনি।';
 }

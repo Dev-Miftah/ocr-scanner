@@ -475,4 +475,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get documentRecognizeAgainHint =>
       'Pick the languages and layout, then run recognition again. This replaces your edits to the text.';
+
+  @override
+  String get filterByDate => 'Filter by date';
+
+  @override
+  String get dateAnyTime => 'Any time';
+
+  @override
+  String get dateFilterToday => 'Today';
+
+  @override
+  String get dateLast7Days => 'Last 7 days';
+
+  @override
+  String get dateLast30Days => 'Last 30 days';
+
+  @override
+  String get dateThisYear => 'This year';
+
+  @override
+  String get dateCustomRange => 'Custom range…';
+
+  @override
+  String libraryResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+      zero: 'No results',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryFilterEmpty => 'No documents match these filters.';
 }

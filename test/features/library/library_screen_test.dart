@@ -12,18 +12,23 @@ import 'package:ocr_scanner/features/library/presentation/library_screen.dart';
 
 import '../../helpers/pump_app.dart';
 
-DocumentSummary _summary(String id, String title, String text, {double confidence = 92}) =>
-    DocumentSummary(
-      id: id,
-      title: title,
-      snippet: text,
-      thumbnailPath: '/missing/$id.jpg',
-      createdAt: DateTime(2026, 12, 1, 9),
-      updatedAt: DateTime(2026, 12, 1, 9),
-      languages: const ['eng'],
-      meanConfidence: confidence,
-      wordCount: text.split(' ').length,
-    );
+DocumentSummary _summary(
+  String id,
+  String title,
+  String text, {
+  double confidence = 92,
+  DateTime? updatedAt,
+}) => DocumentSummary(
+  id: id,
+  title: title,
+  snippet: text,
+  thumbnailPath: '/missing/$id.jpg',
+  createdAt: updatedAt ?? DateTime(2026, 12, 1, 9),
+  updatedAt: updatedAt ?? DateTime(2026, 12, 1, 9),
+  languages: const ['eng'],
+  meanConfidence: confidence,
+  wordCount: text.split(' ').length,
+);
 
 class _FakeRepository extends Fake implements DocumentRepository {
   new(List<DocumentSummary> documents) : _documents = [...documents];
@@ -34,11 +39,21 @@ class _FakeRepository extends Fake implements DocumentRepository {
   final purged = <String>[];
 
   @override
-  Stream<List<DocumentSummary>> watchSummaries({String query = ''}) async* {
+  Stream<List<DocumentSummary>> watchSummaries({
+    String query = '',
+    DateTime? from,
+    DateTime? to,
+    bool includeUntitled = false,
+  }) async* {
     final term = query.toLowerCase();
+    bool matchesText(DocumentSummary d) =>
+        '${d.title} ${d.snippet}'.toLowerCase().contains(term) ||
+        (includeUntitled && d.title.isEmpty);
+    bool inRange(DocumentSummary d) =>
+        (from == null || !d.updatedAt.isBefore(from)) && (to == null || d.updatedAt.isBefore(to));
     List<DocumentSummary> matching() => [
       for (final d in _documents)
-        if ('${d.title} ${d.snippet}'.toLowerCase().contains(term)) d,
+        if (matchesText(d) && inRange(d)) d,
     ];
     yield matching();
     await for (final _ in _changes.stream) {
@@ -187,5 +202,45 @@ void main() {
     await tester.enterText(find.byType(SearchBar), 'zebra');
     await tester.pumpAndSettle();
     expect(find.text('No documents match “zebra”.'), findsOneWidget);
+  });
+
+  testWidgets('searching moves results up and counts them', (tester) async {
+    await pump(tester, [invoice, letter]);
+    expect(find.text('Images'), findsOneWidget);
+
+    await tester.enterText(find.byType(SearchBar), 'invoice');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Images'), findsNothing, reason: 'quick actions collapse while searching');
+    expect(find.text('1 result'), findsOneWidget);
+  });
+
+  testWidgets('untitled documents are found by their placeholder name', (tester) async {
+    await pump(tester, [invoice, _summary('c', '', '')]);
+
+    await tester.enterText(find.byType(SearchBar), 'scan');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scan · Dec 1, 2026'), findsOneWidget);
+    expect(find.text('Invoice 2041'), findsNothing);
+  });
+
+  testWidgets('the date filter narrows the list and its chip clears it', (tester) async {
+    final recent = _summary('n', 'Fresh receipt', 'Fresh receipt', updatedAt: DateTime.now());
+    await pump(tester, [recent, invoice]);
+
+    await tester.tap(find.byTooltip('Filter by date'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Today'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Fresh receipt'), findsOneWidget);
+    expect(find.text('Invoice 2041'), findsNothing);
+    expect(find.widgetWithText(InputChip, 'Today'), findsOneWidget);
+
+    await tester.tap(find.descendant(of: find.byType(InputChip), matching: find.byType(Icon)).last);
+    await tester.pumpAndSettle();
+    expect(find.text('Invoice 2041'), findsOneWidget);
+    expect(find.byType(InputChip), findsNothing);
   });
 }

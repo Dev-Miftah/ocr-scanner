@@ -41,7 +41,13 @@ class DocumentRepository {
   final Directory _root;
   final DateTime Function() _clock;
 
-  Stream<List<DocumentSummary>> watchSummaries({String query = ''}) {
+  // [from] is inclusive and [to] exclusive; both compare against the date each card shows.
+  Stream<List<DocumentSummary>> watchSummaries({
+    String query = '',
+    DateTime? from,
+    DateTime? to,
+    bool includeUntitled = false,
+  }) {
     final d = _db.documents;
     final pg = _db.pages;
     final snippet = pg.content.substr(1, _snippetLength);
@@ -62,6 +68,10 @@ class DocumentRepository {
           ])
           ..orderBy([OrderingTerm.desc(d.updatedAt)]);
 
+    final conditions = <Expression<bool>>[
+      if (from != null) d.updatedAt.isBiggerOrEqualValue(from),
+      if (to != null) d.updatedAt.isSmallerThanValue(to),
+    ];
     final term = query.trim();
     if (term.isNotEmpty) {
       final pattern = '%${_escapeLike(term)}%';
@@ -71,8 +81,15 @@ class DocumentRepository {
         ..where(
           matched.documentId.equalsExp(d.id) & matched.content.like(pattern, escapeChar: r'\'),
         );
-      select.where(d.title.like(pattern, escapeChar: r'\') | existsQuery(inPages));
+      conditions.add(
+        Expression.or([
+          d.title.like(pattern, escapeChar: r'\'),
+          existsQuery(inPages),
+          if (includeUntitled) d.title.equals(''),
+        ]),
+      );
     }
+    if (conditions.isNotEmpty) select.where(Expression.and(conditions));
 
     return select.watch().map(
       (rows) => [
