@@ -32,7 +32,9 @@ packages are also shown in the app under **Settings → About → Open-source li
 | [pdfrx](https://pub.dev/packages/pdfrx), pdfrx_engine, pdfium_flutter, pdfium_dart | MIT | Render PDF pages for import |
 | [rxdart](https://pub.dev/packages/rxdart) | Apache-2.0 | pdfrx dependency |
 | [synchronized](https://pub.dev/packages/synchronized), [archive](https://pub.dev/packages/archive), [posix](https://pub.dev/packages/posix), [image](https://pub.dev/packages/image) | MIT | pdfrx dependencies |
-| [native_toolchain_c](https://pub.dev/packages/native_toolchain_c) | BSD-3-Clause | pdfium_dart build hook |
+| [native_toolchain_c](https://pub.dev/packages/native_toolchain_c) | BSD-3-Clause | pdfium_dart and sqlite3 build hooks |
+| [drift](https://pub.dev/packages/drift), [drift_flutter](https://pub.dev/packages/drift_flutter) | MIT | Local database for recognition history |
+| [sqlite3](https://pub.dev/packages/sqlite3), sqlite3_flutter_libs, sqlcipher_flutter_libs (empty compatibility stubs) | MIT | SQLite bindings |
 
 ## Native libraries (built from source at build time)
 
@@ -48,6 +50,7 @@ packages are also shown in the app under **Settings → About → Open-source li
 | Library | Licence | Notes |
 |---|---|---|
 | [PDFium](https://pdfium.googlesource.com/pdfium/) from [pdfium-binaries](https://github.com/bblanchon/pdfium-binaries) | BSD-3-Clause (PDFium), Apache-2.0 / MIT for bundled parts | Downloaded by the pdfium_dart build hook and verified with SHA-256. F-Droid builds may need to build PDFium from source instead. |
+| [SQLite](https://sqlite.org) from [sqlite3.dart releases](https://github.com/simolus3/sqlite3.dart/releases) | Public domain | Downloaded by the sqlite3 build hook and verified with SHA-256. Can be compiled from the amalgamation instead (`hooks.user_defines.sqlite3`), which F-Droid builds should use. |
 | [AndroidX CameraX](https://developer.android.com/jetpack/androidx/releases/camera), [Guava](https://github.com/google/guava) | Apache-2.0 | Maven dependencies of the camera plugin; no Google Play Services |
 
 Leptonica is built with every image codec disabled; images reach it as raw pixels.
@@ -68,6 +71,7 @@ OpenCV is built with only the `core`, `imgproc`, `imgcodecs` and `photo` modules
 | Package | Licence |
 |---|---|
 | build_runner, riverpod_generator | BSD-3-Clause / MIT |
+| drift_dev, sqlparser, recase, charcode | MIT / BSD |
 | very_good_analysis | MIT |
 | mocktail | MIT |
 | test, image (test fixtures) | BSD-3-Clause / MIT |

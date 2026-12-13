@@ -352,6 +352,14 @@ Each milestone ends with the quality gates above and a check-in with you.
   blob hash comes from the pinned commit's tree, so it is tamper-evident through the commit id.
 - **Leptonica builds without codecs.** All decoding goes through OpenCV, so Leptonica never
   parses untrusted files.
+- **Database tables live in `core/database`.** Drift needs every table listed on the database
+  class, so the tables sit next to it rather than in the library feature. That keeps `core` from
+  importing a feature.
+- **Prebuilt SQLite by default.** The sqlite3 3.x build hook downloads a hash-checked SQLite
+  binary, the same model as PDFium. It can compile the amalgamation from source instead, which
+  is the setting to use for F-Droid.
+- **Brand colours by default.** Material You colours are opt-in, so the Ink Blue palette shows
+  unless the user turns dynamic colour on.
 
 ## 8. Risks
 
