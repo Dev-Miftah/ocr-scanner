@@ -68,6 +68,8 @@ OpenCV is built with only the `core`, `imgproc`, `imgcodecs` and `photo` modules
 | [Noto Sans Bengali](https://github.com/notofonts/bengali) (Regular, Medium, SemiBold, Bold) | SIL OFL 1.1 | Bangla interface font, bundled; licence in `assets/fonts/OFL.txt` |
 | [Noto fonts](https://github.com/notofonts) (Sans, Devanagari, Naskh Arabic, Hebrew, Thai, Tamil) | SIL OFL 1.1 | Rendering text in exports; licence in `assets/fonts/OFL.txt` |
 
+The app logo, launcher icon and splash artwork are original to this project (Apache-2.0).
+
 ## Development-only packages (not shipped in the app)
 
 | Package | Licence |
@@ -78,3 +80,4 @@ OpenCV is built with only the `core`, `imgproc`, `imgcodecs` and `photo` modules
 | mocktail | MIT |
 | test, image (test fixtures) | BSD-3-Clause / MIT |
 | args, yaml (tools) | BSD-3-Clause / MIT |
+| flutter_launcher_icons, flutter_native_splash (generate the launcher icon and splash files) | MIT |

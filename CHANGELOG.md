@@ -38,6 +38,8 @@ uses [Semantic Versioning](https://semver.org/).
   recognised again with other languages, or deleted with undo.
 - Home screen: quick actions for scanning and importing, search, and the recognition history.
   Swipe a card left or right to delete it (with undo); tap it to open the recognised text.
+- App logo (a scan frame around a page of text), used as the launcher icon (adaptive and
+  themed on Android, plus iOS, macOS and Windows) and on the splash screen in light and dark mode.
 - History filter by date (today, last 7 days, last 30 days, this year or a custom range) next to
   the search box. While searching or filtering, the quick actions fold away and the list shows a
   result count. Untitled scans can be found by searching for "Scan".
