@@ -55,6 +55,10 @@ class SettingsScreen extends ConsumerWidget {
                 trailing: DropdownButton<String?>(
                   value: settings.localeCode,
                   underline: const SizedBox.shrink(),
+                  icon: const Padding(
+                    padding: EdgeInsetsDirectional.only(start: Insets.xs),
+                    child: Icon(AppIcons.expand, size: 16),
+                  ),
                   items: [
                     DropdownMenuItem(child: Text(l10n.appLanguageSystem)),
                     const DropdownMenuItem(value: 'en', child: Text('English')),

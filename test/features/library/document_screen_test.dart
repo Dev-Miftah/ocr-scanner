@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_kit/ocr_kit.dart';
+import 'package:ocr_scanner/app/app_icons.dart';
 import 'package:ocr_scanner/features/library/data/document_repository.dart';
 import 'package:ocr_scanner/features/library/domain/document.dart';
 import 'package:ocr_scanner/features/library/presentation/document_screen.dart';
@@ -118,7 +119,7 @@ void main() {
   testWidgets('renames from the menu', (tester) async {
     await pump(tester);
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byIcon(AppIcons.more));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Rename'));
     await tester.pumpAndSettle();

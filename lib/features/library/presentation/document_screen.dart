@@ -80,6 +80,7 @@ class _DocumentScreenState extends ConsumerState<DocumentScreen> {
             onPressed: state.isRecognizing ? null : _recognizeAgain,
           ),
           PopupMenuButton<_MenuAction>(
+            icon: const Icon(AppIcons.more),
             onSelected: (action) => switch (action) {
               _MenuAction.rename => _rename(document.title),
               _MenuAction.delete => _delete(),

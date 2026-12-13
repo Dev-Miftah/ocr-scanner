@@ -9,6 +9,8 @@ abstract final class AppIcons {
   static const IconData forward = CupertinoIcons.chevron_forward;
   static const IconData close = CupertinoIcons.xmark;
   static const IconData clear = CupertinoIcons.xmark_circle_fill;
+  static const IconData more = CupertinoIcons.ellipsis_vertical;
+  static const IconData expand = CupertinoIcons.chevron_down;
   static const IconData add = CupertinoIcons.add;
   static const IconData settings = CupertinoIcons.gear_alt;
   static const IconData languages = CupertinoIcons.globe;

@@ -266,6 +266,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       .setQuery(query, untitledLabel: context.l10n.documentUntitled('').replaceAll('·', ''));
 
   Future<void> _pickDate() async {
+    // Otherwise the sheet hands focus back to the search field and the keyboard pops up.
+    FocusManager.instance.primaryFocus?.unfocus();
     final current = ref.read(libraryFilterProvider).date;
     final picked = await showDateFilterSheet(context, current);
     if (picked != null) ref.read(libraryFilterProvider.notifier).setDate(picked);
