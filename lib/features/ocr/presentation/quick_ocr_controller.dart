@@ -1,13 +1,11 @@
 import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_kit/ocr_kit.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
 import 'package:ocr_scanner/core/errors/error_reporter.dart';
-import 'package:ocr_scanner/features/ocr/data/ocr_service.dart';
+import 'package:ocr_scanner/features/library/data/document_repository.dart';
+import 'package:ocr_scanner/features/ocr/data/image_recognizer.dart';
 import 'package:ocr_scanner/features/ocr/presentation/ocr_job_options_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -23,10 +21,9 @@ final class QuickOcrRunning extends QuickOcrState {
   final int progress;
 }
 
-final class QuickOcrDone extends QuickOcrState {
-  const new({required this.imageBytes, required this.result, this.osd});
-  final Uint8List imageBytes;
-  final OcrPageResult result;
+final class QuickOcrSaved extends QuickOcrState {
+  const new({required this.documentId, this.osd});
+  final String documentId;
   final OsdResult? osd;
 }
 
@@ -35,7 +32,7 @@ final class QuickOcrFailed extends QuickOcrState {
   final AppFailure failure;
 }
 
-// Recognises a single image file. The full multi-page pipeline lives in the scanner/library features.
+// Recognises one rendered page and saves it to the library.
 @riverpod
 class QuickOcrController extends _$QuickOcrController {
   OcrCancelToken? _token;
@@ -58,32 +55,23 @@ class QuickOcrController extends _$QuickOcrController {
     final token = _token = OcrCancelToken();
     try {
       final options = await ref.read(defaultOcrJobOptionsProvider.future);
-      final bytes = await File(imagePath).readAsBytes();
-      final page = await _decode(bytes);
-      final outcome = await ref
-          .read(ocrServiceProvider)
-          .recognizePage(
-            page,
+      final recognition = await ref
+          .read(imageRecognizerProvider)
+          .recognizeFile(
+            imagePath,
             options,
             cancelToken: token,
             onProgress: (p) {
               if (ref.mounted) state = QuickOcrRunning(p);
             },
           );
-      final updated = outcome.updatedPage;
-      final display = updated == null ? bytes : await _encodeJpeg(updated);
-      if (ref.mounted) {
-        state = QuickOcrDone(imageBytes: display, result: outcome.result, osd: outcome.osd);
-      }
+      final id = await ref
+          .read(documentRepositoryProvider)
+          .create(imageBytes: recognition.displayedImage, result: recognition.result);
+      if (ref.mounted) state = QuickOcrSaved(documentId: id, osd: recognition.osd);
     } on Object catch (e, stack) {
       reportError(e, stack, context: 'while recognising $imagePath');
       if (ref.mounted) state = QuickOcrFailed(AppFailure.from(e));
     }
   }
 }
-
-// Isolate closures must be created outside instance methods: a closure shares its scope's
-// context, and any sibling closure touching `ref`/`state` would drag the notifier along.
-Future<OcrImage> _decode(Uint8List bytes) => Isolate.run(() => ImageCodec.decode(bytes));
-
-Future<Uint8List> _encodeJpeg(OcrImage image) => Isolate.run(() => ImageCodec.encodeJpeg(image));

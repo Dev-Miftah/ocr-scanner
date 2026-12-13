@@ -32,6 +32,9 @@ uses [Semantic Versioning](https://semver.org/).
   Material You colours are now opt-in in Settings.
 - Local recognition history stored in SQLite (drift): page image, thumbnail, text and word boxes
   for each recognised page.
+- Recognised-text page: every recognition is saved and opens on its own page. Shows confidence,
+  word count and languages; the text can be edited (saved automatically), copied, renamed,
+  recognised again with other languages, or deleted with undo.
 
 ### Fixed
 - "Object is unsendable" error on every image when recognising text.

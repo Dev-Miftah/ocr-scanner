@@ -7,4 +7,7 @@ abstract final class AppRoutes {
   static const scan = '/scan';
   static const editor = '/editor';
   static const crop = '/editor/crop';
+  static const document = '/document';
+
+  static String documentPath(String id) => '$document/$id';
 }

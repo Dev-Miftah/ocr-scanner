@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ocr_kit/ocr_kit.dart';
+import 'package:ocr_scanner/features/library/data/document_repository.dart';
 import 'package:ocr_scanner/features/ocr/data/ocr_service.dart';
 import 'package:ocr_scanner/features/ocr/domain/ocr_job.dart';
 import 'package:ocr_scanner/features/ocr/presentation/ocr_job_options_provider.dart';
@@ -32,15 +34,27 @@ class _FakeOcrService extends Fake implements OcrService {
   }
 }
 
+class _FakeDocumentRepository extends Fake implements DocumentRepository {
+  Uint8List? savedImage;
+
+  @override
+  Future<String> create({required Uint8List imageBytes, required OcrPageResult result}) async {
+    savedImage = imageBytes;
+    return 'doc-1';
+  }
+}
+
 void main() {
   // Regression: the controller used to build Isolate.run closures inside its own methods,
   // which captured the notifier and failed with "object is unsendable" on every image.
-  test('decodes and re-encodes the page on background isolates', () async {
+  test('decodes and re-encodes the page on background isolates, then saves it', () async {
     final service = _FakeOcrService();
+    final repository = _FakeDocumentRepository();
     final container = ProviderContainer(
       overrides: [
         ...await baseOverrides(),
         ocrServiceProvider.overrideWithValue(service),
+        documentRepositoryProvider.overrideWithValue(repository),
         defaultOcrJobOptionsProvider.overrideWith((ref) async => const OcrJobOptions()),
       ],
     );
@@ -52,10 +66,12 @@ void main() {
     }, fireImmediately: true);
 
     final state = await done.future.timeout(const Duration(seconds: 30));
-    expect(state, isA<QuickOcrDone>(), reason: state is QuickOcrFailed ? '${state.failure}' : '');
+    expect(state, isA<QuickOcrSaved>(), reason: state is QuickOcrFailed ? '${state.failure}' : '');
+    expect((state as QuickOcrSaved).documentId, 'doc-1');
     expect(service.received?.width, greaterThan(0));
 
-    final shown = ImageCodec.decode((state as QuickOcrDone).imageBytes);
+    // The rotated page is what gets saved, since the word boxes refer to it.
+    final shown = ImageCodec.decode(repository.savedImage!);
     final source = ImageCodec.decode(File(_image).readAsBytesSync());
     expect((shown.width, shown.height), (source.height, source.width));
   });

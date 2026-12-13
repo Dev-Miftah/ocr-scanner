@@ -16,11 +16,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get libraryTitle => 'ডকুমেন্ট';
 
   @override
-  String get libraryEmptyTitle => 'এখনো কোনো ডকুমেন্ট নেই';
+  String get libraryEmptyTitle => 'আপনার প্রথম ডকুমেন্ট স্ক্যান করুন';
 
   @override
-  String get libraryEmptyBody =>
-      'শুরু করতে একটি পাতা স্ক্যান করুন অথবা ছবি বা পিডিএফ ইমপোর্ট করুন।';
+  String get libraryEmptyBody => 'শনাক্ত করা লেখা এখানে সংরক্ষিত থাকে, শুধু এই ডিভাইসে।';
 
   @override
   String get actionScan => 'স্ক্যান';
@@ -381,4 +380,95 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get cameraUnavailable => 'এই ডিভাইসে কোনো ক্যামেরা নেই।';
+
+  @override
+  String get librarySubtitle => 'স্ক্যান করুন, লেখা শনাক্ত করুন, অফলাইনে রাখুন।';
+
+  @override
+  String get librarySearchHint => 'আপনার ডকুমেন্ট খুঁজুন';
+
+  @override
+  String get libraryRecent => 'সাম্প্রতিক';
+
+  @override
+  String librarySearchEmpty(String query) {
+    return '“$query” এর সাথে কোনো ডকুমেন্ট মেলেনি।';
+  }
+
+  @override
+  String get libraryLoadFailed => 'আপনার ডকুমেন্টগুলো লোড করা যায়নি।';
+
+  @override
+  String get quickActionScanHint => 'ক্যামেরা ব্যবহার করুন';
+
+  @override
+  String get quickActionImages => 'ছবি';
+
+  @override
+  String get quickActionImagesHint => 'গ্যালারি থেকে';
+
+  @override
+  String get quickActionPdf => 'PDF';
+
+  @override
+  String get quickActionPdfHint => 'ফাইল থেকে';
+
+  @override
+  String dateToday(String time) {
+    return 'আজ, $time';
+  }
+
+  @override
+  String dateYesterday(String time) {
+    return 'গতকাল, $time';
+  }
+
+  @override
+  String documentUntitled(String date) {
+    return 'স্ক্যান · $date';
+  }
+
+  @override
+  String get documentRename => 'নাম পরিবর্তন';
+
+  @override
+  String get documentTitleLabel => 'শিরোনাম';
+
+  @override
+  String get documentDeleted => 'ডকুমেন্ট মুছে ফেলা হয়েছে';
+
+  @override
+  String get documentNotFound => 'এই ডকুমেন্টটি আর নেই।';
+
+  @override
+  String documentConfidence(int percent) {
+    return '$percent% নির্ভরযোগ্যতা';
+  }
+
+  @override
+  String documentWords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$countটি শব্দ');
+    return '$_temp0';
+  }
+
+  @override
+  String documentRecognizingAgain(int percent) {
+    return 'আবার শনাক্ত করা হচ্ছে… $percent%';
+  }
+
+  @override
+  String get actionUndo => 'ফিরিয়ে আনুন';
+
+  @override
+  String get actionSave => 'সংরক্ষণ';
+
+  @override
+  String get ocrOnDevice => 'সবকিছু এই ডিভাইসেই হয়। কিছুই আপলোড হয় না।';
+
+  @override
+  String get documentRecognizeAgain => 'আবার শনাক্ত করুন';
+
+  @override
+  String get documentRecognizeAgainHint =>
+      'ভাষা ও লেআউট বেছে নিয়ে আবার শনাক্ত করুন। এতে লেখায় আপনার পরিবর্তনগুলো মুছে যাবে।';
 }

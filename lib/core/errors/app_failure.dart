@@ -74,6 +74,13 @@ final class CameraPermissionFailure extends AppFailure {
   String message(AppLocalizations l10n) => l10n.errorCameraPermission;
 }
 
+final class DocumentNotFoundFailure extends AppFailure {
+  const new();
+
+  @override
+  String message(AppLocalizations l10n) => l10n.documentNotFound;
+}
+
 final class CameraUnavailableFailure extends AppFailure {
   const new();
 

@@ -108,13 +108,13 @@ abstract class AppLocalizations {
   /// No description provided for @libraryEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'No documents yet'**
+  /// **'Scan your first document'**
   String get libraryEmptyTitle;
 
   /// No description provided for @libraryEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Scan a page or import an image or PDF to get started.'**
+  /// **'Recognised text is saved here, on this device only.'**
   String get libraryEmptyBody;
 
   /// No description provided for @actionScan.
@@ -770,6 +770,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No camera is available on this device.'**
   String get cameraUnavailable;
+
+  /// No description provided for @librarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan, recognise and keep text offline.'**
+  String get librarySubtitle;
+
+  /// No description provided for @librarySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your documents'**
+  String get librarySearchHint;
+
+  /// No description provided for @libraryRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get libraryRecent;
+
+  /// No description provided for @librarySearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents match “{query}”.'**
+  String librarySearchEmpty(String query);
+
+  /// No description provided for @libraryLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents couldn\'t be loaded.'**
+  String get libraryLoadFailed;
+
+  /// No description provided for @quickActionScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the camera'**
+  String get quickActionScanHint;
+
+  /// No description provided for @quickActionImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get quickActionImages;
+
+  /// No description provided for @quickActionImagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From your gallery'**
+  String get quickActionImagesHint;
+
+  /// No description provided for @quickActionPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get quickActionPdf;
+
+  /// No description provided for @quickActionPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From your files'**
+  String get quickActionPdfHint;
+
+  /// No description provided for @dateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {time}'**
+  String dateToday(String time);
+
+  /// No description provided for @dateYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday, {time}'**
+  String dateYesterday(String time);
+
+  /// No description provided for @documentUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan · {date}'**
+  String documentUntitled(String date);
+
+  /// No description provided for @documentRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get documentRename;
+
+  /// No description provided for @documentTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get documentTitleLabel;
+
+  /// No description provided for @documentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Document deleted'**
+  String get documentDeleted;
+
+  /// No description provided for @documentNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This document no longer exists.'**
+  String get documentNotFound;
+
+  /// No description provided for @documentConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% confidence'**
+  String documentConfidence(int percent);
+
+  /// No description provided for @documentWords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 word} other{{count} words}}'**
+  String documentWords(int count);
+
+  /// No description provided for @documentRecognizingAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognising again… {percent}%'**
+  String documentRecognizingAgain(int percent);
+
+  /// No description provided for @actionUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get actionUndo;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @ocrOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything happens on this device. Nothing is uploaded.'**
+  String get ocrOnDevice;
+
+  /// No description provided for @documentRecognizeAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognise again'**
+  String get documentRecognizeAgain;
+
+  /// No description provided for @documentRecognizeAgainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the languages and layout, then run recognition again. This replaces your edits to the text.'**
+  String get documentRecognizeAgainHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

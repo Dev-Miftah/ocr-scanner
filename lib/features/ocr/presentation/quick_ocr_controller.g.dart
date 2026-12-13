@@ -58,7 +58,7 @@ final class QuickOcrControllerProvider
   }
 }
 
-String _$quickOcrControllerHash() => r'a3ed57528040e7e502992f95d63f18825c78568b';
+String _$quickOcrControllerHash() => r'5f72bd4b45d34a195bc644af5d45dd514f01a2fd';
 
 final class QuickOcrControllerFamily extends $Family
     with

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
@@ -5,6 +6,7 @@ import 'dart:isolate';
 import 'package:drift/drift.dart';
 import 'package:ocr_kit/ocr_kit.dart';
 import 'package:ocr_scanner/core/database/app_database.dart';
+import 'package:ocr_scanner/core/errors/error_reporter.dart';
 import 'package:ocr_scanner/core/storage/app_paths.dart';
 import 'package:ocr_scanner/core/utils/ids.dart';
 import 'package:ocr_scanner/features/library/domain/document.dart';
@@ -269,10 +271,12 @@ class DocumentRepository {
   }
 
   // Static so the isolate closure captures only its argument, never `this`.
+  // JPEG input is stored as is: re-encoding would only lose quality.
   static Future<(Uint8List, Uint8List)> _encodeImages(Uint8List bytes) => Isolate.run(() {
     final image = ImageCodec.decode(bytes);
+    final isJpeg = bytes.length > 2 && bytes[0] == 0xFF && bytes[1] == 0xD8;
     return (
-      ImageCodec.encodeJpeg(image, quality: _imageQuality),
+      isJpeg ? bytes : ImageCodec.encodeJpeg(image, quality: _imageQuality),
       ImageCodec.encodeJpeg(
         ImageCodec.resizeToFit(image, _thumbnailSize),
         quality: _thumbnailQuality,
@@ -298,5 +302,15 @@ class DocumentRepository {
 }
 
 @Riverpod(keepAlive: true)
-DocumentRepository documentRepository(Ref ref) =>
-    DocumentRepository(ref.watch(appDatabaseProvider), ref.watch(appPathsProvider).documents);
+DocumentRepository documentRepository(Ref ref) {
+  final repository = DocumentRepository(
+    ref.watch(appDatabaseProvider),
+    ref.watch(appPathsProvider).documents,
+  );
+  unawaited(
+    repository.purgeOrphanFiles().catchError(
+      (Object e, StackTrace stack) => reportError(e, stack, context: 'while purging orphan files'),
+    ),
+  );
+  return repository;
+}

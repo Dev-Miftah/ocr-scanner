@@ -2,8 +2,8 @@
   "@@locale": "en",
   "appTitle": "OCR Scanner",
   "libraryTitle": "Documents",
-  "libraryEmptyTitle": "No documents yet",
-  "libraryEmptyBody": "Scan a page or import an image or PDF to get started.",
+  "libraryEmptyTitle": "Scan your first document",
+  "libraryEmptyBody": "Recognised text is saved here, on this device only.",
   "actionScan": "Scan",
   "actionSettings": "Settings",
   "settingsTitle": "Settings",
@@ -215,5 +215,79 @@
   "cameraCapture": "Take photo",
   "cameraLooking": "Looking for a document…",
   "cameraHoldSteady": "Hold steady…",
-  "cameraUnavailable": "No camera is available on this device."
+  "cameraUnavailable": "No camera is available on this device.",
+  "librarySubtitle": "Scan, recognise and keep text offline.",
+  "librarySearchHint": "Search your documents",
+  "libraryRecent": "Recent",
+  "librarySearchEmpty": "No documents match “{query}”.",
+  "@librarySearchEmpty": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryLoadFailed": "Your documents couldn't be loaded.",
+  "quickActionScanHint": "Use the camera",
+  "quickActionImages": "Images",
+  "quickActionImagesHint": "From your gallery",
+  "quickActionPdf": "PDF",
+  "quickActionPdfHint": "From your files",
+  "dateToday": "Today, {time}",
+  "@dateToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dateYesterday": "Yesterday, {time}",
+  "@dateYesterday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "documentUntitled": "Scan · {date}",
+  "@documentUntitled": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "documentRename": "Rename",
+  "documentTitleLabel": "Title",
+  "documentDeleted": "Document deleted",
+  "documentNotFound": "This document no longer exists.",
+  "documentConfidence": "{percent}% confidence",
+  "@documentConfidence": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "documentWords": "{count, plural, =1{1 word} other{{count} words}}",
+  "@documentWords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "documentRecognizingAgain": "Recognising again… {percent}%",
+  "@documentRecognizingAgain": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "actionUndo": "Undo",
+  "actionSave": "Save",
+  "ocrOnDevice": "Everything happens on this device. Nothing is uploaded.",
+  "documentRecognizeAgain": "Recognise again",
+  "documentRecognizeAgainHint": "Pick the languages and layout, then run recognition again. This replaces your edits to the text."
 }

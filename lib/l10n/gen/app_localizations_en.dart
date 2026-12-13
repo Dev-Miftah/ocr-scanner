@@ -16,10 +16,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryTitle => 'Documents';
 
   @override
-  String get libraryEmptyTitle => 'No documents yet';
+  String get libraryEmptyTitle => 'Scan your first document';
 
   @override
-  String get libraryEmptyBody => 'Scan a page or import an image or PDF to get started.';
+  String get libraryEmptyBody => 'Recognised text is saved here, on this device only.';
 
   @override
   String get actionScan => 'Scan';
@@ -382,4 +382,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cameraUnavailable => 'No camera is available on this device.';
+
+  @override
+  String get librarySubtitle => 'Scan, recognise and keep text offline.';
+
+  @override
+  String get librarySearchHint => 'Search your documents';
+
+  @override
+  String get libraryRecent => 'Recent';
+
+  @override
+  String librarySearchEmpty(String query) {
+    return 'No documents match “$query”.';
+  }
+
+  @override
+  String get libraryLoadFailed => 'Your documents couldn\'t be loaded.';
+
+  @override
+  String get quickActionScanHint => 'Use the camera';
+
+  @override
+  String get quickActionImages => 'Images';
+
+  @override
+  String get quickActionImagesHint => 'From your gallery';
+
+  @override
+  String get quickActionPdf => 'PDF';
+
+  @override
+  String get quickActionPdfHint => 'From your files';
+
+  @override
+  String dateToday(String time) {
+    return 'Today, $time';
+  }
+
+  @override
+  String dateYesterday(String time) {
+    return 'Yesterday, $time';
+  }
+
+  @override
+  String documentUntitled(String date) {
+    return 'Scan · $date';
+  }
+
+  @override
+  String get documentRename => 'Rename';
+
+  @override
+  String get documentTitleLabel => 'Title';
+
+  @override
+  String get documentDeleted => 'Document deleted';
+
+  @override
+  String get documentNotFound => 'This document no longer exists.';
+
+  @override
+  String documentConfidence(int percent) {
+    return '$percent% confidence';
+  }
+
+  @override
+  String documentWords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String documentRecognizingAgain(int percent) {
+    return 'Recognising again… $percent%';
+  }
+
+  @override
+  String get actionUndo => 'Undo';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get ocrOnDevice => 'Everything happens on this device. Nothing is uploaded.';
+
+  @override
+  String get documentRecognizeAgain => 'Recognise again';
+
+  @override
+  String get documentRecognizeAgainHint =>
+      'Pick the languages and layout, then run recognition again. This replaces your edits to the text.';
 }
