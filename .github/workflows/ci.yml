@@ -48,6 +48,7 @@ jobs:
         run: |
           flutter gen-l10n
           dart run build_runner build -d
+          dart format lib
           git diff --exit-code -- lib packages
 
       - name: Format
@@ -73,6 +74,11 @@ jobs:
       - name: Install native build tools (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y cmake ninja-build
+
+      # flutter-action unpacks the SDK with unzip, which the Windows image does not ship.
+      - name: Install unzip (Windows)
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
 
       - uses: subosito/flutter-action@v2
         with:

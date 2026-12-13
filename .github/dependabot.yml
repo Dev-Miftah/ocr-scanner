@@ -4,8 +4,19 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: pub
     directory: /
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    groups:
+      pub-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Newer releases need a Flutter SDK above the version pinned in CI; bump them together.
+      - dependency-name: very_good_analysis
+      - dependency-name: pdfrx
+        update-types: ["version-update:semver-minor"]

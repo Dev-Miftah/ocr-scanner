@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "io.github.devmiftah.ocr_scanner"
-    compileSdk = flutter.compileSdkVersion
+    // receive_sharing_intent 1.9 is built against API 37.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
