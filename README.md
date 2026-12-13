@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/Dev-Miftah/ocr-scanner/actions/workflows/ci.yml"><img src="https://github.com/Dev-Miftah/ocr-scanner/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Dev-Miftah/ocr-scanner/releases/latest"><img src="https://img.shields.io/github/v/release/Dev-Miftah/ocr-scanner" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter" alt="Flutter 3.47">
   <img src="https://img.shields.io/badge/Tesseract-5.5-blue" alt="Tesseract 5.5">
   <img src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20desktop-lightgrey" alt="Android, iOS and desktop">
@@ -104,18 +105,22 @@ Bangla + English). See the [language guide](docs/languages.md).
 
 ## Download
 
-There's no packaged release yet. The first one (v0.1.0) will put a signed Android APK on the
-[Releases](https://github.com/Dev-Miftah/ocr-scanner/releases) page. Until then you can
-[build it from source](docs/development.md):
+1. On your Android phone, download
+   **[ocr-scanner-arm64-v8a.apk](https://github.com/Dev-Miftah/ocr-scanner/releases/latest/download/ocr-scanner-arm64-v8a.apk)**
+   from the [latest release](https://github.com/Dev-Miftah/ocr-scanner/releases/latest). It works
+   on almost every phone from the last 8 years and needs Android 7.0 or newer.
+2. Open the file. When Android asks, allow installing apps from your browser or file manager.
+3. Open **OCR Scanner** and scan your first page.
 
-```sh
-git clone https://github.com/Dev-Miftah/ocr-scanner.git
-cd ocr-scanner
-flutter pub get
-flutter run
-```
+Other builds on the release page: `armeabi-v7a` for older 32-bit phones and `x86_64` for
+emulators and Chromebooks. `SHA256SUMS.txt` lets you check a download.
 
-The first build compiles Tesseract, Leptonica and OpenCV from source, so give it a few minutes.
+> The APKs are signed with a debug key, so a new version can't install over an old one.
+> Uninstall the old version first; this deletes its history.
+
+Prefer to build it yourself? See [Development](docs/development.md); the first build compiles
+Tesseract, Leptonica and OpenCV from source, so give it a few minutes. iOS and desktop builds are
+not packaged yet.
 
 ## Quick start
 
@@ -150,7 +155,7 @@ More in [architecture.md](docs/architecture.md).
 
 ## Roadmap
 
-- Signed Android release on GitHub, then F-Droid
+- A permanent signing key so new versions install as updates, then F-Droid
 - Recognise every page of a multi-page scan into one document
 - Export to PDF (including searchable PDF) and plain text, and share from the app
 - Folders and tags for the history

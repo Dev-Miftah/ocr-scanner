@@ -6,6 +6,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 ### Added
 - Project scaffold: feature-first architecture, Riverpod, go_router, Material 3 with dynamic colour,
   English and Bangla localisation, strict lints, CI.
@@ -43,6 +45,7 @@ uses [Semantic Versioning](https://semver.org/).
 - History filter by date (today, last 7 days, last 30 days, this year or a custom range) next to
   the search box. While searching or filtering, the quick actions fold away and the list shows a
   result count. Untitled scans can be found by searching for "Scan".
+- Android APKs (arm64-v8a, armeabi-v7a, x86_64) published on GitHub Releases for every version tag.
 - README with screenshots, and user guides in `docs/`: getting started, languages, tips, privacy,
   architecture, development and troubleshooting.
 
@@ -50,3 +53,6 @@ uses [Semantic Versioning](https://semver.org/).
 - "Object is unsendable" error on every image when recognising text.
 - Text inside a closed outline (a ring, box or table border) was skipped by Tesseract. Such
   frames are now removed from the OCR input; documents without frames are unaffected.
+
+[Unreleased]: https://github.com/Dev-Miftah/ocr-scanner/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Dev-Miftah/ocr-scanner/releases/tag/v0.1.0
