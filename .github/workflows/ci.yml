@@ -54,8 +54,9 @@ jobs:
       - name: Format
         run: dart format --output=none --set-exit-if-changed .
 
+      # packages/ and tools/ have their own dependencies; the packages job analyzes them.
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze lib test integration_test
 
       - name: Test
         run: flutter test
