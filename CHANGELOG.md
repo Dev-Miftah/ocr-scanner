@@ -43,6 +43,8 @@ uses [Semantic Versioning](https://semver.org/).
 - History filter by date (today, last 7 days, last 30 days, this year or a custom range) next to
   the search box. While searching or filtering, the quick actions fold away and the list shows a
   result count. Untitled scans can be found by searching for "Scan".
+- README with screenshots, and user guides in `docs/`: getting started, languages, tips, privacy,
+  architecture, development and troubleshooting.
 
 ### Fixed
 - "Object is unsendable" error on every image when recognising text.

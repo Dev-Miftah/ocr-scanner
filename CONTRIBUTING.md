@@ -13,34 +13,14 @@ reports. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first.
 
 ## Development setup
 
-Requirements:
-
-| Tool | Version |
-|---|---|
-| Flutter | 3.47 or newer (stable) |
-| CMake | 3.22 or newer, on `PATH` (desktop builds and host tests) |
-| Ninja | any recent version |
-| Android SDK + NDK | NDK 28 (installed by Android Studio / `sdkmanager`) |
-| Xcode | for macOS/iOS builds |
-| Visual Studio 2022 with "Desktop development with C++" | for Windows builds |
-| `build-essential`, `libgtk-3-dev`, `ninja-build`, `cmake`, `pkg-config` | for Linux builds |
-
-The first build compiles Tesseract, Leptonica and OpenCV from source through Dart build hooks, so
-it takes several minutes. Later builds reuse the cache.
+Requirements, build commands, code generation and tests are in
+[docs/development.md](docs/development.md). In short:
 
 ```sh
 git clone https://github.com/Dev-Miftah/ocr-scanner.git
 cd ocr-scanner
 flutter pub get
-flutter run            # Android device or emulator
-flutter run -d macos   # or linux / windows
-```
-
-Code generation (Riverpod, drift) is committed. After changing annotated code, run:
-
-```sh
-dart run build_runner build -d
-flutter gen-l10n
+flutter run
 ```
 
 ## Before you open a pull request
@@ -97,25 +77,21 @@ packages/
 
 ## How to improve OCR for a language
 
-OCR quality is measured, not guessed. The benchmark computes the **character error rate (CER)**
-and **word error rate (WER)** per language and preprocessing preset.
+OCR quality should be measured, not guessed. `ocr_kit` includes **character error rate (CER)**
+and **word error rate (WER)** metrics for comparing results against ground truth.
 
-1. **Add samples.** Put images and their ground truth in `benchmark/<tesseract-code>/`:
-   - `sample_01.png` and `sample_01.txt` (UTF-8, NFC, exactly the text on the image)
-   - Only images you made yourself, or public-domain material. Write the source and licence in
-     `benchmark/<code>/SOURCES.md`.
-2. **Run the benchmark** before and after your change:
-   ```sh
-   cd tools/benchmark
-   dart run bin/benchmark.dart --lang <code>
-   ```
-   It writes `benchmark/REPORT.md`.
+1. **Collect samples.** Images and the exact text on them (UTF-8, NFC). Use only images you made
+   yourself or public-domain material, and note the source and licence.
+2. **Measure before and after** your change with the CER/WER helpers in
+   `packages/ocr_kit/lib/src/metrics/`, for example in a test under `packages/ocr_kit/test/`.
 3. **Improve something**, for example:
-   - preprocessing defaults (`packages/ocr_kit/lib/src/preprocess/`)
+   - preprocessing defaults (`packages/ocr_kit/lib/src/imaging/preprocessor.dart`)
    - page segmentation mode or Tesseract variables for that script
    - language metadata in `tools/gen_languages/metadata.yaml` (native name, script, RTL)
-4. Open a PR with the before/after table from the report. A change that improves one language
-   should not make the others worse.
+4. Open a PR with the before/after numbers. A change that improves one language should not make
+   the others worse.
+
+A benchmark tool that runs this across every language is on the [roadmap](README.md#roadmap).
 
 To report bad OCR results without writing code, use the **OCR accuracy report** issue template and
 attach a sample image you're allowed to share.
