@@ -69,25 +69,18 @@ class DocumentCard extends StatelessWidget {
                         children: [
                           Icon(Icons.schedule, size: 14, color: muted),
                           const SizedBox(width: Insets.xs),
-                          Flexible(
+                          Expanded(
                             child: Text(
-                              context.relativeDate(summary.updatedAt),
+                              [
+                                context.relativeDate(summary.updatedAt),
+                                if (summary.languages.isNotEmpty)
+                                  context.languagesLabel(summary.languages),
+                              ].join('  ·  '),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.labelMedium?.copyWith(color: muted),
                             ),
                           ),
-                          if (summary.languages.isNotEmpty) ...[
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Insets.sm),
-                              child: Text('·', style: TextStyle(color: muted)),
-                            ),
-                            Text(
-                              context.languagesLabel(summary.languages),
-                              style: theme.textTheme.labelMedium?.copyWith(color: muted),
-                            ),
-                          ],
-                          const Spacer(),
                           if (summary.wordCount > 0)
                             ConfidenceBadge(
                               confidence: summary.meanConfidence,

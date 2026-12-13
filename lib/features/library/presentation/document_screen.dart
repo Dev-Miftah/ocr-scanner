@@ -111,75 +111,78 @@ class _DocumentScreenState extends ConsumerState<DocumentScreen> {
               label: Text(l10n.actionCopy),
             )
           : null,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ScriptSuggestionBanner(osd: state.osd ?? widget.initialOsd),
-          if (state.progress case final progress?)
-            _RecognizingStrip(
-              progress: progress,
-              onCancel: ref.read(_provider.notifier).cancelRecognition,
+      body: SafeArea(
+        top: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ScriptSuggestionBanner(osd: state.osd ?? widget.initialOsd),
+            if (state.progress case final progress?)
+              _RecognizingStrip(
+                progress: progress,
+                onCancel: ref.read(_provider.notifier).cancelRecognition,
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.xs, Insets.lg, Insets.md),
+              child: Wrap(
+                spacing: Insets.sm,
+                runSpacing: Insets.sm,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (page.result.words.isNotEmpty)
+                    ConfidenceBadge(
+                      confidence: page.result.meanConfidence,
+                      lowThreshold: lowThreshold,
+                    ),
+                  _MetaChip(icon: Icons.notes, label: l10n.documentWords(page.result.words.length)),
+                  if (page.languages.isNotEmpty)
+                    _MetaChip(icon: Icons.translate, label: context.languagesLabel(page.languages)),
+                  _MetaChip(icon: Icons.schedule, label: context.relativeDate(document.updatedAt)),
+                ],
+              ),
             ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.xs, Insets.lg, Insets.md),
-            child: Wrap(
-              spacing: Insets.sm,
-              runSpacing: Insets.sm,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                if (page.result.words.isNotEmpty)
-                  ConfidenceBadge(
-                    confidence: page.result.meanConfidence,
-                    lowThreshold: lowThreshold,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
+              child: SegmentedButton<_View>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: _View.text,
+                    icon: const Icon(Icons.article_outlined),
+                    label: Text(l10n.ocrTabText),
                   ),
-                _MetaChip(icon: Icons.notes, label: l10n.documentWords(page.result.words.length)),
-                if (page.languages.isNotEmpty)
-                  _MetaChip(icon: Icons.translate, label: context.languagesLabel(page.languages)),
-                _MetaChip(icon: Icons.schedule, label: context.fullDate(document.updatedAt)),
-              ],
+                  ButtonSegment(
+                    value: _View.image,
+                    icon: const Icon(Icons.image_outlined),
+                    label: Text(l10n.ocrTabImage),
+                  ),
+                ],
+                selected: {_view},
+                onSelectionChanged: (s) => setState(() => _view = s.first),
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
-            child: SegmentedButton<_View>(
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: _View.text,
-                  icon: const Icon(Icons.article_outlined),
-                  label: Text(l10n.ocrTabText),
-                ),
-                ButtonSegment(
-                  value: _View.image,
-                  icon: const Icon(Icons.image_outlined),
-                  label: Text(l10n.ocrTabImage),
-                ),
-              ],
-              selected: {_view},
-              onSelectionChanged: (s) => setState(() => _view = s.first),
+            const SizedBox(height: Insets.md),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(Insets.lg, 0, Insets.lg, Insets.lg),
+                child: switch (_view) {
+                  _View.text => _TextPanel(
+                    text: page.text,
+                    readOnly: state.isRecognizing,
+                    onChanged: ref.read(_provider.notifier).updateText,
+                  ),
+                  _View.image => _ImagePanel(
+                    imagePath: page.imagePath,
+                    result: page.result,
+                    lowThreshold: lowThreshold,
+                    showBoxes: _showBoxes,
+                    onShowBoxesChanged: (v) => setState(() => _showBoxes = v),
+                  ),
+                },
+              ),
             ),
-          ),
-          const SizedBox(height: Insets.md),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(Insets.lg, 0, Insets.lg, Insets.lg),
-              child: switch (_view) {
-                _View.text => _TextPanel(
-                  text: page.text,
-                  readOnly: state.isRecognizing,
-                  onChanged: ref.read(_provider.notifier).updateText,
-                ),
-                _View.image => _ImagePanel(
-                  imagePath: page.imagePath,
-                  result: page.result,
-                  lowThreshold: lowThreshold,
-                  showBoxes: _showBoxes,
-                  onShowBoxesChanged: (v) => setState(() => _showBoxes = v),
-                ),
-              },
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

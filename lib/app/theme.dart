@@ -13,19 +13,18 @@ abstract final class AppTheme {
   static ThemeData dark([ColorScheme? dynamicScheme]) =>
       _build(dynamicScheme ?? brandScheme(Brightness.dark), AppPalette.dark);
 
-  // Fidelity keeps the seed's chroma, so primary stays the actual brand blue rather than a muted tone.
+  // Tonal spot gives calm containers and surfaces; light mode pins primary to the exact brand
+  // blue (5.3:1 on white). Fidelity keeps the amber accent vivid.
   static ColorScheme brandScheme(Brightness brightness) {
-    final base = ColorScheme.fromSeed(
-      seedColor: AppConfig.brandColor,
-      brightness: brightness,
-      dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-    );
+    final base = ColorScheme.fromSeed(seedColor: AppConfig.brandColor, brightness: brightness);
     final accent = ColorScheme.fromSeed(
       seedColor: AppConfig.accentColor,
       brightness: brightness,
       dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
     );
     return base.copyWith(
+      primary: brightness == Brightness.light ? AppConfig.brandColor : null,
+      onPrimary: brightness == Brightness.light ? Colors.white : null,
       tertiary: accent.primary,
       onTertiary: accent.onPrimary,
       tertiaryContainer: accent.primaryContainer,
@@ -56,7 +55,6 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         elevation: 0,
-        titleTextStyle: text.titleLarge?.copyWith(color: scheme.onSurface),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -88,6 +86,8 @@ abstract final class AppTheme {
         style: TextButton.styleFrom(shape: controlShape, textStyle: buttonText),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
         elevation: 2,
         focusElevation: 2,
         hoverElevation: 3,

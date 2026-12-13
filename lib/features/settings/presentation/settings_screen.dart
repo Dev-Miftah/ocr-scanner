@@ -30,6 +30,7 @@ class SettingsScreen extends ConsumerWidget {
                 subtitle: Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: SegmentedButton<ThemeMode>(
+                    showSelectedIcon: false,
                     segments: [
                       ButtonSegment(value: ThemeMode.system, label: Text(l10n.themeSystem)),
                       ButtonSegment(value: ThemeMode.light, label: Text(l10n.themeLight)),

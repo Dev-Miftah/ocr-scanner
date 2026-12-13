@@ -22,7 +22,5 @@ extension DocumentLabels on BuildContext {
     return format.format(date);
   }
 
-  String fullDate(DateTime date) => DateFormat.yMMMd(_locale).add_jm().format(date);
-
   String languagesLabel(List<String> languages) => languages.join(' + ');
 }
