@@ -41,7 +41,7 @@ final class ScanSessionControllerProvider
   }
 }
 
-String _$scanSessionControllerHash() => r'40317eaeb21ef1d3c41ec54a5edcc0bb1cd844ef';
+String _$scanSessionControllerHash() => r'1e355a7086e8100180235e70f5f1616b3e07181c';
 
 abstract class _$ScanSessionController extends $Notifier<ScanSession> {
   ScanSession build();

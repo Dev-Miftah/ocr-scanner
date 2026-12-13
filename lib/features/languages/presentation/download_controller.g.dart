@@ -82,7 +82,7 @@ final class DownloadControllerProvider
   }
 }
 
-String _$downloadControllerHash() => r'aca651600367f262f80991249769b83b6fc26c08';
+String _$downloadControllerHash() => r'a8a1843a170e657f64838534f8a8b5e9583d363d';
 
 abstract class _$DownloadController extends $Notifier<Map<LanguageSelection, DownloadTask>> {
   Map<LanguageSelection, DownloadTask> build();
