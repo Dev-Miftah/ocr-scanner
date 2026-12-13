@@ -72,7 +72,7 @@ packages/
 - State management is **Riverpod** with code generation (`@riverpod`).
 - Widgets never call repositories or native code directly: they go through a provider.
 - Heavy work (OCR, OpenCV, PDF generation) never runs on the UI isolate.
-- See [docs/PLAN.md](docs/PLAN.md) for the full design.
+- See [docs/architecture.md](docs/architecture.md) for the full design.
 
 ### Code style
 
