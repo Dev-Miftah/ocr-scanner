@@ -25,13 +25,33 @@ flutter run -d macos   # or linux / windows
 ```
 
 The first build compiles Tesseract, Leptonica and OpenCV from source through Dart build hooks,
-so it takes several minutes. Later builds reuse the cache. An Android release APK:
+so it takes several minutes. Later builds reuse the cache. A local release build:
 
 ```sh
 flutter build apk --release --split-per-abi
 ```
 
-Signing keys are never committed to the repository.
+## Releasing
+
+Releases are built by [`.github/workflows/release.yml`](../.github/workflows/release.yml):
+
+1. Bump `version:` in `pubspec.yaml` (for example `0.2.0+2`; always raise the number after `+`).
+2. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [0.2.0] - <date>`, add a new empty
+   `## [Unreleased]` above it, and update the compare links at the bottom.
+3. Commit, push to `main`, and wait for CI to pass.
+4. Tag and push: `git tag v0.2.0 && git push origin v0.2.0`.
+
+The workflow checks that the tag matches the pubspec version, builds split APKs for arm64-v8a,
+armeabi-v7a and x86_64, and publishes a GitHub release. The notes come from that version's
+CHANGELOG section, and `SHA256SUMS.txt` is attached. Running the workflow by hand from the Actions
+tab builds the APKs without publishing anything.
+
+**Signing.** APKs are signed with the debug key, so there's no keystore to manage, but each CI run
+gets a new key and a release can't install over the previous one. To switch to a permanent key,
+create a keystore with `keytool`, add it (base64) and its passwords as repository secrets, write
+`android/key.properties` from them in the workflow, and point the `release` build type in
+`android/app/build.gradle.kts` at a signing config that reads that file. `key.properties`,
+`*.jks` and `*.keystore` are already git-ignored.
 
 ## Code generation
 

@@ -1,0 +1,116 @@
+name: Release
+
+# A pushed tag like v0.1.0 builds the APKs and publishes a GitHub release. Running it by hand only
+# builds them and attaches them to the run.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: "3.47.6"
+
+jobs:
+  apk:
+    name: Android APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Read version
+        id: version
+        run: |
+          version=$(sed -nE 's/^version: *([^+]+).*/\1/p' pubspec.yaml)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in pubspec.yaml"
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Cache native build hooks
+        uses: actions/cache@v4
+        with:
+          path: |
+            .dart_tool/hooks_runner
+            packages/*/.dart_tool/hooks_runner
+          key: release-hooks-${{ hashFiles('pubspec.lock', 'packages/tesseract_ffi/hook/**', 'packages/tesseract_ffi/src/**') }}
+          restore-keys: release-hooks-
+
+      # Signed with the debug key on purpose: no keystore or secrets to manage.
+      - name: Build APKs
+        run: flutter build apk --release --split-per-abi
+
+      - name: Collect APKs
+        run: |
+          mkdir dist
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "dist/ocr-scanner-$abi.apk"
+          done
+          (cd dist && sha256sum ./*.apk | sed 's# \./# #' > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr-scanner-${{ steps.version.outputs.version }}-apks
+          path: dist/
+
+      - name: Release notes
+        if: github.ref_type == 'tag'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && (/^## \[/ || /^\[.*\]: /) { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if [[ ! -s notes.md ]]; then
+            echo "::error::CHANGELOG.md has no section for $VERSION"
+            exit 1
+          fi
+          cat >> notes.md <<'EOF'
+
+          ## Install
+
+          | File | For |
+          |---|---|
+          | `ocr-scanner-arm64-v8a.apk` | Almost every phone from the last 8 years (start here) |
+          | `ocr-scanner-armeabi-v7a.apk` | Older 32-bit phones |
+          | `ocr-scanner-x86_64.apk` | Emulators and Chromebooks |
+
+          Open the APK on your phone and allow installs from your browser or file manager when
+          Android asks. Requires Android 7.0 or newer.
+
+          These builds are signed with a debug key, so a newer version can't install over an
+          older one: uninstall the old version first (this deletes its history). Check a download
+          with `sha256sum -c SHA256SUMS.txt`.
+          EOF
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --verify-tag \
+            --title "OCR Scanner ${{ steps.version.outputs.version }}" \
+            --notes-file notes.md
