@@ -33,7 +33,7 @@ jobs:
           cache: true
 
       - name: Cache native build hooks
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .dart_tool/hooks_runner
@@ -81,7 +81,7 @@ jobs:
           cache: true
 
       - name: Cache native build hooks
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: packages/*/.dart_tool/hooks_runner
           key: pkg-hooks-${{ runner.os }}-${{ hashFiles('packages/*/pubspec.yaml', 'packages/tesseract_ffi/hook/**', 'packages/tesseract_ffi/src/**') }}
