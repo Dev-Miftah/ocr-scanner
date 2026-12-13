@@ -59,7 +59,9 @@ OpenCV is built with only the `core`, `imgproc`, `imgcodecs` and `photo` modules
 |---|---|---|
 | [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) `eng`, `osd` | Apache-2.0 | Bundled in the app |
 | [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast), [tessdata](https://github.com/tesseract-ocr/tessdata), [tessdata_best](https://github.com/tesseract-ocr/tessdata_best) | Apache-2.0 | Downloaded only when the user asks, from pinned commits |
-| [Noto fonts](https://github.com/notofonts) (Sans, Bengali, Devanagari, Naskh Arabic, Hebrew, Thai, Tamil) | SIL OFL 1.1 | Rendering text in exports; licence in `assets/fonts/OFL.txt` |
+| [Inter](https://github.com/rsms/inter) 4.1 (Regular, Medium, SemiBold, Bold) | SIL OFL 1.1 | App interface font, bundled; licence in `assets/fonts/Inter-OFL.txt` |
+| [Noto Sans Bengali](https://github.com/notofonts/bengali) (Regular, Medium, SemiBold, Bold) | SIL OFL 1.1 | Bangla interface font, bundled; licence in `assets/fonts/OFL.txt` |
+| [Noto fonts](https://github.com/notofonts) (Sans, Devanagari, Naskh Arabic, Hebrew, Thai, Tamil) | SIL OFL 1.1 | Rendering text in exports; licence in `assets/fonts/OFL.txt` |
 
 ## Development-only packages (not shipped in the app)
 

@@ -27,6 +27,9 @@ uses [Semantic Versioning](https://semver.org/).
 - Page editor: drag corners with a magnifier, detect edges again, perspective correction,
   rotation, filters (Original, Grayscale, Black & white, Enhanced) per page or for all pages,
   and adding, deleting and reordering pages.
+- Design system: an Ink Blue palette with an amber accent, the Inter typeface (Noto Sans Bengali
+  for Bangla) bundled with the app, and consistent shapes, spacing and component styles.
+  Material You colours are now opt-in in Settings.
 
 ### Fixed
 - "Object is unsendable" error on every image when recognising text.

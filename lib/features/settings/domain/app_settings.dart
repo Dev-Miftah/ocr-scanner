@@ -7,7 +7,7 @@ class AppSettings {
   const new({
     this.themeMode = ThemeMode.system,
     this.localeCode,
-    this.dynamicColor = true,
+    this.dynamicColor = false,
     this.ocrLanguages = const [LanguageSelection('eng', ModelQuality.fast)],
     this.downloadQuality = ModelQuality.fast,
     this.segmentation = PageSegmentation.auto,
