@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ocr_kit/ocr_kit.dart';
 import 'package:ocr_scanner/app/routes.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
+import 'package:ocr_scanner/core/errors/error_reporter.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/core/widgets/failure_view.dart';
 import 'package:ocr_scanner/core/widgets/quad_overlay_painter.dart';
@@ -103,7 +104,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
         _failure = null;
       });
       await controller.startImageStream(_onFrame);
-    } on CameraException catch (e) {
+    } on CameraException catch (e, stack) {
+      reportError(e, stack, context: 'while opening the camera');
       if (!mounted) return;
       setState(() {
         _failure = e.code.startsWith('CameraAccess')
@@ -154,7 +156,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
       unawaited(
         ref.read(scanSessionControllerProvider.notifier).addCapture(photo.path, hint: hint),
       );
-    } on CameraException catch (e) {
+    } on CameraException catch (e, stack) {
+      reportError(e, stack, context: 'while taking a photo');
       if (mounted) context.showFailure(UnexpectedFailure(e.description ?? e.code));
     } finally {
       if (mounted) setState(() => _capturing = false);

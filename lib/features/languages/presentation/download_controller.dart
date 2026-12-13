@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
+import 'package:ocr_scanner/core/errors/error_reporter.dart';
 import 'package:ocr_scanner/features/languages/data/language_catalog_repository.dart';
 import 'package:ocr_scanner/features/languages/data/model_downloader.dart';
 import 'package:ocr_scanner/features/languages/data/model_store.dart';
@@ -66,7 +67,8 @@ class DownloadController extends _$DownloadController {
       await ref.read(installedModelsControllerProvider.notifier).refresh();
     } on DownloadCancelledException {
       _remove(key);
-    } on Object catch (e) {
+    } on Object catch (e, stack) {
+      reportError(e, stack, context: 'while downloading ${model.id} ($quality)');
       _put(
         key,
         DownloadTask(

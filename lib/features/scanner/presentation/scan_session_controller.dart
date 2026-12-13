@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:ocr_kit/ocr_kit.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
+import 'package:ocr_scanner/core/errors/error_reporter.dart';
 import 'package:ocr_scanner/features/scanner/data/page_importer.dart';
 import 'package:ocr_scanner/features/scanner/data/page_source_store.dart';
 import 'package:ocr_scanner/features/scanner/domain/scan_page.dart';
@@ -110,7 +111,8 @@ class ScanSessionController extends _$ScanSessionController {
     state = state.copyWith(pending: state.pending + 1);
     try {
       await work(generation);
-    } on Object catch (e) {
+    } on Object catch (e, stack) {
+      reportError(e, stack, context: 'while importing pages');
       if (generation == _generation) state = state.copyWith(failure: () => AppFailure.from(e));
     } finally {
       if (ref.mounted && generation == _generation) {

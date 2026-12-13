@@ -18,7 +18,20 @@ class PageRenderService {
   final Directory tempDirectory;
 
   // Downscaling the source first keeps previews fast; the quad is resolution independent.
-  Future<Uint8List> preview(ScanPage page, {required int maxDimension}) => Isolate.run(() {
+  Future<Uint8List> preview(ScanPage page, {required int maxDimension}) =>
+      _preview(page, maxDimension);
+
+  Future<String> renderToFile(ScanPage page) async {
+    final target = p.join(tempDirectory.path, 'render_${page.id}_${page.hashCode}.png');
+    if (File(target).existsSync()) return target;
+    await _renderPng(page, target);
+    return target;
+  }
+
+  Future<Quad?> detectEdges(ScanPage page) => _detectEdges(page);
+
+  // Static so each isolate closure captures only its arguments, never `this`.
+  static Future<Uint8List> _preview(ScanPage page, int maxDimension) => Isolate.run(() {
     final source = ImageCodec.resizeToFit(
       ImageCodec.decode(File(page.sourcePath).readAsBytesSync()),
       maxDimension,
@@ -26,18 +39,13 @@ class PageRenderService {
     return ImageCodec.encodeJpeg(PageRenderer.render(source, page), quality: 85);
   });
 
-  Future<String> renderToFile(ScanPage page) async {
-    final target = p.join(tempDirectory.path, 'render_${page.id}_${page.hashCode}.png');
-    if (File(target).existsSync()) return target;
-    await Isolate.run(() {
-      final source = ImageCodec.decode(File(page.sourcePath).readAsBytesSync());
-      // PNG: OCR should not see JPEG artefacts around glyphs.
-      File(target).writeAsBytesSync(ImageCodec.encodePng(PageRenderer.render(source, page)));
-    });
-    return target;
-  }
+  // PNG: OCR should not see JPEG artefacts around glyphs.
+  static Future<void> _renderPng(ScanPage page, String target) => Isolate.run(() {
+    final source = ImageCodec.decode(File(page.sourcePath).readAsBytesSync());
+    File(target).writeAsBytesSync(ImageCodec.encodePng(PageRenderer.render(source, page)));
+  });
 
-  Future<Quad?> detectEdges(ScanPage page) => Isolate.run(
+  static Future<Quad?> _detectEdges(ScanPage page) => Isolate.run(
     () => DocumentDetector.detect(ImageCodec.decode(File(page.sourcePath).readAsBytesSync())),
   );
 }

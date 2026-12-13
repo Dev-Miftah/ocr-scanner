@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_kit/ocr_kit.dart';
 import 'package:ocr_scanner/core/errors/app_failure.dart';
+import 'package:ocr_scanner/core/errors/error_reporter.dart';
 import 'package:ocr_scanner/features/ocr/data/ocr_service.dart';
 import 'package:ocr_scanner/features/ocr/presentation/ocr_job_options_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -58,7 +59,7 @@ class QuickOcrController extends _$QuickOcrController {
     try {
       final options = await ref.read(defaultOcrJobOptionsProvider.future);
       final bytes = await File(imagePath).readAsBytes();
-      final page = await Isolate.run(() => ImageCodec.decode(bytes));
+      final page = await _decode(bytes);
       final outcome = await ref
           .read(ocrServiceProvider)
           .recognizePage(
@@ -70,14 +71,19 @@ class QuickOcrController extends _$QuickOcrController {
             },
           );
       final updated = outcome.updatedPage;
-      final display = updated == null
-          ? bytes
-          : await Isolate.run(() => ImageCodec.encodeJpeg(updated));
+      final display = updated == null ? bytes : await _encodeJpeg(updated);
       if (ref.mounted) {
         state = QuickOcrDone(imageBytes: display, result: outcome.result, osd: outcome.osd);
       }
-    } on Object catch (e) {
+    } on Object catch (e, stack) {
+      reportError(e, stack, context: 'while recognising $imagePath');
       if (ref.mounted) state = QuickOcrFailed(AppFailure.from(e));
     }
   }
 }
+
+// Isolate closures must be created outside instance methods: a closure shares its scope's
+// context, and any sibling closure touching `ref`/`state` would drag the notifier along.
+Future<OcrImage> _decode(Uint8List bytes) => Isolate.run(() => ImageCodec.decode(bytes));
+
+Future<Uint8List> _encodeJpeg(OcrImage image) => Isolate.run(() => ImageCodec.encodeJpeg(image));

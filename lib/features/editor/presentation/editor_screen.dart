@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_scanner/app/routes.dart';
+import 'package:ocr_scanner/core/errors/error_reporter.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/core/widgets/empty_state.dart';
 import 'package:ocr_scanner/core/widgets/failure_view.dart';
@@ -154,7 +155,8 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     try {
       final path = await ref.read(pageRenderServiceProvider).renderToFile(page);
       if (mounted) await context.push(AppRoutes.quickOcr, extra: path);
-    } on Object catch (e) {
+    } on Object catch (e, stack) {
+      reportError(e, stack, context: 'while rendering page ${page.id} for OCR');
       if (mounted) context.showFailure(e);
     } finally {
       if (mounted) setState(() => _rendering = false);

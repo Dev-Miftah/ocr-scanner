@@ -29,11 +29,7 @@ class PageImporter {
     if (_isPdf(bytes)) {
       // PDF pages are already flat and clean: no edge detection, no filter.
       await for (final page in pdf.pages(path)) {
-        final transferable = page.toTransferable();
-        final normalized = await Isolate.run(
-          () => _normalize(transferable.materialize(), detectEdges: false),
-        );
-        yield await _store(normalized, ImageFilter.original);
+        yield await _store(await _normalizeRendered(page), ImageFilter.original);
       }
       return;
     }
@@ -64,6 +60,11 @@ class PageImporter {
       quad: normalized.quad ?? Quad.full,
       filter: filter,
     );
+  }
+
+  static Future<_Normalized> _normalizeRendered(OcrImage page) {
+    final transferable = page.toTransferable();
+    return Isolate.run(() => _normalize(transferable.materialize(), detectEdges: false));
   }
 
   static Future<_Normalized> _normalizeEncoded(Uint8List bytes) async {

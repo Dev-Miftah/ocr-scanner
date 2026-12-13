@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocr_kit/ocr_kit.dart';
+import 'package:ocr_scanner/core/errors/error_reporter.dart';
 import 'package:ocr_scanner/core/l10n/l10n.dart';
 import 'package:ocr_scanner/core/widgets/failure_view.dart';
 import 'package:ocr_scanner/core/widgets/quad_overlay_painter.dart';
@@ -109,7 +110,8 @@ class _CropScreenState extends ConsumerState<CropScreen> {
       } else {
         setState(() => _quad = detected);
       }
-    } on Object catch (e) {
+    } on Object catch (e, stack) {
+      reportError(e, stack, context: 'while detecting page edges');
       if (mounted) context.showFailure(e);
     } finally {
       if (mounted) setState(() => _detecting = false);
