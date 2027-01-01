@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Read version
         id: version
@@ -35,7 +35,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -47,7 +47,7 @@ jobs:
           cache: true
 
       - name: Cache native build hooks
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .dart_tool/hooks_runner
@@ -68,7 +68,7 @@ jobs:
           (cd dist && sha256sum ./*.apk | sed 's# \./# #' > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ocr-scanner-${{ steps.version.outputs.version }}-apks
           path: dist/
